@@ -23,7 +23,7 @@ import {
   TbTypography,
 } from "react-icons/tb";
 import { IconButton } from "@/components/icon-button";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@/components/ui/kolam/toast";
 import { useSaved } from "@/layout/sidebar";
 import { cn } from "@/lib/utils";
 

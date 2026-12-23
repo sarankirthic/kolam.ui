@@ -1,6 +1,6 @@
 # Kolam UI
 
-104 animated React components, one file each. React 19, TypeScript, Tailwind CSS 4.
+107 animated React components, one file each. React 19, TypeScript, Tailwind CSS 4.
 
 ## Run it
 
@@ -21,12 +21,28 @@ Then open the address it prints, usually http://localhost:5173.
 | `npm run typecheck` | Checks the TypeScript types |
 | `npm run details` | Rebuilds the props tables after you change a component's props |
 
+## Install with shadcn
+
+Requirements: React 19, Tailwind CSS 4, and a project that already has a `components.json` (run `npx shadcn@latest init` first if it doesn't).
+
+```sh
+npx shadcn@latest add sarankirthic/kolam.ui/workflow-queue
+```
+
+This drops the component's files under `@/components/ui/kolam/` and `@/lib/kolam/` (so nothing of yours, or of shadcn's own `button.tsx`, `dialog.tsx` or `lib/utils.ts`, gets overwritten) and pulls in `kolam-base` automatically.
+
+- **One component:** `npx shadcn@latest add sarankirthic/kolam.ui/<id>`, where `<id>` is the id shown on that component's page here (e.g. `dialog`, `payment-card`).
+- **Everything at once:** `npx shadcn@latest add sarankirthic/kolam.ui/all`.
+- **Kolam's full palette:** `npx shadcn@latest add sarankirthic/kolam.ui/kolam-theme` changes your app's colors, chart palette, radius scale and font to Kolam's own. Optional, and nothing else depends on it. Add DM Sans yourself (for example from Google Fonts) if you install it.
+- **Pin to a tag or commit**, instead of the default branch: `npx shadcn@latest add sarankirthic/kolam.ui/dialog#v4.4.0`.
+- **Private repo:** sign in first with `gh auth login`, or set `GH_TOKEN` in the environment the CLI runs in.
+
 ## What is where
 
 | Folder | Contents |
 | --- | --- |
-| `src/components/ui` | The 104 components |
-| `src/lib` | Motion, popup positioning and small helpers |
+| `src/components/ui/kolam` | The 107 components |
+| `src/lib`, `src/lib/kolam` | Motion, popup positioning and small helpers |
 | `src/pages` | Home, component and not-found pages |
 | `src/layout` | Sidebar, search, theme and error handling |
 | `src/demos` | `catalog.ts` lists every page; the other files hold the demos |
@@ -48,8 +64,8 @@ If the app will live under a path such as `/ui/`, build with `npm run build -- -
 
 ## Use a component in another app
 
-1. Copy the file from `src/components/ui/`, plus any files it imports from the same folder.
-2. Copy the `src/lib` folder (`utils.ts`, `floating.tsx`, `motion.tsx`).
+1. Copy the file from `src/components/ui/kolam/`, plus any files it imports from the same folder.
+2. Copy `src/lib/utils.ts` (just `cn`) and the `src/lib/kolam` folder (`utils.ts`, `floating.tsx`, `motion.tsx`).
 3. Copy `src/index.css` up to the comment "Used by the app pages", plus `src/fonts` if you want DM Sans.
 4. Install what they use:
 
@@ -103,7 +119,7 @@ Change the variables at the top of `src/index.css`. DM Sans is licensed under th
 - The left sidebar closes with its button or Ctrl B (Cmd B on a Mac). The code and details panels close too, and the app remembers all three.
 - Inspect opens rulers and a toolbar over the preview: inspect (I), guides (G), typography (A), sample color (P), rulers (R) and x-ray (X). Press 2 for notes: select (V), arrow (W), pencil (D) and text (T). Click with Inspect to pin a part, and press Esc to unpin or stop. Pick the active tool again to use the component as normal.
 - The props tables come from `src/demos/details.json`. Run `npm run details` after changing a component's props.
-- `globe` is a folder, uses three.js and loads only on its own page. Its full guide is `src/components/ui/globe/README.md`.
+- `globe` is a folder, uses three.js and loads only on its own page. Its full guide is `src/components/ui/kolam/globe/README.md`.
 
 ## Sound
 
@@ -114,5 +130,5 @@ Change the variables at the top of `src/index.css`. DM Sans is licensed under th
 
 ## Credits
 
-- India state shapes in `src/components/ui/india-map.ts` are simplified from [States](https://github.com/datameet/maps) by the DataMeet India community, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this credit if you use the map.
+- India state shapes in `src/components/ui/kolam/india-map.ts` are simplified from [States](https://github.com/datameet/maps) by the DataMeet India community, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this credit if you use the map.
 - The YouTube demo plays Big Buck Bunny, © 2008 Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), from Blender's own channel.

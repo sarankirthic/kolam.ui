@@ -1,15 +1,15 @@
 import { type ReactNode } from "react";
-import { Calendar } from "@/components/ui/calendar";
-import { ColorPalette } from "@/components/ui/color-palette";
-import { ColorPicker } from "@/components/ui/color-picker";
-import { Combobox } from "@/components/ui/combobox";
-import { EmojiPicker } from "@/components/ui/emoji-picker";
-import { FilterChips } from "@/components/ui/filter-chips";
-import { LogoPicker } from "@/components/ui/logo-picker";
-import { MultiSelect } from "@/components/ui/multi-select";
-import { SeatMap } from "@/components/ui/seat-map";
-import { Select } from "@/components/ui/select";
-import { toast } from "@/components/ui/toast";
+import { Calendar } from "@/components/ui/kolam/calendar";
+import { ColorPalette } from "@/components/ui/kolam/color-palette";
+import { ColorPicker } from "@/components/ui/kolam/color-picker";
+import { Combobox } from "@/components/ui/kolam/combobox";
+import { EmojiPicker } from "@/components/ui/kolam/emoji-picker";
+import { FilterChips } from "@/components/ui/kolam/filter-chips";
+import { LogoPicker } from "@/components/ui/kolam/logo-picker";
+import { MultiSelect } from "@/components/ui/kolam/multi-select";
+import { SeatMap } from "@/components/ui/kolam/seat-map";
+import { Select } from "@/components/ui/kolam/select";
+import { toast } from "@/components/ui/kolam/toast";
 import { LOGOS, cities } from "./shared";
 
 const hues = [

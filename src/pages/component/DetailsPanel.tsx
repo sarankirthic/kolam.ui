@@ -2,8 +2,9 @@ import { type ReactNode, use } from "react";
 import { TbCheck, TbCopy } from "react-icons/tb";
 import { IconButton } from "@/components/icon-button";
 import { type Entry, loadDetails } from "@/demos/catalog";
-import { Swap } from "@/lib/motion";
-import { useCopy } from "@/lib/utils";
+import { Swap } from "@/lib/kolam/motion";
+import { useCopy } from "@/lib/kolam/utils";
+import { REGISTRY_OWNER_REPO } from "@/registryConfig";
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
@@ -46,22 +47,26 @@ export function DetailsPanel({ entry }: { entry: Entry }) {
         <p className="mt-1.5 text-sm leading-5 text-muted-foreground">{entry.note}</p>
       </header>
       <Section title="Install">
-        {details.packages.length ? (
-          <CopyBox text={`npm install ${details.packages.join(" ")}`} />
-        ) : (
-          <p className="text-[13px]">No packages needed.</p>
-        )}
-        <p className="text-[13px] text-muted-foreground">
-          Then copy {details.files.length === 1 ? "this file" : "these files"}, keeping the paths:
-        </p>
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 font-mono text-xs">
-          {details.files.map((f) => (
-            <li key={f} className="leading-4.5 wrap-anywhere">
-              <span className="text-muted-foreground">{f.slice(0, f.lastIndexOf("/") + 1)}</span>
-              {f.slice(f.lastIndexOf("/") + 1)}
-            </li>
-          ))}
-        </ul>
+        <CopyBox text={`npx shadcn@latest add ${REGISTRY_OWNER_REPO}/${entry.id}`} />
+        <details className="text-[13px] text-muted-foreground">
+          <summary className="cursor-pointer select-none">Or copy the files by hand</summary>
+          <div className="mt-2.5 grid grid-cols-[minmax(0,1fr)] gap-2.5">
+            {details.packages.length ? (
+              <CopyBox text={`npm install ${details.packages.join(" ")}`} />
+            ) : (
+              <p>No packages needed.</p>
+            )}
+            <p>Then copy {details.files.length === 1 ? "this file" : "these files"}, keeping the paths:</p>
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 font-mono text-xs">
+              {details.files.map((f) => (
+                <li key={f} className="leading-4.5 wrap-anywhere">
+                  <span className="text-muted-foreground">{f.slice(0, f.lastIndexOf("/") + 1)}</span>
+                  {f.slice(f.lastIndexOf("/") + 1)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       </Section>
       {details.parts
         .filter((p) => p.props.length)

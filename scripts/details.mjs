@@ -5,7 +5,7 @@ import path from "node:path";
 import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
-const dir = path.join(root, "src/components/ui");
+const dir = path.join(root, "src/components/ui/kolam");
 const singles = fs.readdirSync(dir).filter((file) => file.endsWith(".tsx")).map((file) => file.replace(".tsx", ""));
 // A component made of several files lives in a folder, with its main file named after it.
 const plain = (name) => name.toLowerCase().replaceAll("-", "");
@@ -73,8 +73,18 @@ function imports(id) {
   }
   return { packages, locals, styles };
 }
-const libPackages = { "@/lib/utils": ["clsx", "tailwind-merge"], "@/lib/floating": ["@floating-ui/react"], "@/lib/motion": ["clsx", "tailwind-merge"] };
-const libFiles = { "@/lib/utils": "src/lib/utils.ts", "@/lib/floating": "src/lib/floating.tsx", "@/lib/motion": "src/lib/motion.tsx" };
+const libPackages = {
+  "@/lib/utils": ["clsx", "tailwind-merge"],
+  "@/lib/kolam/utils": [],
+  "@/lib/kolam/floating": ["@floating-ui/react"],
+  "@/lib/kolam/motion": ["clsx", "tailwind-merge"],
+};
+const libFiles = {
+  "@/lib/utils": "src/lib/utils.ts",
+  "@/lib/kolam/utils": "src/lib/kolam/utils.ts",
+  "@/lib/kolam/floating": "src/lib/kolam/floating.tsx",
+  "@/lib/kolam/motion": "src/lib/kolam/motion.tsx",
+};
 
 const details = {};
 for (const id of ids) {
@@ -82,18 +92,18 @@ for (const id of ids) {
   for (const current of needed) {
     const found = imports(current);
     found.packages.forEach((p) => packages.add(p));
-    found.styles.forEach((s) => libs.add(`src/components/ui/${s}`));
+    found.styles.forEach((s) => libs.add(`src/components/ui/kolam/${s}`));
     for (const local of found.locals) {
-      if (local.startsWith("@/components/ui/")) {
+      if (local.startsWith("@/components/ui/kolam/")) {
         const name = local.split("/").pop();
         // Plain data files, such as the India shapes, sit next to the components.
         if (files[name]) needed.add(name);
-        else libs.add(`src/components/ui/${name}.ts`);
+        else libs.add(`src/components/ui/kolam/${name}.ts`);
       }
       else {
         libs.add(libFiles[local]);
         libPackages[local]?.forEach((p) => packages.add(p));
-        if (local === "@/lib/motion") libs.add(libFiles["@/lib/utils"]);
+        if (local === "@/lib/kolam/motion") libs.add(libFiles["@/lib/utils"]);
       }
     }
   }
@@ -136,7 +146,7 @@ for (const id of ids) {
   }
   details[id] = {
     packages: [...packages].sort(),
-    files: [...[...needed].flatMap((n) => folders[n]?.list.map((f) => `src/components/ui/${n}/${f}`) ?? `src/components/ui/${n}.tsx`), ...[...libs].sort()],
+    files: [...[...needed].flatMap((n) => folders[n]?.list.map((f) => `src/components/ui/kolam/${n}/${f}`) ?? `src/components/ui/kolam/${n}.tsx`), ...[...libs].sort()],
     doc: typeof doc === "string" ? doc.replace(/\s+/g, " ") : undefined,
     parts,
   };

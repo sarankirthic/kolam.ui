@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { TbSearch } from "react-icons/tb";
 import { useNavigate } from "react-router";
-import { Button } from "@/components/ui/button";
-import { CommandMenu } from "@/components/ui/command-menu";
-import { Kbd } from "@/components/ui/kbd";
+import { Button } from "@/components/ui/kolam/button";
+import { CommandMenu } from "@/components/ui/kolam/command-menu";
+import { Kbd } from "@/components/ui/kolam/kbd";
 import { entries, pathTo } from "@/demos/catalog";
 
 const triggers = {

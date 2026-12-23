@@ -1,4 +1,4 @@
-import { LAND_MASK_HEIGHT, LAND_MASK_RLE, LAND_MASK_WIDTH } from "@/components/ui/globe/landMask";
+import { LAND_MASK_HEIGHT, LAND_MASK_RLE, LAND_MASK_WIDTH } from "@/components/ui/kolam/globe/landMask";
 
 /** A still drawing of the region globe for its card, so the home page never loads three.js. */
 function dots(longitude: number, tilt: number, roll: number) {

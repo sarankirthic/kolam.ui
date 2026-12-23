@@ -1,16 +1,16 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { TbRefresh } from "react-icons/tb";
-import { Button } from "@/components/ui/button";
-import { ChatHistory } from "@/components/ui/chat-history";
-import { ChatInput } from "@/components/ui/chat-input";
-import { CodeBlock } from "@/components/ui/code-block";
-import { Message } from "@/components/ui/message";
-import { PlanCard } from "@/components/ui/plan-card";
-import { QuestionCard } from "@/components/ui/question-card";
-import { ReasoningSteps } from "@/components/ui/reasoning-steps";
-import { TaskList, type AgentTask } from "@/components/ui/task-list";
-import { toast } from "@/components/ui/toast";
-import { TraceWaterfall } from "@/components/ui/trace-waterfall";
+import { Button } from "@/components/ui/kolam/button";
+import { ChatHistory } from "@/components/ui/kolam/chat-history";
+import { ChatInput } from "@/components/ui/kolam/chat-input";
+import { CodeBlock } from "@/components/ui/kolam/code-block";
+import { Message } from "@/components/ui/kolam/message";
+import { PlanCard } from "@/components/ui/kolam/plan-card";
+import { QuestionCard } from "@/components/ui/kolam/question-card";
+import { ReasoningSteps } from "@/components/ui/kolam/reasoning-steps";
+import { TaskList, type AgentTask } from "@/components/ui/kolam/task-list";
+import { toast } from "@/components/ui/kolam/toast";
+import { TraceWaterfall } from "@/components/ui/kolam/trace-waterfall";
 import WorkflowDemo from "./workflow-demo";
 
 const ago = (d: number) => new Date(Date.now() - d * 864e5).toISOString();

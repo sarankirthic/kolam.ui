@@ -1,16 +1,16 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { TbRefresh } from "react-icons/tb";
-import { AgentMap } from "@/components/ui/agent-map";
-import { Button } from "@/components/ui/button";
-import { CodeBlock } from "@/components/ui/code-block";
-import { Composer } from "@/components/ui/composer";
-import { Conversion } from "@/components/ui/conversion";
-import { DocumentAgent } from "@/components/ui/document-agent";
-import { ImageGeneration } from "@/components/ui/image-generation";
-import { InlineCitations } from "@/components/ui/inline-citations";
-import { ProductCards } from "@/components/ui/product-cards";
-import { StreamingText } from "@/components/ui/streaming-text";
-import { Weather } from "@/components/ui/weather";
+import { AgentMap } from "@/components/ui/kolam/agent-map";
+import { Button } from "@/components/ui/kolam/button";
+import { CodeBlock } from "@/components/ui/kolam/code-block";
+import { Composer } from "@/components/ui/kolam/composer";
+import { Conversion } from "@/components/ui/kolam/conversion";
+import { DocumentAgent } from "@/components/ui/kolam/document-agent";
+import { ImageGeneration } from "@/components/ui/kolam/image-generation";
+import { InlineCitations } from "@/components/ui/kolam/inline-citations";
+import { ProductCards } from "@/components/ui/kolam/product-cards";
+import { StreamingText } from "@/components/ui/kolam/streaming-text";
+import { Weather } from "@/components/ui/kolam/weather";
 import { products } from "./products";
 import { scenes } from "./scenes";
 
@@ -195,7 +195,7 @@ const demos: Record<string, ReactNode> = {
       title="use-toast.tsx"
       highlight={[5]}
       code={
-        'import { toast } from "@/components/ui/toast";\n\n// Works outside React too\nexport async function save(id: number) {\n  const ok = await fetch(`/api/notes/${id}`, { method: "PUT" });\n  toast(ok ? "Saved" : "Could not save");\n  return ok;\n}'
+        'import { toast } from "@/components/ui/kolam/toast";\n\n// Works outside React too\nexport async function save(id: number) {\n  const ok = await fetch(`/api/notes/${id}`, { method: "PUT" });\n  toast(ok ? "Saved" : "Could not save");\n  return ok;\n}'
       }
     />
   ),

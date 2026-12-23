@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { TbGitBranch, TbRocket } from "react-icons/tb";
-import { Button } from "@/components/ui/button";
-import { ToggleGroup } from "@/components/ui/toggle-group";
-import { WorkflowQueue, type WorkflowRun, type WorkflowStatus } from "@/components/ui/workflow-queue";
+import { Button } from "@/components/ui/kolam/button";
+import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
+import { WorkflowQueue, type WorkflowRun, type WorkflowStatus } from "@/components/ui/kolam/workflow-queue";
 import { ColorDots } from "./shared";
 
 const now = () =>

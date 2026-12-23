@@ -1,4 +1,4 @@
-import type { RegionArc, RegionCallout, RegionHeatPoint, RegionMarker } from "@/components/ui/globe";
+import type { RegionArc, RegionCallout, RegionHeatPoint, RegionMarker } from "@/components/ui/kolam/globe";
 
 // Data reliability engineering (DRE) demo. Everything here is sample content; figures are made up.
 //

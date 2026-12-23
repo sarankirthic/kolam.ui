@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useContext, useEffect } from "react";
 import { TbVolume, TbVolumeOff } from "react-icons/tb";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
-import { InterfaceSounds, playSound, setSoundPack, type SoundPack } from "@/components/ui/sound";
+import { DropdownMenu } from "@/components/ui/kolam/dropdown-menu";
+import { InterfaceSounds, playSound, setSoundPack, type SoundPack } from "@/components/ui/kolam/sound";
 import { useSaved } from "./sidebar";
 
 type Choice = SoundPack | "off";

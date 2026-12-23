@@ -1,9 +1,9 @@
 import { type MouseEvent, useEffect, useState } from "react";
 import { TbMenu2 } from "react-icons/tb";
 import { Outlet, useLocation, useNavigate } from "react-router";
-import { Button } from "@/components/ui/button";
-import { Sheet } from "@/components/ui/sheet";
-import { Toaster } from "@/components/ui/toast";
+import { Button } from "@/components/ui/kolam/button";
+import { Sheet } from "@/components/ui/kolam/sheet";
+import { Toaster } from "@/components/ui/kolam/toast";
 import { groups } from "@/demos/catalog";
 import { cn } from "@/lib/utils";
 import { ErrorBoundary } from "./ErrorBoundary";

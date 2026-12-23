@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import { KolamBoard, KolamStrip } from "@/components/kolam";
 import { PreviewCard } from "@/components/preview-card";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/kolam/button";
 import { entries, groups, pathTo } from "@/demos/catalog";
 import { cn } from "@/lib/utils";
 import { SearchMenu } from "@/layout/SearchMenu";

@@ -7,11 +7,11 @@ import {
   BentoShield,
   BentoStat,
   BentoWorkflow,
-} from "@/components/ui/bento-grid";
+} from "@/components/ui/kolam/bento-grid";
 
 const Globe = lazy(async () => {
   const [{ Globe }, { MARKERS, ARCS }, { useTheme }] = await Promise.all([
-    import("@/components/ui/globe"),
+    import("@/components/ui/kolam/globe"),
     import("./globe-data"),
     import("@/layout/theme"),
   ]);

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { TbUpload } from "react-icons/tb";
-import { AudioStream } from "@/components/ui/audio-stream";
-import { Button } from "@/components/ui/button";
-import { ToggleGroup } from "@/components/ui/toggle-group";
+import { AudioStream } from "@/components/ui/kolam/audio-stream";
+import { Button } from "@/components/ui/kolam/button";
+import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
 import { ColorDots } from "./shared";
 
 /** Twelve seconds of plucked notes, worked out here so the project needs no audio file. */

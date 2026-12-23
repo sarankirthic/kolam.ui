@@ -1,21 +1,21 @@
 import { type ReactNode } from "react";
 import { TbChevronDown, TbCopy, TbFolder, TbPlaylist, TbPencil, TbSearch, TbSettings, TbTrash } from "react-icons/tb";
-import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ContextMenu } from "@/components/ui/context-menu";
-import { Dialog } from "@/components/ui/dialog";
-import { Drawer } from "@/components/ui/drawer";
-import { DropdownMenu, type MenuItem } from "@/components/ui/dropdown-menu";
-import { Field } from "@/components/ui/form";
-import { HoverPreview } from "@/components/ui/hover-preview";
-import { Input } from "@/components/ui/input";
-import { Popover } from "@/components/ui/popover";
-import { Select } from "@/components/ui/select";
-import { Sheet } from "@/components/ui/sheet";
-import { Slider } from "@/components/ui/slider";
-import { toast } from "@/components/ui/toast";
-import { Tooltip } from "@/components/ui/tooltip";
+import { Avatar } from "@/components/ui/kolam/avatar";
+import { Button } from "@/components/ui/kolam/button";
+import { Checkbox } from "@/components/ui/kolam/checkbox";
+import { ContextMenu } from "@/components/ui/kolam/context-menu";
+import { Dialog } from "@/components/ui/kolam/dialog";
+import { Drawer } from "@/components/ui/kolam/drawer";
+import { DropdownMenu, type MenuItem } from "@/components/ui/kolam/dropdown-menu";
+import { Field } from "@/components/ui/kolam/form";
+import { HoverPreview } from "@/components/ui/kolam/hover-preview";
+import { Input } from "@/components/ui/kolam/input";
+import { Popover } from "@/components/ui/kolam/popover";
+import { Select } from "@/components/ui/kolam/select";
+import { Sheet } from "@/components/ui/kolam/sheet";
+import { Slider } from "@/components/ui/kolam/slider";
+import { toast } from "@/components/ui/kolam/toast";
+import { Tooltip } from "@/components/ui/kolam/tooltip";
 import { Fill, Row, cities, rupees } from "./shared";
 
 const menu: MenuItem[] = [
