@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
+import "./base-properties.css";
 
 /* Every component moves with these two curves. `spring` is for things that appear; `glide` is for things that travel. Both start at once and settle gently.
    Animate only translate, scale and opacity where you can: the browser runs those without redrawing the page. */

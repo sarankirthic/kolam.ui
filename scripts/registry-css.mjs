@@ -74,11 +74,14 @@ const BASE_TOKENS = [
 ];
 const BASE_THEME_EXTRA = ["shadow-raised", "shadow-popup", "ease-spring", "ease-glide"];
 
+// Keys are bare names ("field", not "--field"): the shadcn CLI adds the "--" itself when it
+// writes these into :root/.dark/@theme, and when it derives a --color-<name> utility for each
+// light/dark token. A key that already had "--" produced "var(----field)" in testing.
 function pick(map, names) {
   const out = {};
   for (const name of names) {
     if (!map.has(name)) throw new Error(`registry-css.mjs: expected "--${name}" in src/index.css, not found`);
-    out[`--${name}`] = map.get(name);
+    out[name] = map.get(name);
   }
   return out;
 }
@@ -98,22 +101,43 @@ const themeTheme = {
   ...pick(themeInlineVars, ["font-sans"]),
 };
 
-const keyframes = allBlocks(shared, "@keyframes").join("\n");
-const properties = allBlocks(shared, "@property").join("\n");
 const components = block(shared, "@layer components {");
-const reducedMotion = block(shared, "@media (prefers-reduced-motion: reduce) {");
+
+/** `selector { decls }`, flat (no nested rules), as the registry schema's "css" record wants it. */
+function flatRules(bodyText) {
+  const cleaned = bodyText.replace(/\/\*[\s\S]*?\*\//g, "");
+  const out = {};
+  for (const m of cleaned.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = m[1].replace(/\s+/g, " ").trim();
+    if (!selector) continue;
+    const decls = {};
+    for (const d of m[2].matchAll(/([\w-]+):\s*([^;]+);/g)) decls[d[1]] = d[2].replace(/\s+/g, " ").trim();
+    out[selector] = decls;
+  }
+  return out;
+}
+
+/** One `"@keyframes <name>": { ... }"` entry per keyframes block, in source order. */
+function keyframesEntries(text) {
+  const out = {};
+  for (const b of allBlocks(text, "@keyframes")) {
+    const name = b.match(/@keyframes\s+([\w-]+)/)[1];
+    out[`@keyframes ${name}`] = flatRules(b.slice(b.indexOf("{") + 1, -1));
+  }
+  return out;
+}
 
 export function buildRegistryCss() {
   return {
     baseCss: {
       cssVars: { light: baseLight, dark: baseDark, theme: baseTheme },
-      css: [
-        keyframes,
-        properties,
-        `@layer components {${components}}`,
-        `@media (prefers-reduced-motion: reduce) {${reducedMotion}}`,
-      ].join("\n\n"),
-      files: [],
+      css: {
+        "@layer components": flatRules(components),
+        ...keyframesEntries(shared),
+      },
+      // @property and the prefers-reduced-motion query aren't reliably carried by the "css"
+      // record, so they ship as a plain file (src/lib/kolam/base-properties.css) instead.
+      files: [{ repoPath: "src/lib/kolam/base-properties.css", target: "@lib/kolam/base-properties.css" }],
     },
     themeCss: {
       cssVars: { light: themeLight, dark: themeDark, theme: themeTheme },
