@@ -74,11 +74,14 @@ const BASE_TOKENS = [
 ];
 const BASE_THEME_EXTRA = ["shadow-raised", "shadow-popup", "ease-spring", "ease-glide"];
 
+// Keys are bare names ("field", not "--field"): the shadcn CLI adds the "--" itself when it
+// writes these into :root/.dark/@theme, and when it derives a --color-<name> utility for each
+// light/dark token. A key that already had "--" produced "var(----field)" in testing.
 function pick(map, names) {
   const out = {};
   for (const name of names) {
     if (!map.has(name)) throw new Error(`registry-css.mjs: expected "--${name}" in src/index.css, not found`);
-    out[`--${name}`] = map.get(name);
+    out[name] = map.get(name);
   }
   return out;
 }
