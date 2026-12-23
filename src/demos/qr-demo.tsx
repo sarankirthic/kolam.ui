@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { TbBolt, TbCoffee, TbHeart, TbPhotoPlus } from "react-icons/tb";
-import { Button } from "@/components/ui/button";
-import { Field } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { QRCode, type QRShape } from "@/components/ui/qr-code";
-import { ToggleGroup } from "@/components/ui/toggle-group";
+import { Button } from "@/components/ui/kolam/button";
+import { Field } from "@/components/ui/kolam/form";
+import { Input } from "@/components/ui/kolam/input";
+import { QRCode, type QRShape } from "@/components/ui/kolam/qr-code";
+import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
 
 const icons = { heart: <TbHeart />, coffee: <TbCoffee />, bolt: <TbBolt /> };
 const colors = [

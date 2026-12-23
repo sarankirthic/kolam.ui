@@ -11,23 +11,23 @@ import {
   TbUnderline,
   TbArrowBackUp,
 } from "react-icons/tb";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field, Form } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { InputDissolve } from "@/components/ui/input-dissolve";
-import { MagneticDropzone } from "@/components/ui/magnetic-dropzone";
-import { PhoneInput } from "@/components/ui/phone-input";
-import { RadioGroup } from "@/components/ui/radio-group";
-import { Select } from "@/components/ui/select";
-import { SignaturePad } from "@/components/ui/signature-pad";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
-import { TagInput } from "@/components/ui/tag-input";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/components/ui/toast";
-import { ToggleGroup } from "@/components/ui/toggle-group";
-import { Toolbar, ToolbarSeparator } from "@/components/ui/toolbar";
+import { Button } from "@/components/ui/kolam/button";
+import { Checkbox } from "@/components/ui/kolam/checkbox";
+import { Field, Form } from "@/components/ui/kolam/form";
+import { Input } from "@/components/ui/kolam/input";
+import { InputDissolve } from "@/components/ui/kolam/input-dissolve";
+import { MagneticDropzone } from "@/components/ui/kolam/magnetic-dropzone";
+import { PhoneInput } from "@/components/ui/kolam/phone-input";
+import { RadioGroup } from "@/components/ui/kolam/radio-group";
+import { Select } from "@/components/ui/kolam/select";
+import { SignaturePad } from "@/components/ui/kolam/signature-pad";
+import { Slider } from "@/components/ui/kolam/slider";
+import { Switch } from "@/components/ui/kolam/switch";
+import { TagInput } from "@/components/ui/kolam/tag-input";
+import { Textarea } from "@/components/ui/kolam/textarea";
+import { toast } from "@/components/ui/kolam/toast";
+import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
+import { Toolbar, ToolbarSeparator } from "@/components/ui/kolam/toolbar";
 import { Row, cities, rupees } from "./shared";
 
 const demos: Record<string, ReactNode> = {

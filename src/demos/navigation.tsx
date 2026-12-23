@@ -1,12 +1,12 @@
 import { type ReactNode } from "react";
 import { TbFolder, TbInbox, TbSearch, TbSettings } from "react-icons/tb";
-import { Avatar } from "@/components/ui/avatar";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Menubar } from "@/components/ui/menubar";
-import { Pagination } from "@/components/ui/pagination";
-import { Sidebar } from "@/components/ui/sidebar";
-import { Switch } from "@/components/ui/switch";
-import { Tabs } from "@/components/ui/tabs";
+import { Avatar } from "@/components/ui/kolam/avatar";
+import { Breadcrumb } from "@/components/ui/kolam/breadcrumb";
+import { Menubar } from "@/components/ui/kolam/menubar";
+import { Pagination } from "@/components/ui/kolam/pagination";
+import { Sidebar } from "@/components/ui/kolam/sidebar";
+import { Switch } from "@/components/ui/kolam/switch";
+import { Tabs } from "@/components/ui/kolam/tabs";
 import { Fill, SelectState, lorem } from "./shared";
 
 const demos: Record<string, ReactNode> = {

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Product } from "@/components/ui/product-cards";
+import type { Product } from "@/components/ui/kolam/product-cards";
 
 /* Invented products, drawn here so no brand's photos are used. */
 const Shot = ({ id, tint, children }: { id: string; tint: [string, string]; children: ReactNode }) => (

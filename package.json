@@ -2,13 +2,15 @@
   "name": "kolam-ui",
   "version": "4.4.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "details": "node scripts/details.mjs"
+    "details": "node scripts/details.mjs",
+    "registry": "node scripts/registry.mjs"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.0",

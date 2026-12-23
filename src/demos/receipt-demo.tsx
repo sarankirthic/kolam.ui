@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ToggleGroup } from "@/components/ui/toggle-group";
-import { type Track, TrackReceipt } from "@/components/ui/track-receipt";
+import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
+import { type Track, TrackReceipt } from "@/components/ui/kolam/track-receipt";
 
 /* Invented songs and artists. */
 const t = (title: string, artist: string, seconds: number): Track => ({ title, artist, seconds });

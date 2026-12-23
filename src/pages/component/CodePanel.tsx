@@ -11,11 +11,13 @@ import {
   TbRefresh,
 } from "react-icons/tb";
 import { IconButton } from "@/components/icon-button";
-import { CodeLines } from "@/components/ui/code-block";
+import { CodeLines } from "@/components/ui/kolam/code-block";
 import { type Details, type Entry, fileName, loadDetails, loadSource, loadStyles } from "@/demos/catalog";
 import { useSaved } from "@/layout/sidebar";
-import { Swap } from "@/lib/motion";
-import { clamp, cn, useCopy } from "@/lib/utils";
+import { Swap } from "@/lib/kolam/motion";
+import { cn } from "@/lib/utils";
+import { clamp, useCopy } from "@/lib/kolam/utils";
+import { REGISTRY_OWNER_REPO } from "@/registryConfig";
 
 /** Instructions to paste into a coding assistant. */
 function promptFor(entry: Entry, details: Details) {
@@ -29,11 +31,15 @@ function promptFor(entry: Entry, details: Details) {
 
 ${details.doc ?? entry.note}
 
-## Copy these files from Kolam UI, keeping the same paths
+## Install
+
+\`\`\`sh
+npx shadcn@latest add ${REGISTRY_OWNER_REPO}/${entry.id}
+\`\`\`
+
+Or by hand: copy these files from Kolam UI, keeping the same paths, then
 
 ${list}
-
-## Install
 
 ${details.packages.length ? `\`\`\`sh\nnpm install ${details.packages.join(" ")}\n\`\`\`` : "No packages are needed."}
 

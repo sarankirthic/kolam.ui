@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Globe } from "@/components/ui/globe";
-import { Switch } from "@/components/ui/switch";
+import { Globe } from "@/components/ui/kolam/globe";
+import { Switch } from "@/components/ui/kolam/switch";
 import { useTheme } from "@/layout/theme";
 import { ARCS, CALLOUTS, CITY_HEAT, MARKERS } from "./globe-data";
 

@@ -6,8 +6,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/accordion.tsx",
-      "src/components/ui/collapsible.tsx",
+      "src/components/ui/kolam/accordion.tsx",
+      "src/components/ui/kolam/collapsible.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -43,9 +44,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/advertisement.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/advertisement.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Always labelled as an ad. Dismissing asks why, then steps out of the way.",
@@ -105,8 +106,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/agent-map.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/agent-map.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "A light sketch map: places are positioned by latitude and longitude, with no map tiles or network calls.",
@@ -147,14 +148,15 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/ai-editor.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/components/ui/streaming-text.tsx",
-      "src/components/ui/textarea.tsx",
-      "src/components/ui/toolbar.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/ai-editor.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/components/ui/kolam/streaming-text.tsx",
+      "src/components/ui/kolam/textarea.tsx",
+      "src/components/ui/kolam/toolbar.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Select text to get rewrite actions. `onTransform` calls your model; nothing changes until the result is accepted.",
@@ -205,8 +207,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/alert.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/alert.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -249,7 +251,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/aspect-ratio.tsx",
+      "src/components/ui/kolam/aspect-ratio.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Give it a fixed height and `w-auto` to have it widen instead of growing taller.",
@@ -274,8 +276,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/attachment.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/attachment.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -322,10 +325,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/audio-stream.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/audio-stream.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "A sound wave made of dots that streams across the page. Runs by itself, or follows a microphone or an audio file.",
@@ -381,7 +385,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/avatar.tsx",
+      "src/components/ui/kolam/avatar.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Falls back to initials when the image is missing or fails to load.",
@@ -441,7 +445,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/badge.tsx",
+      "src/components/ui/kolam/badge.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -477,8 +481,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/bento-grid.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/bento-grid.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Boxes of different sizes that fit together. One across on phones, two when there is room, then six columns.",
@@ -582,11 +586,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/breadcrumb.tsx",
-      "src/components/ui/dropdown-menu.tsx",
-      "src/components/ui/direction.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/breadcrumb.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Long trails fold their middle into a menu.",
@@ -618,8 +623,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -652,9 +657,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/calendar.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/calendar.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Single dates by default. With `range`, the first click sets the start and the second sets the end.",
@@ -713,8 +718,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/card.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/card.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -749,9 +754,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/carousel.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/carousel.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Native scroll snapping, so touch and trackpads feel right.",
@@ -789,10 +795,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/chart.tsx",
-      "src/components/ui/table.tsx",
-      "src/components/ui/checkbox.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/chart.tsx",
+      "src/components/ui/kolam/table.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Line, area or bar on one axis, for values of zero or more. Up to eight series keep a fixed color order.",
@@ -851,12 +858,13 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/chat-history.tsx",
-      "src/components/ui/dropdown-menu.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/direction.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/chat-history.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -896,15 +904,16 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/chat-input.tsx",
-      "src/components/ui/attachment.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/select.tsx",
-      "src/components/ui/textarea.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/chat-input.tsx",
+      "src/components/ui/kolam/attachment.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/select.tsx",
+      "src/components/ui/kolam/textarea.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Enter sends, Shift+Enter adds a line. While a reply is running the button stops it.",
@@ -948,7 +957,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/checkbox.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -980,10 +989,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/code-block.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/code-block.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Light highlighting for JS, TS, Python and similar, with a title and a copy button.",
@@ -1061,7 +1071,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/collapsible.tsx",
+      "src/components/ui/kolam/collapsible.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -1110,8 +1121,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/color-palette.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/color-palette.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Click a swatch to copy it. Each one shows its contrast against the better of black or white text.",
@@ -1138,8 +1150,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/color-picker.tsx",
-      "src/components/ui/input.tsx",
+      "src/components/ui/kolam/color-picker.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -1180,11 +1193,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/combobox.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/select.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/combobox.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/select.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "A select you can type in. `onCreate` offers to add text that isn't in the list.",
@@ -1244,11 +1258,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/command-menu.tsx",
-      "src/components/ui/dialog.tsx",
-      "src/components/ui/kbd.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/command-menu.tsx",
+      "src/components/ui/kolam/dialog.tsx",
+      "src/components/ui/kolam/kbd.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -1294,14 +1309,15 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/composer.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/tag-input.tsx",
-      "src/components/ui/textarea.tsx",
-      "src/components/ui/toggle-group.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/composer.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/tag-input.tsx",
+      "src/components/ui/kolam/textarea.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "An email the assistant drafted. Switch versions, edit freely, then send with a few seconds to undo.",
@@ -1339,11 +1355,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/context-menu.tsx",
-      "src/components/ui/dropdown-menu.tsx",
-      "src/components/ui/direction.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/context-menu.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Right-click, long-press, or press Shift+F10 inside the area.",
@@ -1376,9 +1393,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/conversation.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/conversation.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Follows new messages, but stays put once the reader scrolls up.",
@@ -1412,13 +1429,14 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/conversion.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/select.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/conversion.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/select.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "`perBase` is how many of this unit equal one of the base unit. For money, pass your own rates.",
@@ -1466,20 +1484,21 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/crm-table.tsx",
-      "src/components/ui/avatar.tsx",
-      "src/components/ui/badge.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/dropdown-menu.tsx",
-      "src/components/ui/filter-chips.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/table.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/components/ui/direction.tsx",
-      "src/components/ui/checkbox.tsx",
-      "src/components/ui/popover.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/crm-table.tsx",
+      "src/components/ui/kolam/avatar.tsx",
+      "src/components/ui/kolam/badge.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/filter-chips.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/table.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Search, filter by stage, edit a stage in place, and act on several contacts at once.",
@@ -1522,8 +1541,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/dialog.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/dialog.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Set `alert` for decisions that need an explicit answer; clicking outside then does nothing.",
@@ -1688,8 +1708,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/direction.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Sets text direction for everything inside, including keyboard behaviour in menus.",
@@ -1722,10 +1742,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/document-agent.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/document-agent.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Suggested edits shown in place. Accept or reject each one, or take them all.",
@@ -1768,9 +1788,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/drawer.tsx",
-      "src/components/ui/dialog.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/drawer.tsx",
+      "src/components/ui/kolam/dialog.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Slides up from the bottom. Pull the handle down to close.",
@@ -1823,10 +1844,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/dropdown-menu.tsx",
-      "src/components/ui/direction.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -1904,9 +1926,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/emoji-picker.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/emoji-picker.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -1932,7 +1954,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/empty.tsx",
+      "src/components/ui/kolam/empty.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -1972,13 +1994,14 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/filter-chips.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/checkbox.tsx",
-      "src/components/ui/popover.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/filter-chips.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2017,8 +2040,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/floating-icons.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/floating-icons.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Icon tiles that drift around your content, over glowing dots. Extra icons take turns in the tiles.",
@@ -2065,7 +2088,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/form.tsx",
+      "src/components/ui/kolam/form.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Validates on submit, then clears each error as its field changes. `validate` returns a message per field name; an empty object means valid.",
@@ -2129,10 +2152,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/grouped-table.tsx",
-      "src/components/ui/table.tsx",
-      "src/components/ui/checkbox.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/grouped-table.tsx",
+      "src/components/ui/kolam/table.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Rows collected under headings that fold, each with its own summary.",
@@ -2183,7 +2206,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/halftone-dots.tsx",
+      "src/components/ui/kolam/halftone-dots.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Turns an image, or a slow built-in wave, into printed dots that swell near the pointer.",
@@ -2223,8 +2247,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/hover-card.tsx",
-      "src/components/ui/hover-card.css",
+      "src/components/ui/kolam/hover-card.tsx",
+      "src/components/ui/kolam/hover-card.css",
       "src/lib/utils.ts"
     ],
     "doc": "A linked card that lifts on hover, with an arrow that steps forward.",
@@ -2259,8 +2283,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/hover-preview.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/hover-preview.tsx",
+      "src/lib/kolam/floating.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Extra detail on hover or focus. Keep anything essential on the page itself.",
@@ -2299,13 +2323,14 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/image-gallery.tsx",
-      "src/components/ui/lightbox.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/dialog.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/image-gallery.tsx",
+      "src/components/ui/kolam/lightbox.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/dialog.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2337,8 +2362,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/image-generation.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/image-generation.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "A soft cloud of color that clears into the finished picture as `progress` goes from 0 to 100.",
@@ -2389,8 +2415,8 @@
   "immerse-card": {
     "packages": [],
     "files": [
-      "src/components/ui/immerse-card.tsx",
-      "src/components/ui/immerse-card.css"
+      "src/components/ui/kolam/immerse-card.tsx",
+      "src/components/ui/kolam/immerse-card.css"
     ],
     "parts": [
       {
@@ -2440,9 +2466,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/inline-citations.tsx",
-      "src/components/ui/hover-preview.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/inline-citations.tsx",
+      "src/components/ui/kolam/hover-preview.tsx",
+      "src/lib/kolam/floating.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Write [1] or [1,3] in the text; numbers match the order of `sources`.",
@@ -2475,10 +2501,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/input-dissolve.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/input-dissolve.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "On submit, the typed text breaks into dots and drifts off, then the field is ready again.",
@@ -2513,8 +2540,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/input-otp.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/input-otp.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "One real input under the drawn slots, so paste, autofill and screen readers work normally.",
@@ -2576,7 +2604,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/input.tsx",
+      "src/components/ui/kolam/input.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2602,7 +2630,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/item.tsx",
+      "src/components/ui/kolam/item.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "A row for lists and settings: media, text, then controls.",
@@ -2645,8 +2673,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/kanban-board.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/kanban-board.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Drag cards, or focus one and hold Alt with the arrow keys.",
@@ -2682,7 +2710,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/kbd.tsx",
+      "src/components/ui/kolam/kbd.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Lights up while the real key is held. \"mod\" shows as ⌘ on Apple devices and Ctrl elsewhere.",
@@ -2711,12 +2739,13 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/lightbox.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/dialog.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/lightbox.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/dialog.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2748,10 +2777,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/logo-carousel.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/morphing-icons.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/logo-carousel.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/morphing-icons.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "A moving strip with a pause control. It stays still when the system asks for less motion.",
@@ -2789,9 +2819,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/logo-picker.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/logo-picker.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2836,9 +2867,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/magnetic-dropzone.tsx",
-      "src/components/ui/attachment.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/magnetic-dropzone.tsx",
+      "src/components/ui/kolam/attachment.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "The target leans toward a dragged file, and pulls harder the closer it gets.",
@@ -2877,8 +2909,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/marker.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/marker.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Hand-drawn emphasis inside a sentence.",
@@ -2912,11 +2944,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/menubar.tsx",
-      "src/components/ui/dropdown-menu.tsx",
-      "src/components/ui/direction.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/menubar.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2949,11 +2982,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/message.tsx",
-      "src/components/ui/tooltip.tsx",
-      "src/components/ui/kbd.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/message.tsx",
+      "src/components/ui/kolam/tooltip.tsx",
+      "src/components/ui/kolam/kbd.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -2999,13 +3033,10 @@
     ]
   },
   "morphing-icons": {
-    "packages": [
-      "clsx",
-      "tailwind-merge"
-    ],
+    "packages": [],
     "files": [
-      "src/components/ui/morphing-icons.tsx",
-      "src/lib/utils.ts"
+      "src/components/ui/kolam/morphing-icons.tsx",
+      "src/lib/kolam/utils.ts"
     ],
     "parts": [
       {
@@ -3047,11 +3078,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/multi-select.tsx",
-      "src/components/ui/select.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/multi-select.tsx",
+      "src/components/ui/kolam/select.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -3102,9 +3134,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/navigation-menu.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/navigation-menu.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Site navigation. Panels open on click or hover and share one moving surface.",
@@ -3137,10 +3169,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/pagination.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/pagination.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -3181,8 +3214,8 @@
   "payment-card": {
     "packages": [],
     "files": [
-      "src/components/ui/payment-card.tsx",
-      "src/components/ui/payment-card.css"
+      "src/components/ui/kolam/payment-card.tsx",
+      "src/components/ui/kolam/payment-card.css"
     ],
     "parts": [
       {
@@ -3260,9 +3293,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/phone-input.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/phone-input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Reports the number in international form, such as +919876543210. Checks length only.",
@@ -3294,12 +3328,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/plan-card.tsx",
-      "src/components/ui/badge.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/card.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/plan-card.tsx",
+      "src/components/ui/kolam/badge.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/card.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Shows a plan before any work starts. Steps can be edited, removed or reordered.",
@@ -3344,8 +3378,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/popover.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -3394,7 +3429,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/product-cards.tsx",
+      "src/components/ui/kolam/product-cards.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Products an assistant found, in a row that scrolls sideways.",
@@ -3436,8 +3471,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/progress.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/progress.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Leave `value` out when you can't measure the work.",
@@ -3479,9 +3515,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/qr-code.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/qr-code.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "A QR code drawn in the browser, with an optional logo in the middle.",
@@ -3546,12 +3582,13 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/qr-tree.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/qr-code.tsx",
-      "src/components/ui/toggle-group.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/qr-tree.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/qr-code.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "A tree whose leaves sit on the dark squares of a QR code. From the side it is a tree, and from above it is a code that phones can scan. Drag to turn it, or click to switch views.",
@@ -3630,12 +3667,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/question-card.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/card.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/question-card.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/card.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "An agent asks one thing at a time. Answers can be changed before sending.",
@@ -3666,8 +3703,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/radio-group.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/radio-group.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -3720,9 +3758,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/reasoning-steps.tsx",
-      "src/components/ui/collapsible.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/reasoning-steps.tsx",
+      "src/components/ui/kolam/collapsible.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Open while thinking, then folds to one line that says how long it took.",
@@ -3757,9 +3796,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/region-map.tsx",
-      "src/components/ui/india-map.ts",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/region-map.tsx",
+      "src/components/ui/kolam/india-map.ts",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "India by state and union territory, as true shapes or as dots. Stronger color means more, and grey means no data.",
@@ -3809,7 +3849,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/resizable.tsx",
+      "src/components/ui/kolam/resizable.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Drag the divider, or focus it and use the arrow keys.",
@@ -3865,7 +3906,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/scroll-area.tsx",
+      "src/components/ui/kolam/scroll-area.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Native scrolling with thin bars, and a fade on any edge that hides more content.",
@@ -3889,8 +3930,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/seat-map.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/seat-map.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Rows are strings: \"o\" free, \"x\" taken, \"_\" aisle. Seat numbers skip aisles.",
@@ -3942,10 +3984,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/select.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/select.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4017,7 +4060,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/separator.tsx",
+      "src/components/ui/kolam/separator.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4048,9 +4091,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/sheet.tsx",
-      "src/components/ui/dialog.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/sheet.tsx",
+      "src/components/ui/kolam/dialog.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4106,11 +4150,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/sidebar.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/collapsible.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/sidebar.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/collapsible.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4158,9 +4203,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/signature-pad.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/signature-pad.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Stores strokes as SVG paths, so the result stays sharp at any size.",
@@ -4186,7 +4231,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/skeleton.tsx",
+      "src/components/ui/kolam/skeleton.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4203,7 +4248,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/slider.tsx",
+      "src/components/ui/kolam/slider.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "One value, or an array for a range.",
@@ -4266,9 +4312,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/sound.tsx",
-      "src/components/ui/switch.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/sound.tsx",
+      "src/components/ui/kolam/switch.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4318,7 +4365,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/spinner.tsx",
+      "src/components/ui/kolam/spinner.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4349,7 +4396,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/streaming-text.tsx",
+      "src/components/ui/kolam/streaming-text.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Reveals text as if it were arriving. Append to `text` while a real stream runs and it keeps up.",
@@ -4385,7 +4433,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/switch.tsx",
+      "src/components/ui/kolam/switch.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4433,9 +4482,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/table.tsx",
-      "src/components/ui/checkbox.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/table.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Sorts and selects on its own. Give each row a stable id with `rowId`.",
@@ -4490,8 +4539,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/tabs.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/tabs.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4535,8 +4585,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/tag-input.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/tag-input.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Enter or comma adds a tag. Backspace in an empty field removes the last one.",
@@ -4586,11 +4637,12 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/task-list.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/progress.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/task-list.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/progress.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4626,9 +4678,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/textarea.tsx",
-      "src/components/ui/input.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/textarea.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Grows with its content between minRows and maxRows.",
@@ -4659,11 +4712,11 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/toast.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/floating.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/toast.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4705,8 +4758,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/toggle-group.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Pick one, or several with `multiple`. Icon-only options keep their label for screen readers.",
@@ -4759,8 +4813,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/toolbar.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/toolbar.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "One tab stop; arrow keys move between the controls inside.",
@@ -4797,9 +4851,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/tooltip.tsx",
-      "src/components/ui/kbd.tsx",
-      "src/lib/floating.tsx",
+      "src/components/ui/kolam/tooltip.tsx",
+      "src/components/ui/kolam/kbd.tsx",
+      "src/lib/kolam/floating.tsx",
       "src/lib/utils.ts"
     ],
     "parts": [
@@ -4841,7 +4895,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/trace-waterfall.tsx",
+      "src/components/ui/kolam/trace-waterfall.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "Times are in milliseconds from the start of the run. Select a row for details.",
@@ -4874,10 +4928,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/track-receipt.tsx",
-      "src/components/ui/button.tsx",
-      "src/components/ui/spinner.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/track-receipt.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
       "src/lib/utils.ts"
     ],
     "doc": "A listening list printed like a shop receipt. Pass in tracks from any music service.",
@@ -4932,9 +4986,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/video.tsx",
-      "src/components/ui/morphing-icons.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/video.tsx",
+      "src/components/ui/kolam/morphing-icons.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Plays a file with its own controls, or a YouTube video in YouTube's player.",
@@ -4978,9 +5033,10 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/weather.tsx",
-      "src/components/ui/toggle-group.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/weather.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Temperatures come in as Celsius.",
@@ -5008,8 +5064,9 @@
       "tailwind-merge"
     ],
     "files": [
-      "src/components/ui/workflow-queue.tsx",
-      "src/lib/motion.tsx",
+      "src/components/ui/kolam/workflow-queue.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
       "src/lib/utils.ts"
     ],
     "doc": "Runs moving from queued to deployed, newest on top. Pass `runs` for your own, or leave it out for samples.",
@@ -5072,17 +5129,17 @@
       "three"
     ],
     "files": [
-      "src/components/ui/globe/Globe.tsx",
-      "src/components/ui/globe/Scene.tsx",
-      "src/components/ui/globe/core/icons.ts",
-      "src/components/ui/globe/core/motion.ts",
-      "src/components/ui/globe/core/overlay.ts",
-      "src/components/ui/globe/core/scene.ts",
-      "src/components/ui/globe/core/styles.ts",
-      "src/components/ui/globe/index.ts",
-      "src/components/ui/globe/landMask.ts",
-      "src/components/ui/globe/types.ts",
-      "src/components/ui/globe/utils.ts"
+      "src/components/ui/kolam/globe/Globe.tsx",
+      "src/components/ui/kolam/globe/Scene.tsx",
+      "src/components/ui/kolam/globe/core/icons.ts",
+      "src/components/ui/kolam/globe/core/motion.ts",
+      "src/components/ui/kolam/globe/core/overlay.ts",
+      "src/components/ui/kolam/globe/core/scene.ts",
+      "src/components/ui/kolam/globe/core/styles.ts",
+      "src/components/ui/kolam/globe/index.ts",
+      "src/components/ui/kolam/globe/landMask.ts",
+      "src/components/ui/kolam/globe/types.ts",
+      "src/components/ui/kolam/globe/utils.ts"
     ],
     "parts": [
       {

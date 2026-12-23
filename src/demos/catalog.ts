@@ -255,12 +255,12 @@ export const groups: Group[] = [
 export const entries = groups.flatMap((group) => group.entries.map((entry) => ({ ...entry, group })));
 export const pathTo = (id: string) => `/components/${id}`;
 
-const sources = import.meta.glob<string>("../components/ui/*.tsx", { query: "?raw", import: "default" });
+const sources = import.meta.glob<string>("../components/ui/kolam/*.tsx", { query: "?raw", import: "default" });
 /** Components made of several files live in a folder, and this is the main one. */
 const folders: Record<string, string> = { globe: "Globe.tsx" };
 export const fileName = (id: string) => folders[id] ?? `${id}.tsx`;
-const folderSources = import.meta.glob<string>("../components/ui/*/*.tsx", { query: "?raw", import: "default" });
-const styles = import.meta.glob<string>("../components/ui/*.css", { query: "?raw", import: "default" });
+const folderSources = import.meta.glob<string>("../components/ui/kolam/*/*.tsx", { query: "?raw", import: "default" });
+const styles = import.meta.glob<string>("../components/ui/kolam/*.css", { query: "?raw", import: "default" });
 
 export type Details = {
   packages: string[];
@@ -282,14 +282,14 @@ function once<T>(key: string, load: () => Promise<T>) {
 export const loadSource = (id: string) =>
   once(
     `source:${id}`,
-    folders[id] ? folderSources[`../components/ui/${id}/${folders[id]}`] : sources[`../components/ui/${id}.tsx`],
+    folders[id] ? folderSources[`../components/ui/kolam/${id}/${folders[id]}`] : sources[`../components/ui/kolam/${id}.tsx`],
   );
 /** Its stylesheet if it has one, otherwise the shared theme and keyframes. */
 export const loadStyles = (id: string) =>
   once(`styles:${id}`, async () => {
-    const own = styles[`../components/ui/${id}.css`];
+    const own = styles[`../components/ui/kolam/${id}.css`];
     if (own) return own();
-    if (id === "globe") return (await import("../components/ui/globe/core/styles")).REGION_GLOBE_CSS.trim();
+    if (id === "globe") return (await import("../components/ui/kolam/globe/core/styles")).REGION_GLOBE_CSS.trim();
     const { default: shared } = await import("../index.css?raw");
     return shared.split("/* Used by the app pages")[0].trim();
   });

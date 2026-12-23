@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { pathTo } from "@/demos/catalog";
 import { DemoView } from "@/demos/DemoView";
 import { previews } from "@/demos/previews";
-import { clamp } from "@/lib/utils";
+import { clamp } from "@/lib/kolam/utils";
 
 /** Lays the content out at its natural width, then shrinks it to fit. Tall content starts at the top and fades out. */
 function Fit({ id, group }: { id: string; group: string }) {

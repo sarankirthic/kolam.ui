@@ -1,7 +1,7 @@
 import { TbCompass } from "react-icons/tb";
 import { useNavigate } from "react-router";
-import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
+import { Button } from "@/components/ui/kolam/button";
+import { Empty } from "@/components/ui/kolam/empty";
 
 export function NotFoundPage() {
   const navigate = useNavigate();

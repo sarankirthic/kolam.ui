@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from "react";
 import { TbAlertTriangle } from "react-icons/tb";
-import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/empty";
+import { Button } from "@/components/ui/kolam/button";
+import { Empty } from "@/components/ui/kolam/empty";
 
 /** Keeps one broken page from taking down the app. Give it a `key` to reset it when the page changes. */
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {

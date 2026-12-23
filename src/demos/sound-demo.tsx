@@ -6,8 +6,8 @@ import {
   playSound,
   setSoundPack,
   useSoundPack,
-} from "@/components/ui/sound";
-import { ToggleGroup } from "@/components/ui/toggle-group";
+} from "@/components/ui/kolam/sound";
+import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
 import { useSoundChoice } from "@/layout/sound-setting";
 
 /** When each sound plays, and what makes it in the desi set. */

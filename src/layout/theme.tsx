@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { TbMoon, TbSun } from "react-icons/tb";
 import { IconButton } from "@/components/icon-button";
-import { Swap } from "@/lib/motion";
+import { Swap } from "@/lib/kolam/motion";
 
 type Theme = "dark" | "light";
 const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => void }>({

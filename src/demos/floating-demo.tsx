@@ -13,7 +13,7 @@ import {
   TbShield,
   TbSparkles,
 } from "react-icons/tb";
-import { FloatingIcons } from "@/components/ui/floating-icons";
+import { FloatingIcons } from "@/components/ui/kolam/floating-icons";
 import { ColorDots } from "./shared";
 
 export const floatIcons = [

@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
 import { groups, pathTo } from "@/demos/catalog";
-import { Glide } from "@/lib/motion";
+import { Glide } from "@/lib/kolam/motion";
 import { cn } from "@/lib/utils";
 
 export const SideNav = memo(function SideNav({ onNavigate }: { onNavigate?: () => void }) {

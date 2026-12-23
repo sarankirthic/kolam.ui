@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Tooltip } from "@/components/ui/tooltip";
+import { Tooltip } from "@/components/ui/kolam/tooltip";
 import { cn } from "@/lib/utils";
 
 /** The app's small toolbar button: 28px, with a 16px icon and its name in a tooltip. */

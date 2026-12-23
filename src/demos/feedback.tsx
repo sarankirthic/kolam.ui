@@ -1,13 +1,13 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { TbInbox, TbRefresh } from "react-icons/tb";
-import { Alert } from "@/components/ui/alert";
-import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Empty } from "@/components/ui/empty";
-import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
+import { Alert } from "@/components/ui/kolam/alert";
+import { Avatar } from "@/components/ui/kolam/avatar";
+import { Button } from "@/components/ui/kolam/button";
+import { Card } from "@/components/ui/kolam/card";
+import { Empty } from "@/components/ui/kolam/empty";
+import { Progress } from "@/components/ui/kolam/progress";
+import { Skeleton } from "@/components/ui/kolam/skeleton";
+import { Spinner } from "@/components/ui/kolam/spinner";
 import { Row } from "./shared";
 
 function SkeletonDemo() {
