@@ -2517,6 +2517,11 @@
           "path": "src/lib/kolam/motion.tsx",
           "type": "registry:lib",
           "target": "@lib/kolam/motion.tsx"
+        },
+        {
+          "path": "src/lib/kolam/base-properties.css",
+          "type": "registry:lib",
+          "target": "@lib/kolam/base-properties.css"
         }
       ],
       "cssVars": {
@@ -2574,7 +2579,371 @@
           "--shadow-popup": "var(--popup-shadow)"
         }
       },
-      "css": "@keyframes otp-wave {\n  40% {\n    translate: 0 -4px;\n  }\n}\n@keyframes digit-in {\n  from {\n    translate: 0 18%;\n    opacity: 0;\n  }\n}\n@keyframes word {\n  from {\n    opacity: 0;\n  }\n}\n@keyframes settle {\n  from {\n    background: color-mix(in srgb, var(--success) 40%, transparent);\n  }\n}\n@keyframes fade {\n  from {\n    opacity: 0;\n  }\n}\n@keyframes rise {\n  from {\n    opacity: 0;\n    translate: 0 4px;\n  }\n}\n@keyframes pop {\n  from {\n    opacity: 0;\n    scale: 0.985;\n  }\n}\n@keyframes swap {\n  from {\n    opacity: 0;\n    scale: 0.94;\n  }\n}\n@keyframes next {\n  from {\n    opacity: 0;\n    translate: 6px 0;\n  }\n}\n@keyframes prev {\n  from {\n    opacity: 0;\n    translate: -6px 0;\n  }\n}\n@keyframes slide-across {\n  from {\n    translate: -100% 0;\n  }\n  to {\n    translate: 100% 0;\n  }\n}\n@keyframes shimmer {\n  from {\n    background-position: 200% 0;\n  }\n  to {\n    background-position: -200% 0;\n  }\n}\n@keyframes marquee {\n  to {\n    transform: translateX(-50%);\n  }\n}\n@keyframes caret {\n  50% {\n    opacity: 0;\n  }\n}\n@keyframes shake {\n  20% {\n    translate: -4px;\n  }\n  45% {\n    translate: 3px;\n  }\n  70% {\n    translate: -2px;\n  }\n}\n@keyframes float {\n  50% {\n    translate: 0 -3px;\n  }\n}\n@keyframes ping-soft {\n  from {\n    scale: 1;\n    opacity: 0.6;\n  }\n  70%,\n  to {\n    scale: 2.6;\n    opacity: 0;\n  }\n}\n@keyframes draw {\n  from {\n    stroke-dashoffset: 1;\n  }\n  to {\n    stroke-dashoffset: 0;\n  }\n}\n@keyframes grow-x {\n  from {\n    scale: 0 1;\n  }\n}\n@keyframes grow-y {\n  from {\n    scale: 1 0;\n  }\n}\n@keyframes spin-arc {\n  0% {\n    stroke-dasharray: 4 60;\n    stroke-dashoffset: 0;\n  }\n  50% {\n    stroke-dasharray: 40 60;\n    stroke-dashoffset: -8;\n  }\n  100% {\n    stroke-dasharray: 4 60;\n    stroke-dashoffset: -56;\n  }\n}\n@keyframes rain {\n  from {\n    translate: 0 -2px;\n    opacity: 0;\n  }\n  40% {\n    opacity: 1;\n  }\n  to {\n    translate: 0 4px;\n    opacity: 0;\n  }\n}\n@keyframes sheen {\n  from {\n    translate: -120% 0;\n  }\n  to {\n    translate: 320% 0;\n  }\n}\n@keyframes bars {\n  50% {\n    scale: 1 0.25;\n  }\n}\n@keyframes reveal {\n  from {\n    --reveal: 0%;\n  }\n  to {\n    --reveal: 150%;\n  }\n}\n@keyframes cloud {\n  from {\n    transform: translate(-6%, -4%) scale(1);\n  }\n  to {\n    transform: translate(12%, 10%) scale(1.25);\n  }\n}\n@keyframes bento-step {\n  0%,\n  28% {\n    opacity: 1;\n    translate: 0 0;\n  }\n  36%,\n  92% {\n    opacity: 0.38;\n    translate: 0 1px;\n  }\n  100% {\n    opacity: 1;\n    translate: 0 0;\n  }\n}\n@keyframes bento-ring {\n  from {\n    opacity: 0.5;\n    scale: 0.55;\n  }\n  to {\n    opacity: 0;\n    scale: 1.25;\n  }\n}\n@keyframes bento-cursor {\n  0%,\n  8% {\n    transform: translate(0, 0);\n  }\n  30%,\n  44% {\n    transform: translate(var(--x1), var(--y1));\n  }\n  66%,\n  80% {\n    transform: translate(var(--x2), var(--y2));\n  }\n  100% {\n    transform: translate(0, 0);\n  }\n}\n@keyframes tile-drift {\n  from {\n    transform: translate(0, 0) rotate(var(--tilt));\n  }\n  to {\n    transform: translate(var(--dx), var(--dy)) rotate(calc(var(--tilt) * 0.75));\n  }\n}\n@keyframes dots-drift {\n  from {\n    transform: translate(-12%, 6%);\n  }\n  to {\n    transform: translate(14%, -8%);\n  }\n}\n@keyframes glow-breathe {\n  from {\n    transform: scale(0.96, 0.92);\n    opacity: 0.88;\n  }\n  to {\n    transform: scale(1.06, 1.08);\n    opacity: 1;\n  }\n}\n\n@property --reveal {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 150%;\n}\n@property --fade-top {\n  syntax: \"<length>\";\n  inherits: false;\n  initial-value: 0px;\n}\n@property --fade-bottom {\n  syntax: \"<length>\";\n  inherits: false;\n  initial-value: 0px;\n}\n\n@layer components {\n  /* Children arrive together, each easing in from just below. */\n  .stagger > * {\n    animation: rise 0.25s var(--ease-spring) backwards;\n  }\n\n  .shimmer {\n    position: relative;\n    overflow: hidden;\n  }\n  .shimmer::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(90deg, transparent, var(--shimmer, var(--accent)), transparent);\n    animation: slide-across 1.4s linear infinite;\n  }\n\n  /* Popups: driven by data-status from usePopupMotion. */\n  .popup {\n    transition:\n      opacity 0.16s ease-out,\n      scale 0.24s var(--ease-spring),\n      translate 0.24s var(--ease-spring);\n    will-change: scale, opacity;\n  }\n  .popup[data-status=\"initial\"],\n  .popup[data-status=\"unmounted\"] {\n    opacity: 0;\n    scale: 0.985;\n  }\n  .popup[data-status=\"initial\"][data-side=\"bottom\"] {\n    translate: 0 -4px;\n  }\n  .popup[data-status=\"initial\"][data-side=\"top\"] {\n    translate: 0 4px;\n  }\n  .popup[data-status=\"initial\"][data-side=\"right\"] {\n    translate: -4px 0;\n  }\n  .popup[data-status=\"initial\"][data-side=\"left\"] {\n    translate: 4px 0;\n  }\n  .popup[data-status=\"close\"] {\n    opacity: 0;\n    scale: 0.98;\n    transition-duration: 0.09s;\n    transition-timing-function: ease-in;\n  }\n\n  /* A soft light that follows the pointer. Needs onPointerMove={trackLight}. */\n  .lit {\n    position: relative;\n    isolation: isolate;\n  }\n  .lit::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: -1;\n    border-radius: inherit;\n    opacity: 0;\n    transition: opacity 0.4s;\n    pointer-events: none;\n    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0), var(--glow), transparent 70%);\n  }\n  .lit:hover::after {\n    opacity: 1;\n  }\n\n  .roll {\n    display: inline-flex;\n    align-items: baseline;\n    line-height: 1.25;\n  }\n  .roll-digit {\n    position: relative;\n    display: inline-block;\n    height: 1.25em;\n    overflow: clip;\n  }\n  .roll-digit::after {\n    content: attr(data-c);\n    visibility: hidden;\n  }\n  .roll-digit::before {\n    position: absolute;\n    top: 0;\n    left: 50%;\n    content: \"0\\A 1\\A 2\\A 3\\A 4\\A 5\\A 6\\A 7\\A 8\\A 9\";\n    display: block;\n    white-space: pre;\n    text-align: center;\n    translate: -50% calc(var(--d) * -1.25em);\n    transition: translate 0.3s var(--ease-glide);\n  }\n  .roll-char::before {\n    content: attr(data-c);\n    white-space: pre;\n  }\n\n  .sheen {\n    position: relative;\n    overflow: hidden;\n  }\n  .sheen::before {\n    content: \"\";\n    position: absolute;\n    inset-block: 0;\n    left: 0;\n    width: 40%;\n    translate: -120% 0;\n    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent);\n    pointer-events: none;\n  }\n  .sheen:hover::before {\n    animation: sheen 0.6s ease-out;\n  }\n  .sheen-loop::before {\n    animation: sheen 2.2s ease-in-out infinite;\n  }\n\n  .text-shimmer {\n    background: linear-gradient(90deg, var(--muted-foreground) 35%, var(--foreground) 50%, var(--muted-foreground) 65%)\n      0 0 / 200% 100%;\n    -webkit-background-clip: text;\n    background-clip: text;\n    color: transparent;\n    animation: shimmer 1.8s linear infinite;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *,\n  ::before,\n  ::after {\n    animation-duration: 0.01ms !important;\n    animation-delay: 0s !important;\n    transition-delay: 0s !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}",
+      "css": {
+        "@layer components": {
+          ".stagger > *": {
+            "animation": "rise 0.25s var(--ease-spring) backwards"
+          },
+          ".shimmer": {
+            "position": "relative",
+            "overflow": "hidden"
+          },
+          ".shimmer::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "0",
+            "background": "linear-gradient(90deg, transparent, var(--shimmer, var(--accent)), transparent)",
+            "animation": "slide-across 1.4s linear infinite"
+          },
+          ".popup": {
+            "transition": "opacity 0.16s ease-out, scale 0.24s var(--ease-spring), translate 0.24s var(--ease-spring)",
+            "will-change": "scale, opacity"
+          },
+          ".popup[data-status=\"initial\"], .popup[data-status=\"unmounted\"]": {
+            "opacity": "0",
+            "scale": "0.985"
+          },
+          ".popup[data-status=\"initial\"][data-side=\"bottom\"]": {
+            "translate": "0 -4px"
+          },
+          ".popup[data-status=\"initial\"][data-side=\"top\"]": {
+            "translate": "0 4px"
+          },
+          ".popup[data-status=\"initial\"][data-side=\"right\"]": {
+            "translate": "-4px 0"
+          },
+          ".popup[data-status=\"initial\"][data-side=\"left\"]": {
+            "translate": "4px 0"
+          },
+          ".popup[data-status=\"close\"]": {
+            "opacity": "0",
+            "scale": "0.98",
+            "transition-duration": "0.09s",
+            "transition-timing-function": "ease-in"
+          },
+          ".lit": {
+            "position": "relative",
+            "isolation": "isolate"
+          },
+          ".lit::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "0",
+            "z-index": "-1",
+            "border-radius": "inherit",
+            "opacity": "0",
+            "transition": "opacity 0.4s",
+            "pointer-events": "none",
+            "background": "radial-gradient(260px circle at var(--mx, 50%) var(--my, 0), var(--glow), transparent 70%)"
+          },
+          ".lit:hover::after": {
+            "opacity": "1"
+          },
+          ".roll": {
+            "display": "inline-flex",
+            "align-items": "baseline",
+            "line-height": "1.25"
+          },
+          ".roll-digit": {
+            "position": "relative",
+            "display": "inline-block",
+            "height": "1.25em",
+            "overflow": "clip"
+          },
+          ".roll-digit::after": {
+            "content": "attr(data-c)",
+            "visibility": "hidden"
+          },
+          ".roll-digit::before": {
+            "position": "absolute",
+            "top": "0",
+            "left": "50%",
+            "content": "\"0\\A 1\\A 2\\A 3\\A 4\\A 5\\A 6\\A 7\\A 8\\A 9\"",
+            "display": "block",
+            "white-space": "pre",
+            "text-align": "center",
+            "translate": "-50% calc(var(--d) * -1.25em)",
+            "transition": "translate 0.3s var(--ease-glide)"
+          },
+          ".roll-char::before": {
+            "content": "attr(data-c)",
+            "white-space": "pre"
+          },
+          ".sheen": {
+            "position": "relative",
+            "overflow": "hidden"
+          },
+          ".sheen::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset-block": "0",
+            "left": "0",
+            "width": "40%",
+            "translate": "-120% 0",
+            "background": "linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent)",
+            "pointer-events": "none"
+          },
+          ".sheen:hover::before": {
+            "animation": "sheen 0.6s ease-out"
+          },
+          ".sheen-loop::before": {
+            "animation": "sheen 2.2s ease-in-out infinite"
+          },
+          ".text-shimmer": {
+            "background": "linear-gradient(90deg, var(--muted-foreground) 35%, var(--foreground) 50%, var(--muted-foreground) 65%) 0 0 / 200% 100%",
+            "-webkit-background-clip": "text",
+            "background-clip": "text",
+            "color": "transparent",
+            "animation": "shimmer 1.8s linear infinite"
+          }
+        },
+        "@keyframes otp-wave": {
+          "40%": {
+            "translate": "0 -4px"
+          }
+        },
+        "@keyframes digit-in": {
+          "from": {
+            "translate": "0 18%",
+            "opacity": "0"
+          }
+        },
+        "@keyframes word": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes settle": {
+          "from": {
+            "background": "color-mix(in srgb, var(--success) 40%, transparent)"
+          }
+        },
+        "@keyframes fade": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes rise": {
+          "from": {
+            "opacity": "0",
+            "translate": "0 4px"
+          }
+        },
+        "@keyframes pop": {
+          "from": {
+            "opacity": "0",
+            "scale": "0.985"
+          }
+        },
+        "@keyframes swap": {
+          "from": {
+            "opacity": "0",
+            "scale": "0.94"
+          }
+        },
+        "@keyframes next": {
+          "from": {
+            "opacity": "0",
+            "translate": "6px 0"
+          }
+        },
+        "@keyframes prev": {
+          "from": {
+            "opacity": "0",
+            "translate": "-6px 0"
+          }
+        },
+        "@keyframes slide-across": {
+          "from": {
+            "translate": "-100% 0"
+          },
+          "to": {
+            "translate": "100% 0"
+          }
+        },
+        "@keyframes shimmer": {
+          "from": {
+            "background-position": "200% 0"
+          },
+          "to": {
+            "background-position": "-200% 0"
+          }
+        },
+        "@keyframes marquee": {
+          "to": {
+            "transform": "translateX(-50%)"
+          }
+        },
+        "@keyframes caret": {
+          "50%": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes shake": {
+          "20%": {
+            "translate": "-4px"
+          },
+          "45%": {
+            "translate": "3px"
+          },
+          "70%": {
+            "translate": "-2px"
+          }
+        },
+        "@keyframes float": {
+          "50%": {
+            "translate": "0 -3px"
+          }
+        },
+        "@keyframes ping-soft": {
+          "from": {
+            "scale": "1",
+            "opacity": "0.6"
+          },
+          "70%, to": {
+            "scale": "2.6",
+            "opacity": "0"
+          }
+        },
+        "@keyframes draw": {
+          "from": {
+            "stroke-dashoffset": "1"
+          },
+          "to": {
+            "stroke-dashoffset": "0"
+          }
+        },
+        "@keyframes grow-x": {
+          "from": {
+            "scale": "0 1"
+          }
+        },
+        "@keyframes grow-y": {
+          "from": {
+            "scale": "1 0"
+          }
+        },
+        "@keyframes spin-arc": {
+          "0%": {
+            "stroke-dasharray": "4 60",
+            "stroke-dashoffset": "0"
+          },
+          "50%": {
+            "stroke-dasharray": "40 60",
+            "stroke-dashoffset": "-8"
+          },
+          "100%": {
+            "stroke-dasharray": "4 60",
+            "stroke-dashoffset": "-56"
+          }
+        },
+        "@keyframes rain": {
+          "from": {
+            "translate": "0 -2px",
+            "opacity": "0"
+          },
+          "40%": {
+            "opacity": "1"
+          },
+          "to": {
+            "translate": "0 4px",
+            "opacity": "0"
+          }
+        },
+        "@keyframes sheen": {
+          "from": {
+            "translate": "-120% 0"
+          },
+          "to": {
+            "translate": "320% 0"
+          }
+        },
+        "@keyframes bars": {
+          "50%": {
+            "scale": "1 0.25"
+          }
+        },
+        "@keyframes reveal": {
+          "from": {
+            "--reveal": "0%"
+          },
+          "to": {
+            "--reveal": "150%"
+          }
+        },
+        "@keyframes cloud": {
+          "from": {
+            "transform": "translate(-6%, -4%) scale(1)"
+          },
+          "to": {
+            "transform": "translate(12%, 10%) scale(1.25)"
+          }
+        },
+        "@keyframes bento-step": {
+          "0%, 28%": {
+            "opacity": "1",
+            "translate": "0 0"
+          },
+          "36%, 92%": {
+            "opacity": "0.38",
+            "translate": "0 1px"
+          },
+          "100%": {
+            "opacity": "1",
+            "translate": "0 0"
+          }
+        },
+        "@keyframes bento-ring": {
+          "from": {
+            "opacity": "0.5",
+            "scale": "0.55"
+          },
+          "to": {
+            "opacity": "0",
+            "scale": "1.25"
+          }
+        },
+        "@keyframes bento-cursor": {
+          "0%, 8%": {
+            "transform": "translate(0, 0)"
+          },
+          "30%, 44%": {
+            "transform": "translate(var(--x1), var(--y1))"
+          },
+          "66%, 80%": {
+            "transform": "translate(var(--x2), var(--y2))"
+          },
+          "100%": {
+            "transform": "translate(0, 0)"
+          }
+        },
+        "@keyframes tile-drift": {
+          "from": {
+            "transform": "translate(0, 0) rotate(var(--tilt))"
+          },
+          "to": {
+            "transform": "translate(var(--dx), var(--dy)) rotate(calc(var(--tilt) * 0.75))"
+          }
+        },
+        "@keyframes dots-drift": {
+          "from": {
+            "transform": "translate(-12%, 6%)"
+          },
+          "to": {
+            "transform": "translate(14%, -8%)"
+          }
+        },
+        "@keyframes glow-breathe": {
+          "from": {
+            "transform": "scale(0.96, 0.92)",
+            "opacity": "0.88"
+          },
+          "to": {
+            "transform": "scale(1.06, 1.08)",
+            "opacity": "1"
+          }
+        }
+      },
       "docs": "Adds motion-reduction handling for your whole app (prefers-reduced-motion)."
     },
     {

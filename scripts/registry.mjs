@@ -111,7 +111,7 @@ function directImports(id) {
 }
 
 // --- base/theme CSS payloads (filled in by scripts/registry-css.mjs once it exists) ---
-let baseCss = { cssVars: {}, css: "", files: [] };
+let baseCss = { cssVars: {}, css: {}, files: [] };
 let themeCss = { cssVars: {} };
 const cssModulePath = path.join(root, "scripts/registry-css.mjs");
 if (fs.existsSync(cssModulePath)) {
@@ -161,7 +161,7 @@ items.push({
   files: [
     { path: "src/lib/kolam/utils.ts", type: "registry:lib", target: "@lib/kolam/utils.ts" },
     { path: "src/lib/kolam/motion.tsx", type: "registry:lib", target: "@lib/kolam/motion.tsx" },
-    ...baseCss.files,
+    ...baseCss.files.map((f) => ({ path: f.repoPath, type: "registry:lib", target: f.target })),
   ],
   cssVars: baseCss.cssVars,
   ...(baseCss.css ? { css: baseCss.css } : {}),
