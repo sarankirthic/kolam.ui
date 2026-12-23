@@ -1,0 +1,199 @@
+.tc {
+  --a: #12332b;
+  --b: #0a1f1b;
+  --fg: #e9f2d8;
+  --line: #9fd07a;
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 1.586;
+  container-type: inline-size;
+  perspective: 60rem;
+  cursor: pointer;
+  border-radius: 1.1rem;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tc[data-theme="ember"] {
+  --a: #d8492a;
+  --b: #9c2517;
+  --fg: #fff0dd;
+  --line: #ffc48a;
+}
+.tc[data-theme="ink"] {
+  --a: #23264a;
+  --b: #12132b;
+  --fg: #eceaff;
+  --line: #8f94ff;
+}
+.tc[data-theme="bone"] {
+  --a: #ece7da;
+  --b: #d5cdb9;
+  --fg: #27231a;
+  --line: #8a7b57;
+}
+.tc:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+
+/* Children ignore the pointer, so the hit area stays flat while the card leans. */
+.tc-body,
+.tc-turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.tc-body {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.tc-turn {
+  transform: rotateY(var(--turn, 0deg));
+}
+
+.tc-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4.6cqw;
+  color: var(--fg);
+  background: linear-gradient(150deg, var(--a), var(--b));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent),
+    0 1.2rem 2.4rem -1rem rgb(0 0 0 / 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  font:
+    500 3.7cqw/1.3 ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+.tc-face[data-side="back"] {
+  transform: rotateY(180deg);
+}
+
+.tc-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.3;
+}
+.tc-face[data-side="back"] .tc-lines {
+  transform: scaleX(-1);
+  opacity: 0.16;
+}
+
+.tc-issuer {
+  position: absolute;
+  left: 6.5cqw;
+  top: 6cqw;
+  font-size: 4.8cqw;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.tc-mark {
+  position: absolute;
+  right: 6.5cqw;
+  top: 6cqw;
+  height: 7.5cqw;
+  display: flex;
+  align-items: center;
+}
+.tc-mark svg {
+  height: 100%;
+  width: auto;
+}
+
+.tc-number {
+  position: absolute;
+  left: 6.5cqw;
+  bottom: 5.4cqw;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 4cqw;
+  font:
+    500 7.6cqw/1.16 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+}
+.tc-meta {
+  position: absolute;
+  right: 6.5cqw;
+  bottom: 6.2cqw;
+  max-width: 36cqw;
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-stripe {
+  position: absolute;
+  inset: 7cqw 0 auto;
+  height: 12.5cqw;
+  background: #0b0b0d;
+}
+.tc-sign {
+  position: absolute;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  top: 26cqw;
+  height: 10.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.4cqw 0 3.5cqw;
+  border-radius: 1.4cqw;
+  color: #1b1b1b;
+  background: repeating-linear-gradient(-12deg, #f6f3ea 0 1.2cqw, #ebe5d5 1.2cqw 2.4cqw);
+}
+.tc-hand {
+  font:
+    italic 400 5.2cqw/1 "Snell Roundhand",
+    "Segoe Script",
+    "Brush Script MT",
+    cursive;
+}
+.tc-code {
+  padding: 1.2cqw 2.8cqw;
+  border-radius: 0.9cqw;
+  background: #fff;
+  font:
+    600 5cqw/1.1 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+.tc-note {
+  position: absolute;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  bottom: 6cqw;
+  font-size: 3.3cqw;
+}
+
+.tc-glare {
+  position: absolute;
+  inset: -60%;
+  opacity: var(--lit, 0);
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.09) 46%,
+    rgb(255 255 255 / 0.3) 50%,
+    rgb(255 255 255 / 0.09) 54%,
+    transparent 60%
+  );
+  transform: translate(calc(var(--gx, 0) * 24%), calc(var(--gy, 0) * 12%));
+}

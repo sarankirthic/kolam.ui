@@ -1,0 +1,5346 @@
+{
+  "accordion": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/accordion.tsx",
+      "src/components/ui/collapsible.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Accordion",
+        "props": [
+          {
+            "name": "items",
+            "type": "{ id: string; title: ReactNode; content: ReactNode }[]",
+            "required": true
+          },
+          {
+            "name": "multiple",
+            "type": "boolean"
+          },
+          {
+            "name": "defaultOpen",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "advertisement": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/advertisement.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Always labelled as an ad. Dismissing asks why, then steps out of the way.",
+    "parts": [
+      {
+        "name": "Advertisement",
+        "props": [
+          {
+            "name": "sponsor",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "image",
+            "type": "ReactNode"
+          },
+          {
+            "name": "cta",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "reasons",
+            "type": "string[]",
+            "default": "[\"Not relevant\", \"Seen too often\", \"Covers the page\"]"
+          },
+          {
+            "name": "onDismiss",
+            "type": "(reason: string) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "agent-map": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/agent-map.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A light sketch map: places are positioned by latitude and longitude, with no map tiles or network calls.",
+    "parts": [
+      {
+        "name": "AgentMap",
+        "props": [
+          {
+            "name": "places",
+            "type": "Place[]",
+            "required": true
+          },
+          {
+            "name": "route",
+            "type": "boolean"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "onSelect",
+            "type": "(p: Place) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "ai-editor": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/ai-editor.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/components/ui/streaming-text.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/toolbar.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Select text to get rewrite actions. `onTransform` calls your model; nothing changes until the result is accepted.",
+    "parts": [
+      {
+        "name": "AIEditor",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "actions",
+            "type": "EditorAction[]",
+            "required": true
+          },
+          {
+            "name": "onTransform",
+            "type": "(text: string, action: string) => Promise<string>",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Document\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "alert": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/alert.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Alert",
+        "props": [
+          {
+            "name": "tone",
+            "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
+            "default": "\"info\""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "action",
+            "type": "ReactNode"
+          },
+          {
+            "name": "onDismiss",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          }
+        ]
+      }
+    ]
+  },
+  "aspect-ratio": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/aspect-ratio.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Give it a fixed height and `w-auto` to have it widen instead of growing taller.",
+    "parts": [
+      {
+        "name": "AspectRatio",
+        "native": "div",
+        "props": [
+          {
+            "name": "ratio",
+            "type": "number",
+            "default": "16 / 9"
+          }
+        ]
+      }
+    ]
+  },
+  "attachment": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/attachment.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Attachment",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "number"
+          },
+          {
+            "name": "preview",
+            "type": "string"
+          },
+          {
+            "name": "progress",
+            "type": "number"
+          },
+          {
+            "name": "error",
+            "type": "string"
+          },
+          {
+            "name": "onRemove",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "audio-stream": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/audio-stream.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A sound wave made of dots that streams across the page. Runs by itself, or follows a microphone or an audio file.",
+    "parts": [
+      {
+        "name": "AudioStream",
+        "props": [
+          {
+            "name": "source",
+            "type": "\"animation\" | \"microphone\" | \"file\"",
+            "default": "\"animation\""
+          },
+          {
+            "name": "src",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Sound wave\""
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"#ff5e1f\""
+          },
+          {
+            "name": "gap",
+            "type": "number",
+            "default": "5"
+          },
+          {
+            "name": "dot",
+            "type": "number",
+            "default": "1.6"
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "38"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "avatar": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/avatar.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Falls back to initials when the image is missing or fails to load.",
+    "parts": [
+      {
+        "name": "Avatar",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "src",
+            "type": "string"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "36"
+          },
+          {
+            "name": "status",
+            "type": "\"online\" | \"away\" | \"offline\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "AvatarGroup",
+        "props": [
+          {
+            "name": "people",
+            "type": "{ name: string; src?: string }[]",
+            "required": true
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "32"
+          }
+        ]
+      }
+    ]
+  },
+  "badge": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/badge.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Badge",
+        "props": [
+          {
+            "name": "tone",
+            "type": "BadgeTone",
+            "default": "\"neutral\""
+          },
+          {
+            "name": "dot",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "bento-grid": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/bento-grid.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Boxes of different sizes that fit together. One across on phones, two when there is room, then six columns.",
+    "parts": [
+      {
+        "name": "BentoGrid",
+        "native": "div",
+        "props": []
+      },
+      {
+        "name": "BentoCard",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "span",
+            "type": "\"2\" | \"3\" | \"4\" | \"6\"",
+            "default": "2"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "BentoWorkflow",
+        "props": [
+          {
+            "name": "steps",
+            "type": "typeof flow",
+            "default": "flow"
+          }
+        ]
+      },
+      {
+        "name": "BentoShield",
+        "props": []
+      },
+      {
+        "name": "BentoCursors",
+        "props": [
+          {
+            "name": "names",
+            "type": "[string, string]",
+            "default": "[\"Meera\", \"Arjun\"]"
+          }
+        ]
+      },
+      {
+        "name": "BentoLiveBars",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Orders this minute\""
+          },
+          {
+            "name": "count",
+            "type": "number",
+            "default": "22"
+          },
+          {
+            "name": "next",
+            "type": "() => number"
+          }
+        ]
+      },
+      {
+        "name": "BentoStat",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "breadcrumb": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/breadcrumb.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/direction.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Long trails fold their middle into a menu.",
+    "parts": [
+      {
+        "name": "Breadcrumb",
+        "props": [
+          {
+            "name": "items",
+            "type": "{ label: string; href?: string }[]",
+            "required": true
+          },
+          {
+            "name": "maxVisible",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "button": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Button",
+        "native": "button",
+        "props": [
+          {
+            "name": "variant",
+            "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+            "default": "\"primary\""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | \"icon-sm\"",
+            "default": "\"md\""
+          },
+          {
+            "name": "loading",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  },
+  "calendar": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/calendar.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Single dates by default. With `range`, the first click sets the start and the second sets the end.",
+    "parts": [
+      {
+        "name": "Calendar",
+        "props": [
+          {
+            "name": "value",
+            "type": "Date"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(d: Date) => void"
+          },
+          {
+            "name": "range",
+            "type": "DateRange | true"
+          },
+          {
+            "name": "onRangeChange",
+            "type": "(r: DateRange) => void"
+          },
+          {
+            "name": "min",
+            "type": "Date"
+          },
+          {
+            "name": "max",
+            "type": "Date"
+          },
+          {
+            "name": "isDisabled",
+            "type": "(d: Date) => boolean"
+          },
+          {
+            "name": "weekStartsOn",
+            "type": "0 | 1 | 6",
+            "default": "1"
+          },
+          {
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "card": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/card.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Card",
+        "native": "section",
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode"
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "action",
+            "type": "ReactNode"
+          },
+          {
+            "name": "footer",
+            "type": "ReactNode"
+          }
+        ]
+      }
+    ]
+  },
+  "carousel": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/carousel.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Native scroll snapping, so touch and trackpads feel right.",
+    "parts": [
+      {
+        "name": "Carousel",
+        "props": [
+          {
+            "name": "slides",
+            "type": "ReactNode[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "perView",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "chart": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/chart.tsx",
+      "src/components/ui/table.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Line, area or bar on one axis, for values of zero or more. Up to eight series keep a fixed color order.",
+    "parts": [
+      {
+        "name": "Chart",
+        "props": [
+          {
+            "name": "type",
+            "type": "\"line\" | \"area\" | \"bar\"",
+            "default": "\"line\""
+          },
+          {
+            "name": "data",
+            "type": "Record<string, string | number>[]",
+            "required": true
+          },
+          {
+            "name": "x",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "series",
+            "type": "Series[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "(n) => n.toLocaleString(\"en-IN\")"
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "default": "240"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "chat-history": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/chat-history.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/direction.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "ChatHistory",
+        "props": [
+          {
+            "name": "chats",
+            "type": "ChatEntry[]",
+            "required": true
+          },
+          {
+            "name": "active",
+            "type": "string"
+          },
+          {
+            "name": "onOpen",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "onChange",
+            "type": "(c: ChatEntry[]) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "chat-input": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/chat-input.tsx",
+      "src/components/ui/attachment.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Enter sends, Shift+Enter adds a line. While a reply is running the button stops it.",
+    "parts": [
+      {
+        "name": "ChatInput",
+        "props": [
+          {
+            "name": "onSend",
+            "type": "(text: string, files: File[], model?: string) => void",
+            "required": true
+          },
+          {
+            "name": "onStop",
+            "type": "() => void"
+          },
+          {
+            "name": "busy",
+            "type": "boolean"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Ask anything\""
+          },
+          {
+            "name": "models",
+            "type": "Option[]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "checkbox": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/checkbox.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Checkbox",
+        "native": "input",
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode"
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "indeterminate",
+            "type": "boolean",
+            "default": "false"
+          }
+        ]
+      }
+    ]
+  },
+  "code-block": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/code-block.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Light highlighting for JS, TS, Python and similar, with a title and a copy button.",
+    "parts": [
+      {
+        "name": "CodeLines",
+        "props": [
+          {
+            "name": "code",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "lines",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "highlight",
+            "type": "number[]",
+            "default": "[]"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Code\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "style",
+            "type": "CSSProperties"
+          }
+        ]
+      },
+      {
+        "name": "CodeBlock",
+        "props": [
+          {
+            "name": "code",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "lines",
+            "type": "boolean"
+          },
+          {
+            "name": "highlight",
+            "type": "number[]"
+          },
+          {
+            "name": "maxHeight",
+            "type": "number",
+            "default": "420"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "collapsible": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/collapsible.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Collapsible",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "triggerClassName",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "color-palette": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/color-palette.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Click a swatch to copy it. Each one shows its contrast against the better of black or white text.",
+    "parts": [
+      {
+        "name": "ColorPalette",
+        "props": [
+          {
+            "name": "swatches",
+            "type": "Swatch[]",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "color-picker": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/color-picker.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "ColorPicker",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"#0b5d66\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(hex: string) => void"
+          },
+          {
+            "name": "presets",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "combobox": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/combobox.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/select.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A select you can type in. `onCreate` offers to add text that isn't in the list.",
+    "parts": [
+      {
+        "name": "Combobox",
+        "props": [
+          {
+            "name": "options",
+            "type": "Option[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "onCreate",
+            "type": "(text: string) => void"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Search\""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "command-menu": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/command-menu.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/kbd.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "CommandMenu",
+        "props": [
+          {
+            "name": "commands",
+            "type": "Command[]",
+            "required": true
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "hotkey",
+            "type": "string | null",
+            "default": "\"k\""
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Search commands\""
+          },
+          {
+            "name": "trigger",
+            "type": "ReactElement<{ onClick?: () => void }>"
+          }
+        ]
+      }
+    ]
+  },
+  "composer": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/composer.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/tag-input.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/toggle-group.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "An email the assistant drafted. Switch versions, edit freely, then send with a few seconds to undo.",
+    "parts": [
+      {
+        "name": "Composer",
+        "props": [
+          {
+            "name": "drafts",
+            "type": "{ label: string; draft: Draft }[]",
+            "required": true
+          },
+          {
+            "name": "onSend",
+            "type": "(d: Draft) => void"
+          },
+          {
+            "name": "undoSeconds",
+            "type": "number",
+            "default": "5"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "context-menu": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/context-menu.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/direction.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Right-click, long-press, or press Shift+F10 inside the area.",
+    "parts": [
+      {
+        "name": "ContextMenu",
+        "props": [
+          {
+            "name": "items",
+            "type": "MenuItem[]",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "conversation": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/conversation.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Follows new messages, but stays put once the reader scrolls up.",
+    "parts": [
+      {
+        "name": "Conversation",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Conversation\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "conversion": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/conversion.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "`perBase` is how many of this unit equal one of the base unit. For money, pass your own rates.",
+    "parts": [
+      {
+        "name": "Conversion",
+        "props": [
+          {
+            "name": "units",
+            "type": "Unit[]",
+            "required": true
+          },
+          {
+            "name": "defaultFrom",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "defaultTo",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "defaultValue",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "note",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "crm-table": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/crm-table.tsx",
+      "src/components/ui/avatar.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/filter-chips.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/table.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/components/ui/direction.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/components/ui/popover.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Search, filter by stage, edit a stage in place, and act on several contacts at once.",
+    "parts": [
+      {
+        "name": "CrmTable",
+        "props": [
+          {
+            "name": "contacts",
+            "type": "Contact[]",
+            "required": true
+          },
+          {
+            "name": "onChange",
+            "type": "(c: Contact[]) => void"
+          },
+          {
+            "name": "stages",
+            "type": "string[]",
+            "default": "Object.keys(stageTone)"
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "default": "\"INR\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "dialog": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/dialog.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Set `alert` for decisions that need an explicit answer; clicking outside then does nothing.",
+    "parts": [
+      {
+        "name": "Modal",
+        "props": [
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void",
+            "required": true
+          },
+          {
+            "name": "side",
+            "type": "\"center\" | \"right\" | \"left\" | \"bottom\""
+          },
+          {
+            "name": "labelledBy",
+            "type": "string"
+          },
+          {
+            "name": "describedBy",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "\"dialog\" | \"alertdialog\""
+          },
+          {
+            "name": "dismissible",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "style",
+            "type": "CSSProperties"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "ModalFrame",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement<{ onClick?: () => void }>"
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "footer",
+            "type": "(close: () => void) => ReactNode"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode | ((close: () => void) => ReactNode)"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "side",
+            "type": "\"center\" | \"right\" | \"left\" | \"bottom\""
+          },
+          {
+            "name": "role",
+            "type": "\"dialog\" | \"alertdialog\""
+          },
+          {
+            "name": "dismissible",
+            "type": "boolean"
+          },
+          {
+            "name": "style",
+            "type": "CSSProperties"
+          },
+          {
+            "name": "handle",
+            "type": "ReactNode"
+          }
+        ]
+      },
+      {
+        "name": "Dialog",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement<{ onClick?: () => void }>"
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "footer",
+            "type": "(close: () => void) => ReactNode"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode | ((close: () => void) => ReactNode)"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "alert",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/direction.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Sets text direction for everything inside, including keyboard behaviour in menus.",
+    "parts": [
+      {
+        "name": "Direction",
+        "props": [
+          {
+            "name": "dir",
+            "type": "\"ltr\" | \"rtl\"",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "document-agent": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/document-agent.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Suggested edits shown in place. Accept or reject each one, or take them all.",
+    "parts": [
+      {
+        "name": "DocumentAgent",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "edits",
+            "type": "DocEdit[]",
+            "required": true
+          },
+          {
+            "name": "onDone",
+            "type": "(text: string) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "drawer": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/drawer.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Slides up from the bottom. Pull the handle down to close.",
+    "parts": [
+      {
+        "name": "Drawer",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement<{ onClick?: () => void }>"
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "footer",
+            "type": "(close: () => void) => ReactNode"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode | ((close: () => void) => ReactNode)"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "dropdown-menu": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/direction.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "MenuRoot",
+        "props": [
+          {
+            "name": "items",
+            "type": "MenuItem[]",
+            "required": true
+          },
+          {
+            "name": "placement",
+            "type": "Placement"
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "reference",
+            "type": "(props: Record<string, unknown>, open: boolean) => ReactNode"
+          },
+          {
+            "name": "point",
+            "type": "{ x: number; y: number } | null"
+          },
+          {
+            "name": "nested",
+            "type": "boolean"
+          },
+          {
+            "name": "closeAll",
+            "type": "() => void"
+          }
+        ]
+      },
+      {
+        "name": "DropdownMenu",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement",
+            "required": true
+          },
+          {
+            "name": "items",
+            "type": "MenuItem[]",
+            "required": true
+          },
+          {
+            "name": "placement",
+            "type": "Placement"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "emoji-picker": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/emoji-picker.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "EmojiPicker",
+        "props": [
+          {
+            "name": "onPick",
+            "type": "(emoji: string) => void",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "empty": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/empty.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Empty",
+        "props": [
+          {
+            "name": "icon",
+            "type": "ReactNode"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "action",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "filter-chips": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/filter-chips.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "FilterChips",
+        "props": [
+          {
+            "name": "filters",
+            "type": "FilterDef[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "FilterValue"
+          },
+          {
+            "name": "defaultValue",
+            "type": "FilterValue",
+            "default": "{}"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: FilterValue) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "floating-icons": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/floating-icons.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Icon tiles that drift around your content, over glowing dots. Extra icons take turns in the tiles.",
+    "parts": [
+      {
+        "name": "FloatingIcons",
+        "props": [
+          {
+            "name": "icons",
+            "type": "ReactNode[]",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"#ff5a14\""
+          },
+          {
+            "name": "glow",
+            "type": "string",
+            "default": "\"#ffe7a0\""
+          },
+          {
+            "name": "swapEvery",
+            "type": "number",
+            "default": "2000"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "form": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/form.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Validates on submit, then clears each error as its field changes. `validate` returns a message per field name; an empty object means valid.",
+    "parts": [
+      {
+        "name": "Form",
+        "native": "form",
+        "props": [
+          {
+            "name": "validate",
+            "type": "(values: Record<string, FormDataEntryValue>) => Record<string, string>"
+          },
+          {
+            "name": "onSubmit",
+            "type": "(values: Record<string, FormDataEntryValue>) => void"
+          }
+        ]
+      },
+      {
+        "name": "Field",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "hint",
+            "type": "ReactNode"
+          },
+          {
+            "name": "error",
+            "type": "string"
+          },
+          {
+            "name": "required",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "(props: { id: string; name: string; required?: boolean; \"aria-invalid\"?: true; \"aria-describedby\"?: string }) => ReactNode",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "grouped-table": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/grouped-table.tsx",
+      "src/components/ui/table.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Rows collected under headings that fold, each with its own summary.",
+    "parts": [
+      {
+        "name": "GroupedTable",
+        "props": [
+          {
+            "name": "columns",
+            "type": "Column<T>[]",
+            "required": true
+          },
+          {
+            "name": "rows",
+            "type": "T[]",
+            "required": true
+          },
+          {
+            "name": "rowId",
+            "type": "(r: T) => string",
+            "required": true
+          },
+          {
+            "name": "groupBy",
+            "type": "(r: T) => string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "type": "(rows: T[]) => ReactNode"
+          },
+          {
+            "name": "caption",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "halftone-dots": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/halftone-dots.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Turns an image, or a slow built-in wave, into printed dots that swell near the pointer.",
+    "parts": [
+      {
+        "name": "HalftoneDots",
+        "props": [
+          {
+            "name": "src",
+            "type": "string"
+          },
+          {
+            "name": "gap",
+            "type": "number",
+            "default": "9"
+          },
+          {
+            "name": "color",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Halftone pattern\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "hover-card": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/hover-card.tsx",
+      "src/components/ui/hover-card.css",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A linked card that lifts on hover, with an arrow that steps forward.",
+    "parts": [
+      {
+        "name": "HoverCard",
+        "native": "a",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "logo",
+            "type": "ReactNode",
+            "default": "\"Logo\""
+          },
+          {
+            "name": "linkLabel",
+            "type": "string",
+            "default": "\"Learn more\""
+          }
+        ]
+      }
+    ]
+  },
+  "hover-preview": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/hover-preview.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Extra detail on hover or focus. Keep anything essential on the page itself.",
+    "parts": [
+      {
+        "name": "HoverPreview",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "placement",
+            "type": "Placement",
+            "default": "\"bottom-start\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "image-gallery": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/image-gallery.tsx",
+      "src/components/ui/lightbox.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "ImageGallery",
+        "props": [
+          {
+            "name": "images",
+            "type": "(GalleryImage & { tall?: boolean; wide?: boolean })[]",
+            "required": true
+          },
+          {
+            "name": "columns",
+            "type": "number",
+            "default": "3"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "image-generation": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/image-generation.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A soft cloud of color that clears into the finished picture as `progress` goes from 0 to 100.",
+    "parts": [
+      {
+        "name": "ImageGeneration",
+        "props": [
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "src",
+            "type": "string"
+          },
+          {
+            "name": "progress",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "colors",
+            "type": "[string, string, string, string] | string[]",
+            "default": "[\"#f59e8b\", \"#8b7cf6\", \"#38bdf8\", \"#fbbf72\"]"
+          },
+          {
+            "name": "onRetry",
+            "type": "() => void"
+          },
+          {
+            "name": "ratio",
+            "type": "number",
+            "default": "4 / 3"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "immerse-card": {
+    "packages": [],
+    "files": [
+      "src/components/ui/immerse-card.tsx",
+      "src/components/ui/immerse-card.css"
+    ],
+    "parts": [
+      {
+        "name": "ImmerseCard",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "logo",
+            "type": "ReactNode"
+          },
+          {
+            "name": "tags",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "tagsLabel",
+            "type": "string",
+            "default": "\"Focus Areas\""
+          },
+          {
+            "name": "href",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "default": "\"\""
+          }
+        ]
+      }
+    ]
+  },
+  "inline-citations": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/inline-citations.tsx",
+      "src/components/ui/hover-preview.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Write [1] or [1,3] in the text; numbers match the order of `sources`.",
+    "parts": [
+      {
+        "name": "InlineCitations",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "sources",
+            "type": "Source[]",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "input-dissolve": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/input-dissolve.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "On submit, the typed text breaks into dots and drifts off, then the field is ready again.",
+    "parts": [
+      {
+        "name": "InputDissolve",
+        "props": [
+          {
+            "name": "onSubmit",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "placeholder",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "input-otp": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/input-otp.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One real input under the drawn slots, so paste, autofill and screen readers work normally.",
+    "parts": [
+      {
+        "name": "InputOTP",
+        "props": [
+          {
+            "name": "length",
+            "type": "number",
+            "default": "6"
+          },
+          {
+            "name": "groupEvery",
+            "type": "number",
+            "default": "3"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "onComplete",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "invalid",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"One-time code\""
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "input": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/input.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Input",
+        "native": "input",
+        "props": [
+          {
+            "name": "start",
+            "type": "ReactNode"
+          },
+          {
+            "name": "end",
+            "type": "ReactNode"
+          }
+        ]
+      }
+    ]
+  },
+  "item": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/item.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A row for lists and settings: media, text, then controls.",
+    "parts": [
+      {
+        "name": "Item",
+        "props": [
+          {
+            "name": "media",
+            "type": "ReactNode"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "end",
+            "type": "ReactNode"
+          },
+          {
+            "name": "href",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "kanban-board": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kanban-board.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Drag cards, or focus one and hold Alt with the arrow keys.",
+    "parts": [
+      {
+        "name": "KanbanBoard",
+        "props": [
+          {
+            "name": "columns",
+            "type": "{ id: string; title: string; limit?: number }[]",
+            "required": true
+          },
+          {
+            "name": "cards",
+            "type": "KanbanCard[]",
+            "required": true
+          },
+          {
+            "name": "onChange",
+            "type": "(c: KanbanCard[]) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "kbd": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kbd.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Lights up while the real key is held. \"mod\" shows as ⌘ on Apple devices and Ctrl elsewhere.",
+    "parts": [
+      {
+        "name": "Kbd",
+        "props": [
+          {
+            "name": "keys",
+            "type": "string[]",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "lightbox": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/lightbox.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Lightbox",
+        "props": [
+          {
+            "name": "images",
+            "type": "GalleryImage[]",
+            "required": true
+          },
+          {
+            "name": "index",
+            "type": "number | null",
+            "required": true
+          },
+          {
+            "name": "onIndexChange",
+            "type": "(i: number | null) => void",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "logo-carousel": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/logo-carousel.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/morphing-icons.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A moving strip with a pause control. It stays still when the system asks for less motion.",
+    "parts": [
+      {
+        "name": "LogoCarousel",
+        "props": [
+          {
+            "name": "logos",
+            "type": "{ name: string; logo: ReactNode }[]",
+            "required": true
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "default": "30"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Logos\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "logo-picker": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/logo-picker.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "LogoPicker",
+        "props": [
+          {
+            "name": "logos",
+            "type": "{ id: string; name: string; logo: ReactNode }[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "magnetic-dropzone": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/magnetic-dropzone.tsx",
+      "src/components/ui/attachment.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "The target leans toward a dragged file, and pulls harder the closer it gets.",
+    "parts": [
+      {
+        "name": "MagneticDropzone",
+        "props": [
+          {
+            "name": "onFiles",
+            "type": "(files: File[]) => void"
+          },
+          {
+            "name": "accept",
+            "type": "string"
+          },
+          {
+            "name": "multiple",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "hint",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "marker": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/marker.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Hand-drawn emphasis inside a sentence.",
+    "parts": [
+      {
+        "name": "Marker",
+        "props": [
+          {
+            "name": "kind",
+            "type": "\"highlight\" | \"underline\" | \"circle\" | \"strike\"",
+            "default": "\"highlight\""
+          },
+          {
+            "name": "color",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "menubar": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/menubar.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/direction.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Menubar",
+        "props": [
+          {
+            "name": "menus",
+            "type": "{ label: string; items: MenuItem[] }[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Application menu\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "message": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/message.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/components/ui/kbd.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Message",
+        "props": [
+          {
+            "name": "from",
+            "type": "\"user\" | \"assistant\"",
+            "required": true
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "time",
+            "type": "string"
+          },
+          {
+            "name": "copyText",
+            "type": "string"
+          },
+          {
+            "name": "onRetry",
+            "type": "() => void"
+          },
+          {
+            "name": "onFeedback",
+            "type": "(good: boolean) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "morphing-icons": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/morphing-icons.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "MorphingIcon",
+        "props": [
+          {
+            "name": "name",
+            "type": "MorphIconName",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "24"
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "default": "200"
+          },
+          {
+            "name": "strokeWidth",
+            "type": "number",
+            "default": "2"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "multi-select": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/multi-select.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "MultiSelect",
+        "props": [
+          {
+            "name": "options",
+            "type": "Option[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Select\""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "navigation-menu": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/navigation-menu.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Site navigation. Panels open on click or hover and share one moving surface.",
+    "parts": [
+      {
+        "name": "NavigationMenu",
+        "props": [
+          {
+            "name": "items",
+            "type": "NavEntry[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Main\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "pagination": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/pagination.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Pagination",
+        "props": [
+          {
+            "name": "pages",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "page",
+            "type": "number"
+          },
+          {
+            "name": "defaultPage",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "onPageChange",
+            "type": "(p: number) => void"
+          },
+          {
+            "name": "siblings",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "payment-card": {
+    "packages": [],
+    "files": [
+      "src/components/ui/payment-card.tsx",
+      "src/components/ui/payment-card.css"
+    ],
+    "parts": [
+      {
+        "name": "PaymentCard",
+        "native": "button",
+        "props": [
+          {
+            "name": "number",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "holder",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "expiry",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "code",
+            "type": "string"
+          },
+          {
+            "name": "issuer",
+            "type": "React.ReactNode"
+          },
+          {
+            "name": "mark",
+            "type": "React.ReactNode"
+          },
+          {
+            "name": "backNote",
+            "type": "React.ReactNode"
+          },
+          {
+            "name": "theme",
+            "type": "PaymentCardTheme",
+            "default": "\"moss\""
+          },
+          {
+            "name": "maxTilt",
+            "type": "number",
+            "default": "14"
+          },
+          {
+            "name": "glare",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "seed",
+            "type": "string"
+          },
+          {
+            "name": "defaultFlipped",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onFlippedChange",
+            "type": "(flipped: boolean) => void"
+          }
+        ]
+      }
+    ]
+  },
+  "phone-input": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/phone-input.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Reports the number in international form, such as +919876543210. Checks length only.",
+    "parts": [
+      {
+        "name": "PhoneInput",
+        "native": "input",
+        "props": [
+          {
+            "name": "countries",
+            "type": "Country[]"
+          },
+          {
+            "name": "defaultCountry",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(e164: string, complete: boolean) => void"
+          }
+        ]
+      }
+    ]
+  },
+  "plan-card": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/plan-card.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Shows a plan before any work starts. Steps can be edited, removed or reordered.",
+    "parts": [
+      {
+        "name": "PlanCard",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "type": "string"
+          },
+          {
+            "name": "steps",
+            "type": "string[]",
+            "required": true
+          },
+          {
+            "name": "onApprove",
+            "type": "(steps: string[]) => void"
+          },
+          {
+            "name": "onReject",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "popover": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/popover.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Popover",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "ReactNode | ((close: () => void) => ReactNode)",
+            "required": true
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "placement",
+            "type": "Placement",
+            "default": "\"bottom\""
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "product-cards": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/product-cards.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Products an assistant found, in a row that scrolls sideways.",
+    "parts": [
+      {
+        "name": "ProductCards",
+        "props": [
+          {
+            "name": "products",
+            "type": "Product[]",
+            "required": true
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "default": "\"INR\""
+          },
+          {
+            "name": "locale",
+            "type": "string",
+            "default": "\"en-IN\""
+          },
+          {
+            "name": "showDiscounts",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "progress": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/progress.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Leave `value` out when you can't measure the work.",
+    "parts": [
+      {
+        "name": "Progress",
+        "props": [
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "100"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "showValue",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "qr-code": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/qr-code.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A QR code drawn in the browser, with an optional logo in the middle.",
+    "parts": [
+      {
+        "name": "QRCode",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "176"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "logo",
+            "type": "ReactElement | string"
+          },
+          {
+            "name": "shape",
+            "type": "QRShape",
+            "default": "\"square\""
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"#171717\""
+          },
+          {
+            "name": "eyeColor",
+            "type": "string",
+            "default": "color"
+          },
+          {
+            "name": "background",
+            "type": "string",
+            "default": "\"#ffffff\""
+          },
+          {
+            "name": "download",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "qr-tree": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/qr-tree.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/qr-code.tsx",
+      "src/components/ui/toggle-group.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A tree whose leaves sit on the dark squares of a QR code. From the side it is a tree, and from above it is a code that phones can scan. Drag to turn it, or click to switch views.",
+    "parts": [
+      {
+        "name": "QRTree",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "season",
+            "type": "Season",
+            "default": "\"summer\""
+          },
+          {
+            "name": "scan",
+            "type": "boolean"
+          },
+          {
+            "name": "defaultScan",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onScanChange",
+            "type": "(scan: boolean) => void"
+          },
+          {
+            "name": "animate",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "ref",
+            "type": "Ref<QRTreeHandle>"
+          }
+        ]
+      },
+      {
+        "name": "QRTreeMaker",
+        "props": [
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"https://example.com\""
+          },
+          {
+            "name": "defaultSeason",
+            "type": "Season",
+            "default": "\"summer\""
+          },
+          {
+            "name": "maxLength",
+            "type": "number",
+            "default": "120"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "question-card": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/question-card.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "An agent asks one thing at a time. Answers can be changed before sending.",
+    "parts": [
+      {
+        "name": "QuestionCard",
+        "props": [
+          {
+            "name": "questions",
+            "type": "AgentQuestion[]",
+            "required": true
+          },
+          {
+            "name": "onSubmit",
+            "type": "(a: Record<string, string[]>) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "radio-group": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/radio-group.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "RadioGroup",
+        "props": [
+          {
+            "name": "options",
+            "type": "RadioOption[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "cards",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "reasoning-steps": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/reasoning-steps.tsx",
+      "src/components/ui/collapsible.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Open while thinking, then folds to one line that says how long it took.",
+    "parts": [
+      {
+        "name": "ReasoningSteps",
+        "props": [
+          {
+            "name": "steps",
+            "type": "ReasoningStep[]",
+            "required": true
+          },
+          {
+            "name": "thinking",
+            "type": "boolean"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "region-map": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/region-map.tsx",
+      "src/components/ui/india-map.ts",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "India by state and union territory, as true shapes or as dots. Stronger color means more, and grey means no data.",
+    "parts": [
+      {
+        "name": "RegionMap",
+        "props": [
+          {
+            "name": "values",
+            "type": "Record<string, number>",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "view",
+            "type": "\"shapes\" | \"dots\"",
+            "default": "\"shapes\""
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "(n) => n.toLocaleString(\"en-IN\")"
+          },
+          {
+            "name": "selected",
+            "type": "string"
+          },
+          {
+            "name": "onSelect",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "resizable": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/resizable.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Drag the divider, or focus it and use the arrow keys.",
+    "parts": [
+      {
+        "name": "Resizable",
+        "props": [
+          {
+            "name": "first",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "second",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "vertical",
+            "type": "boolean"
+          },
+          {
+            "name": "defaultSize",
+            "type": "number",
+            "default": "50"
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "default": "20"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "80"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Resize panels\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "scroll-area": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/scroll-area.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Native scrolling with thin bars, and a fade on any edge that hides more content.",
+    "parts": [
+      {
+        "name": "ScrollArea",
+        "native": "div",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "seat-map": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/seat-map.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Rows are strings: \"o\" free, \"x\" taken, \"_\" aisle. Seat numbers skip aisles.",
+    "parts": [
+      {
+        "name": "SeatMap",
+        "props": [
+          {
+            "name": "sections",
+            "type": "SeatSection[]",
+            "required": true
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "6"
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "default": "\"INR\""
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(seats: string[]) => void"
+          },
+          {
+            "name": "front",
+            "type": "string",
+            "default": "\"Screen\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "select": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/select.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Select",
+        "props": [
+          {
+            "name": "options",
+            "type": "Option[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Select\""
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "required",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "aria-invalid",
+            "type": "true"
+          },
+          {
+            "name": "aria-describedby",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "separator": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/separator.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Separator",
+        "props": [
+          {
+            "name": "vertical",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "sheet": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/sheet.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Sheet",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement<{ onClick?: () => void }>"
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "footer",
+            "type": "(close: () => void) => ReactNode"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode | ((close: () => void) => ReactNode)"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "side",
+            "type": "\"left\" | \"right\"",
+            "default": "\"right\""
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/sidebar.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/collapsible.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Sidebar",
+        "props": [
+          {
+            "name": "sections",
+            "type": "{ title?: string; items: SidebarItem[] }[]",
+            "required": true
+          },
+          {
+            "name": "active",
+            "type": "string"
+          },
+          {
+            "name": "onNavigate",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "header",
+            "type": "(collapsed: boolean) => ReactNode"
+          },
+          {
+            "name": "footer",
+            "type": "(collapsed: boolean) => ReactNode"
+          },
+          {
+            "name": "defaultCollapsed",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "signature-pad": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/signature-pad.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Stores strokes as SVG paths, so the result stays sharp at any size.",
+    "parts": [
+      {
+        "name": "SignaturePad",
+        "props": [
+          {
+            "name": "onChange",
+            "type": "(svg: string | null) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "skeleton": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/skeleton.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Skeleton",
+        "native": "div",
+        "props": []
+      }
+    ]
+  },
+  "slider": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/slider.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One value, or an array for a range.",
+    "parts": [
+      {
+        "name": "Slider",
+        "props": [
+          {
+            "name": "value",
+            "type": "T"
+          },
+          {
+            "name": "defaultValue",
+            "type": "T"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: T) => void"
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "100"
+          },
+          {
+            "name": "step",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "String"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "sound": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/sound.tsx",
+      "src/components/ui/switch.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "InterfaceSounds",
+        "props": [
+          {
+            "name": "on",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "volume",
+            "type": "number",
+            "default": "0.7"
+          }
+        ]
+      },
+      {
+        "name": "SoundMeter",
+        "props": [
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "SoundToggle",
+        "props": [
+          {
+            "name": "defaultOn",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "spinner": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Spinner",
+        "props": [
+          {
+            "name": "size",
+            "type": "number",
+            "default": "18"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Loading\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "streaming-text": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/streaming-text.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Reveals text as if it were arriving. Append to `text` while a real stream runs and it keeps up.",
+    "parts": [
+      {
+        "name": "StreamingText",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "60"
+          },
+          {
+            "name": "onDone",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "switch": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/switch.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Switch",
+        "props": [
+          {
+            "name": "checked",
+            "type": "boolean"
+          },
+          {
+            "name": "defaultChecked",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onCheckedChange",
+            "type": "(v: boolean) => void"
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "table": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/table.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Sorts and selects on its own. Give each row a stable id with `rowId`.",
+    "parts": [
+      {
+        "name": "Table",
+        "props": [
+          {
+            "name": "columns",
+            "type": "Column<T>[]",
+            "required": true
+          },
+          {
+            "name": "rows",
+            "type": "T[]",
+            "required": true
+          },
+          {
+            "name": "rowId",
+            "type": "(row: T) => string",
+            "required": true
+          },
+          {
+            "name": "caption",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "selected",
+            "type": "string[]"
+          },
+          {
+            "name": "onSelectedChange",
+            "type": "(ids: string[]) => void"
+          },
+          {
+            "name": "empty",
+            "type": "ReactNode",
+            "default": "\"Nothing here yet\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/tabs.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Tabs",
+        "props": [
+          {
+            "name": "tabs",
+            "type": "{ value: string; label: ReactNode; content: ReactNode; disabled?: boolean }[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "tag-input": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/tag-input.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Enter or comma adds a tag. Backspace in an empty field removes the last one.",
+    "parts": [
+      {
+        "name": "TagInput",
+        "props": [
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Add a tag\""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "max",
+            "type": "number"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "task-list": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/task-list.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/progress.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "TaskList",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "tasks",
+            "type": "AgentTask[]",
+            "required": true
+          },
+          {
+            "name": "onRetry",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "textarea": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Grows with its content between minRows and maxRows.",
+    "parts": [
+      {
+        "name": "Textarea",
+        "native": "textarea",
+        "props": [
+          {
+            "name": "minRows",
+            "type": "number",
+            "default": "3"
+          },
+          {
+            "name": "maxRows",
+            "type": "number",
+            "default": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "toast": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/toast.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "toast()",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "tone",
+            "type": "\"neutral\" | \"success\" | \"error\""
+          },
+          {
+            "name": "action",
+            "type": "{ label: string; onClick: () => void }"
+          },
+          {
+            "name": "duration",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "Toaster",
+        "props": []
+      }
+    ]
+  },
+  "toggle-group": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/toggle-group.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Pick one, or several with `multiple`. Icon-only options keep their label for screen readers.",
+    "parts": [
+      {
+        "name": "ToggleGroup",
+        "props": [
+          {
+            "name": "options",
+            "type": "ToggleOption[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "multiple",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "iconOnly",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "toolbar": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/toolbar.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One tab stop; arrow keys move between the controls inside.",
+    "parts": [
+      {
+        "name": "Toolbar",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "ToolbarSeparator",
+        "props": []
+      }
+    ]
+  },
+  "tooltip": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/tooltip.tsx",
+      "src/components/ui/kbd.tsx",
+      "src/lib/floating.tsx",
+      "src/lib/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Tooltip",
+        "props": [
+          {
+            "name": "content",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "shortcut",
+            "type": "string[]"
+          },
+          {
+            "name": "children",
+            "type": "ReactElement",
+            "required": true
+          },
+          {
+            "name": "placement",
+            "type": "Placement",
+            "default": "\"top\""
+          },
+          {
+            "name": "delay",
+            "type": "number",
+            "default": "350"
+          }
+        ]
+      }
+    ]
+  },
+  "trace-waterfall": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/trace-waterfall.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Times are in milliseconds from the start of the run. Select a row for details.",
+    "parts": [
+      {
+        "name": "TraceWaterfall",
+        "props": [
+          {
+            "name": "spans",
+            "type": "Span[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"Trace\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "track-receipt": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/track-receipt.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A listening list printed like a shop receipt. Pass in tracks from any music service.",
+    "parts": [
+      {
+        "name": "TrackReceipt",
+        "props": [
+          {
+            "name": "tracks",
+            "type": "Track[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"Top tracks\""
+          },
+          {
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "Date",
+            "default": "new Date()"
+          },
+          {
+            "name": "footer",
+            "type": "string",
+            "default": "\"Thank you for listening\""
+          },
+          {
+            "name": "download",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "video": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/video.tsx",
+      "src/components/ui/morphing-icons.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Plays a file with its own controls, or a YouTube video in YouTube's player.",
+    "parts": [
+      {
+        "name": "Video",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "src",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "youtube",
+            "type": "string"
+          },
+          {
+            "name": "poster",
+            "type": "string"
+          },
+          {
+            "name": "captions",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "weather": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/weather.tsx",
+      "src/components/ui/toggle-group.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Temperatures come in as Celsius.",
+    "parts": [
+      {
+        "name": "Weather",
+        "props": [
+          {
+            "name": "forecast",
+            "type": "Forecast",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "workflow-queue": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/workflow-queue.tsx",
+      "src/lib/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Runs moving from queued to deployed, newest on top. Pass `runs` for your own, or leave it out for samples.",
+    "parts": [
+      {
+        "name": "WorkflowQueue",
+        "props": [
+          {
+            "name": "runs",
+            "type": "WorkflowRun[]"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Deployments\""
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode"
+          },
+          {
+            "name": "badge",
+            "type": "ReactNode"
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"#ff5e1f\""
+          },
+          {
+            "name": "visible",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "fade",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "interval",
+            "type": "number",
+            "default": "2200"
+          },
+          {
+            "name": "labels",
+            "type": "WorkflowLabels"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "globe": {
+    "packages": [
+      "@react-three/fiber",
+      "three"
+    ],
+    "files": [
+      "src/components/ui/globe/Globe.tsx",
+      "src/components/ui/globe/Scene.tsx",
+      "src/components/ui/globe/core/icons.ts",
+      "src/components/ui/globe/core/motion.ts",
+      "src/components/ui/globe/core/overlay.ts",
+      "src/components/ui/globe/core/scene.ts",
+      "src/components/ui/globe/core/styles.ts",
+      "src/components/ui/globe/index.ts",
+      "src/components/ui/globe/landMask.ts",
+      "src/components/ui/globe/types.ts",
+      "src/components/ui/globe/utils.ts"
+    ],
+    "parts": [
+      {
+        "name": "Globe",
+        "props": [
+          {
+            "name": "width",
+            "type": "number | string",
+            "default": "\"100%\""
+          },
+          {
+            "name": "height",
+            "type": "number | string",
+            "default": "\"100%\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "style",
+            "type": "CSSProperties"
+          },
+          {
+            "name": "background",
+            "type": "RegionBackground"
+          },
+          {
+            "name": "backgroundColor",
+            "type": "string"
+          },
+          {
+            "name": "transparent",
+            "type": "boolean"
+          },
+          {
+            "name": "tone",
+            "type": "RegionTone",
+            "default": "\"auto\""
+          },
+          {
+            "name": "accentColor",
+            "type": "string",
+            "default": "\"#ff5a1f\""
+          },
+          {
+            "name": "dotColor",
+            "type": "string"
+          },
+          {
+            "name": "dotDensity",
+            "type": "number",
+            "default": "70000"
+          },
+          {
+            "name": "dotSize",
+            "type": "number",
+            "default": "0.0095"
+          },
+          {
+            "name": "dotShape",
+            "type": "\"square\" | \"round\"",
+            "default": "\"round\""
+          },
+          {
+            "name": "dotLayout",
+            "type": "\"grid\" | \"fibonacci\"",
+            "default": "\"fibonacci\""
+          },
+          {
+            "name": "showGraticule",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "graticuleStep",
+            "type": "number",
+            "default": "20"
+          },
+          {
+            "name": "showAtmosphere",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "minLatitude",
+            "type": "number",
+            "default": "-60"
+          },
+          {
+            "name": "rotationSpeed",
+            "type": "number",
+            "default": "0.04"
+          },
+          {
+            "name": "autoRotate",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "initialLongitude",
+            "type": "number",
+            "default": "-40"
+          },
+          {
+            "name": "tilt",
+            "type": "number",
+            "default": "24"
+          },
+          {
+            "name": "roll",
+            "type": "number",
+            "default": "16"
+          },
+          {
+            "name": "draggable",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "resumeDelay",
+            "type": "number",
+            "default": "1500"
+          },
+          {
+            "name": "parallaxAxes",
+            "type": "\"x\" | \"xy\"",
+            "default": "\"x\""
+          },
+          {
+            "name": "parallax",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "parallaxTilt",
+            "type": "number",
+            "default": "8"
+          },
+          {
+            "name": "parallaxShift",
+            "type": "number",
+            "default": "14"
+          },
+          {
+            "name": "pointerTarget",
+            "type": "\"container\" | \"window\"",
+            "default": "\"container\""
+          },
+          {
+            "name": "parallaxEase",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "markers",
+            "type": "RegionMarker[]",
+            "default": "[]"
+          },
+          {
+            "name": "arcs",
+            "type": "RegionArc[]",
+            "default": "[]"
+          },
+          {
+            "name": "callouts",
+            "type": "RegionCallout[]",
+            "default": "[]"
+          },
+          {
+            "name": "calloutMode",
+            "type": "\"front\" | \"all\"",
+            "default": "\"front\""
+          },
+          {
+            "name": "showArcs",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "showMarkers",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "showCallouts",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "arcWidth",
+            "type": "number",
+            "default": "2.2"
+          },
+          {
+            "name": "arcVisibility",
+            "type": "\"front\" | \"through\"",
+            "default": "\"front\""
+          },
+          {
+            "name": "heatPoints",
+            "type": "RegionHeatPoint[]",
+            "default": "[]"
+          },
+          {
+            "name": "heatmap",
+            "type": "boolean"
+          },
+          {
+            "name": "heatRadius",
+            "type": "number",
+            "default": "9"
+          },
+          {
+            "name": "heatScale",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "heatColors",
+            "type": "[string, string, string]"
+          },
+          {
+            "name": "scale",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "maxDpr",
+            "type": "number",
+            "default": "2"
+          },
+          {
+            "name": "fallback",
+            "type": "ReactNode"
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"Globe showing connected regions\""
+          }
+        ]
+      },
+      {
+        "name": "RegionIcon",
+        "props": [
+          {
+            "name": "name",
+            "type": "RegionIconName",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "18"
+          }
+        ]
+      }
+    ]
+  }
+}

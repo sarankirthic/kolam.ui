@@ -1,0 +1,161 @@
+/* Override any --hc-* variable on .hc-card to re-theme. */
+.hc-card {
+  --hc-ink: #1b3139;
+  --hc-surface: #ffffff;
+  --hc-media: #eeede9;
+  --hc-link: #0e538b;
+  --hc-font: "DM Sans", system-ui, sans-serif;
+  box-sizing: border-box;
+  font-family: var(--hc-font);
+  color: var(--hc-ink);
+}
+
+.hc-section {
+  container-type: inline-size; /* the grid follows the width of the section, not the window */
+  padding: 128px 24px 96px;
+  background: var(--hc-surface);
+}
+
+.hc-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  background: var(--hc-surface);
+  text-decoration: none;
+  transition: box-shadow 75ms ease;
+}
+
+.hc-card:hover,
+.hc-card:focus-visible {
+  box-shadow:
+    0 72px 104px rgb(27 49 57 / 0.07),
+    0 32px 40px rgb(27 49 57 / 0.05),
+    0 16px 24px rgb(27 49 57 / 0.04),
+    0 9px 13px rgb(27 49 57 / 0.035),
+    0 4px 8px rgb(27 49 57 / 0.04),
+    0 2px 3px rgb(27 49 57 / 0.02);
+}
+
+.hc-card:focus-visible {
+  outline: 2px solid var(--hc-link);
+  outline-offset: 3px;
+}
+
+.hc-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 340 / 178;
+  padding: 24px 48px;
+  background: var(--hc-media);
+}
+.hc-media > img,
+.hc-media > svg {
+  max-width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.hc-media > img,
+.hc-media > svg {
+  max-width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.hc-wordmark {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.hc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 16px;
+}
+
+.hc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 16px;
+}
+.hc-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.hc-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.hc-link {
+  color: var(--hc-link);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.hc-link {
+  color: var(--hc-link);
+  font-size: 16px;
+  line-height: 24px;
+}
+.hc-arrow {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+  transform-origin: left center;
+  transition: transform 150ms ease;
+}
+
+.hc-arrow {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+  transform-origin: left center;
+  transition: transform 150ms ease;
+}
+.hc-card:hover .hc-arrow,
+.hc-card:focus-visible .hc-arrow {
+  transform: translateX(2px) scale(1.35);
+}
+
+.hc-card:hover .hc-arrow,
+.hc-card:focus-visible .hc-arrow {
+  transform: translateX(2px) scale(1.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-card,
+  .hc-arrow {
+    transition: none;
+  }
+}
+
+/* Dark theme: the same card on the library's dark greys. */
+.dark .hc-card {
+  --hc-ink: #ededed;
+  --hc-surface: #222222;
+  --hc-media: #2e2e2e;
+  --hc-link: #7cb8ea;
+}
+.dark .hc-card:hover,
+.dark .hc-card:focus-visible {
+  box-shadow:
+    0 32px 40px rgb(0 0 0 / 0.3),
+    0 9px 13px rgb(0 0 0 / 0.25);
+}
