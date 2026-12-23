@@ -70,7 +70,7 @@ export function GroupedTable<T>({
                 </th>
               </tr>
               {open &&
-                mine.map((r, i) => (
+                mine.map((r) => (
                   <tr key={rowId(r)} className="animate-rise border-t border-border/60">
                     {columns.map((c) => (
                       <td key={c.key} className={cn("h-10 px-3", c.align === "end" && "text-end tabular-nums")}>

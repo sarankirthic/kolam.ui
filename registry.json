@@ -13,7 +13,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -33,8 +33,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -57,8 +57,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/morphing-icons#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/morphing-icons"
       ],
       "files": [
         {
@@ -81,8 +81,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -105,12 +105,12 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/spinner#shadcn-registry",
-        "sarankirthic/kolam.ui/streaming-text#shadcn-registry",
-        "sarankirthic/kolam.ui/textarea#shadcn-registry",
-        "sarankirthic/kolam.ui/toolbar#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/spinner",
+        "sarankirthic/kolam.ui/streaming-text",
+        "sarankirthic/kolam.ui/textarea",
+        "sarankirthic/kolam.ui/toolbar"
       ],
       "files": [
         {
@@ -130,7 +130,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -150,9 +150,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dialog#shadcn-registry",
-        "sarankirthic/kolam.ui/kbd#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dialog",
+        "sarankirthic/kolam.ui/kbd"
       ],
       "files": [
         {
@@ -175,9 +175,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -202,8 +202,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -226,7 +226,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -246,8 +246,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -271,8 +271,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/switch#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/switch"
       ],
       "files": [
         {
@@ -293,7 +293,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -313,7 +313,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -336,11 +336,11 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/tag-input#shadcn-registry",
-        "sarankirthic/kolam.ui/textarea#shadcn-registry",
-        "sarankirthic/kolam.ui/toggle-group#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/tag-input",
+        "sarankirthic/kolam.ui/textarea",
+        "sarankirthic/kolam.ui/toggle-group"
       ],
       "files": [
         {
@@ -363,7 +363,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -386,8 +386,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/toggle-group#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/toggle-group"
       ],
       "files": [
         {
@@ -407,10 +407,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry",
-        "sarankirthic/kolam.ui/select#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/select"
       ],
       "files": [
         {
@@ -433,8 +433,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -457,7 +457,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -477,8 +477,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/hover-preview#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/hover-preview"
       ],
       "files": [
         {
@@ -498,8 +498,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -522,7 +522,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -545,10 +545,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/progress#shadcn-registry",
-        "sarankirthic/kolam.ui/spinner#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/progress",
+        "sarankirthic/kolam.ui/spinner"
       ],
       "files": [
         {
@@ -571,7 +571,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -594,10 +594,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/badge#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/card#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/badge",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/card"
       ],
       "files": [
         {
@@ -620,10 +620,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/card#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/card",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -646,9 +646,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/collapsible#shadcn-registry",
-        "sarankirthic/kolam.ui/spinner#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/collapsible",
+        "sarankirthic/kolam.ui/spinner"
       ],
       "files": [
         {
@@ -668,9 +668,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dropdown-menu#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dropdown-menu",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -693,8 +693,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/tooltip#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/tooltip"
       ],
       "files": [
         {
@@ -717,11 +717,11 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/attachment#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/select#shadcn-registry",
-        "sarankirthic/kolam.ui/textarea#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/attachment",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/select",
+        "sarankirthic/kolam.ui/textarea"
       ],
       "files": [
         {
@@ -744,8 +744,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/checkbox#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/checkbox"
       ],
       "files": [
         {
@@ -768,14 +768,14 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/avatar#shadcn-registry",
-        "sarankirthic/kolam.ui/badge#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/dropdown-menu#shadcn-registry",
-        "sarankirthic/kolam.ui/filter-chips#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry",
-        "sarankirthic/kolam.ui/table#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/avatar",
+        "sarankirthic/kolam.ui/badge",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/dropdown-menu",
+        "sarankirthic/kolam.ui/filter-chips",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/table"
       ],
       "files": [
         {
@@ -798,8 +798,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/table#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/table"
       ],
       "files": [
         {
@@ -822,7 +822,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -842,8 +842,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/table#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/table"
       ],
       "files": [
         {
@@ -863,7 +863,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -889,7 +889,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -966,7 +966,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -986,7 +986,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1006,7 +1006,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1026,7 +1026,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1046,7 +1046,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1066,7 +1066,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1089,8 +1089,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/lightbox#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/lightbox"
       ],
       "files": [
         {
@@ -1110,9 +1110,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/dialog#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/dialog"
       ],
       "files": [
         {
@@ -1135,8 +1135,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -1159,10 +1159,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/qr-code#shadcn-registry",
-        "sarankirthic/kolam.ui/toggle-group#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/qr-code",
+        "sarankirthic/kolam.ui/toggle-group"
       ],
       "files": [
         {
@@ -1185,8 +1185,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -1209,7 +1209,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1234,7 +1234,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1259,7 +1259,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1285,8 +1285,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -1309,7 +1309,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1332,7 +1332,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1352,8 +1352,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -1377,9 +1377,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -1402,8 +1402,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -1426,7 +1426,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1449,8 +1449,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -1473,8 +1473,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/spinner#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/spinner"
       ],
       "files": [
         {
@@ -1494,7 +1494,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1514,7 +1514,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1534,7 +1534,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1554,7 +1554,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1574,7 +1574,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1594,7 +1594,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1614,8 +1614,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/attachment#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/attachment"
       ],
       "files": [
         {
@@ -1638,9 +1638,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -1664,10 +1664,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry",
-        "sarankirthic/kolam.ui/select#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/select",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -1691,9 +1691,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/select#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/select",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -1717,10 +1717,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/checkbox#shadcn-registry",
-        "sarankirthic/kolam.ui/popover#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/checkbox",
+        "sarankirthic/kolam.ui/popover"
       ],
       "files": [
         {
@@ -1743,8 +1743,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -1767,7 +1767,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1787,7 +1787,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1810,8 +1810,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -1831,8 +1831,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -1855,8 +1855,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
       ],
       "files": [
         {
@@ -1879,7 +1879,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1902,7 +1902,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1922,7 +1922,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1942,8 +1942,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/collapsible#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/collapsible"
       ],
       "files": [
         {
@@ -1963,7 +1963,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -1986,7 +1986,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2006,9 +2006,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/morphing-icons#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/morphing-icons"
       ],
       "files": [
         {
@@ -2028,7 +2028,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2048,7 +2048,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2068,7 +2068,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2088,7 +2088,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2108,7 +2108,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2128,8 +2128,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dropdown-menu#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dropdown-menu"
       ],
       "files": [
         {
@@ -2152,8 +2152,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
       ],
       "files": [
         {
@@ -2176,9 +2176,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/collapsible#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/collapsible"
       ],
       "files": [
         {
@@ -2201,8 +2201,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dropdown-menu#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dropdown-menu"
       ],
       "files": [
         {
@@ -2222,8 +2222,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -2247,8 +2247,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dialog#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dialog"
       ],
       "files": [
         {
@@ -2268,8 +2268,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dialog#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dialog"
       ],
       "files": [
         {
@@ -2289,8 +2289,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -2313,8 +2313,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -2337,9 +2337,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/kbd#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kbd",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -2362,9 +2362,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/direction#shadcn-registry",
-        "sarankirthic/kolam.ui/kolam-floating#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/direction",
+        "sarankirthic/kolam.ui/kolam-floating"
       ],
       "files": [
         {
@@ -2388,8 +2388,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry",
-        "sarankirthic/kolam.ui/dropdown-menu#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/dropdown-menu"
       ],
       "files": [
         {
@@ -2409,7 +2409,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2432,7 +2432,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2452,7 +2452,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2472,7 +2472,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2492,7 +2492,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "files": [
         {
@@ -2953,7 +2953,7 @@
       "description": "Floating UI positioning helpers used by popovers, menus and selects.",
       "registryDependencies": [
         "utils",
-        "sarankirthic/kolam.ui/kolam-base#shadcn-registry"
+        "sarankirthic/kolam.ui/kolam-base"
       ],
       "dependencies": [
         "@floating-ui/react@^0.27.0"
@@ -3040,113 +3040,113 @@
       "title": "All Kolam components",
       "description": "Every Kolam UI component in one install.",
       "registryDependencies": [
-        "sarankirthic/kolam.ui/input-otp#shadcn-registry",
-        "sarankirthic/kolam.ui/navigation-menu#shadcn-registry",
-        "sarankirthic/kolam.ui/video#shadcn-registry",
-        "sarankirthic/kolam.ui/carousel#shadcn-registry",
-        "sarankirthic/kolam.ui/ai-editor#shadcn-registry",
-        "sarankirthic/kolam.ui/morphing-icons#shadcn-registry",
-        "sarankirthic/kolam.ui/command-menu#shadcn-registry",
-        "sarankirthic/kolam.ui/toast#shadcn-registry",
-        "sarankirthic/kolam.ui/conversation#shadcn-registry",
-        "sarankirthic/kolam.ui/halftone-dots#shadcn-registry",
-        "sarankirthic/kolam.ui/audio-stream#shadcn-registry",
-        "sarankirthic/kolam.ui/sound#shadcn-registry",
-        "sarankirthic/kolam.ui/agent-map#shadcn-registry",
-        "sarankirthic/kolam.ui/product-cards#shadcn-registry",
-        "sarankirthic/kolam.ui/composer#shadcn-registry",
-        "sarankirthic/kolam.ui/image-generation#shadcn-registry",
-        "sarankirthic/kolam.ui/weather#shadcn-registry",
-        "sarankirthic/kolam.ui/conversion#shadcn-registry",
-        "sarankirthic/kolam.ui/document-agent#shadcn-registry",
-        "sarankirthic/kolam.ui/streaming-text#shadcn-registry",
-        "sarankirthic/kolam.ui/inline-citations#shadcn-registry",
-        "sarankirthic/kolam.ui/code-block#shadcn-registry",
-        "sarankirthic/kolam.ui/trace-waterfall#shadcn-registry",
-        "sarankirthic/kolam.ui/task-list#shadcn-registry",
-        "sarankirthic/kolam.ui/workflow-queue#shadcn-registry",
-        "sarankirthic/kolam.ui/plan-card#shadcn-registry",
-        "sarankirthic/kolam.ui/question-card#shadcn-registry",
-        "sarankirthic/kolam.ui/reasoning-steps#shadcn-registry",
-        "sarankirthic/kolam.ui/chat-history#shadcn-registry",
-        "sarankirthic/kolam.ui/message#shadcn-registry",
-        "sarankirthic/kolam.ui/chat-input#shadcn-registry",
-        "sarankirthic/kolam.ui/table#shadcn-registry",
-        "sarankirthic/kolam.ui/crm-table#shadcn-registry",
-        "sarankirthic/kolam.ui/grouped-table#shadcn-registry",
-        "sarankirthic/kolam.ui/kanban-board#shadcn-registry",
-        "sarankirthic/kolam.ui/chart#shadcn-registry",
-        "sarankirthic/kolam.ui/region-map#shadcn-registry",
-        "sarankirthic/kolam.ui/globe#shadcn-registry",
-        "sarankirthic/kolam.ui/item#shadcn-registry",
-        "sarankirthic/kolam.ui/avatar#shadcn-registry",
-        "sarankirthic/kolam.ui/badge#shadcn-registry",
-        "sarankirthic/kolam.ui/marker#shadcn-registry",
-        "sarankirthic/kolam.ui/kbd#shadcn-registry",
-        "sarankirthic/kolam.ui/attachment#shadcn-registry",
-        "sarankirthic/kolam.ui/image-gallery#shadcn-registry",
-        "sarankirthic/kolam.ui/lightbox#shadcn-registry",
-        "sarankirthic/kolam.ui/qr-code#shadcn-registry",
-        "sarankirthic/kolam.ui/qr-tree#shadcn-registry",
-        "sarankirthic/kolam.ui/track-receipt#shadcn-registry",
-        "sarankirthic/kolam.ui/immerse-card#shadcn-registry",
-        "sarankirthic/kolam.ui/hover-card#shadcn-registry",
-        "sarankirthic/kolam.ui/payment-card#shadcn-registry",
-        "sarankirthic/kolam.ui/advertisement#shadcn-registry",
-        "sarankirthic/kolam.ui/form#shadcn-registry",
-        "sarankirthic/kolam.ui/input#shadcn-registry",
-        "sarankirthic/kolam.ui/phone-input#shadcn-registry",
-        "sarankirthic/kolam.ui/input-dissolve#shadcn-registry",
-        "sarankirthic/kolam.ui/textarea#shadcn-registry",
-        "sarankirthic/kolam.ui/tag-input#shadcn-registry",
-        "sarankirthic/kolam.ui/signature-pad#shadcn-registry",
-        "sarankirthic/kolam.ui/button#shadcn-registry",
-        "sarankirthic/kolam.ui/toggle-group#shadcn-registry",
-        "sarankirthic/kolam.ui/toolbar#shadcn-registry",
-        "sarankirthic/kolam.ui/checkbox#shadcn-registry",
-        "sarankirthic/kolam.ui/radio-group#shadcn-registry",
-        "sarankirthic/kolam.ui/switch#shadcn-registry",
-        "sarankirthic/kolam.ui/slider#shadcn-registry",
-        "sarankirthic/kolam.ui/magnetic-dropzone#shadcn-registry",
-        "sarankirthic/kolam.ui/select#shadcn-registry",
-        "sarankirthic/kolam.ui/combobox#shadcn-registry",
-        "sarankirthic/kolam.ui/multi-select#shadcn-registry",
-        "sarankirthic/kolam.ui/filter-chips#shadcn-registry",
-        "sarankirthic/kolam.ui/calendar#shadcn-registry",
-        "sarankirthic/kolam.ui/seat-map#shadcn-registry",
-        "sarankirthic/kolam.ui/color-palette#shadcn-registry",
-        "sarankirthic/kolam.ui/color-picker#shadcn-registry",
-        "sarankirthic/kolam.ui/logo-picker#shadcn-registry",
-        "sarankirthic/kolam.ui/emoji-picker#shadcn-registry",
-        "sarankirthic/kolam.ui/bento-grid#shadcn-registry",
-        "sarankirthic/kolam.ui/floating-icons#shadcn-registry",
-        "sarankirthic/kolam.ui/card#shadcn-registry",
-        "sarankirthic/kolam.ui/accordion#shadcn-registry",
-        "sarankirthic/kolam.ui/collapsible#shadcn-registry",
-        "sarankirthic/kolam.ui/aspect-ratio#shadcn-registry",
-        "sarankirthic/kolam.ui/logo-carousel#shadcn-registry",
-        "sarankirthic/kolam.ui/separator#shadcn-registry",
-        "sarankirthic/kolam.ui/scroll-area#shadcn-registry",
-        "sarankirthic/kolam.ui/resizable#shadcn-registry",
-        "sarankirthic/kolam.ui/direction#shadcn-registry",
-        "sarankirthic/kolam.ui/tabs#shadcn-registry",
-        "sarankirthic/kolam.ui/breadcrumb#shadcn-registry",
-        "sarankirthic/kolam.ui/pagination#shadcn-registry",
-        "sarankirthic/kolam.ui/sidebar#shadcn-registry",
-        "sarankirthic/kolam.ui/menubar#shadcn-registry",
-        "sarankirthic/kolam.ui/dialog#shadcn-registry",
-        "sarankirthic/kolam.ui/sheet#shadcn-registry",
-        "sarankirthic/kolam.ui/drawer#shadcn-registry",
-        "sarankirthic/kolam.ui/popover#shadcn-registry",
-        "sarankirthic/kolam.ui/hover-preview#shadcn-registry",
-        "sarankirthic/kolam.ui/tooltip#shadcn-registry",
-        "sarankirthic/kolam.ui/dropdown-menu#shadcn-registry",
-        "sarankirthic/kolam.ui/context-menu#shadcn-registry",
-        "sarankirthic/kolam.ui/alert#shadcn-registry",
-        "sarankirthic/kolam.ui/progress#shadcn-registry",
-        "sarankirthic/kolam.ui/spinner#shadcn-registry",
-        "sarankirthic/kolam.ui/skeleton#shadcn-registry",
-        "sarankirthic/kolam.ui/empty#shadcn-registry"
+        "sarankirthic/kolam.ui/input-otp",
+        "sarankirthic/kolam.ui/navigation-menu",
+        "sarankirthic/kolam.ui/video",
+        "sarankirthic/kolam.ui/carousel",
+        "sarankirthic/kolam.ui/ai-editor",
+        "sarankirthic/kolam.ui/morphing-icons",
+        "sarankirthic/kolam.ui/command-menu",
+        "sarankirthic/kolam.ui/toast",
+        "sarankirthic/kolam.ui/conversation",
+        "sarankirthic/kolam.ui/halftone-dots",
+        "sarankirthic/kolam.ui/audio-stream",
+        "sarankirthic/kolam.ui/sound",
+        "sarankirthic/kolam.ui/agent-map",
+        "sarankirthic/kolam.ui/product-cards",
+        "sarankirthic/kolam.ui/composer",
+        "sarankirthic/kolam.ui/image-generation",
+        "sarankirthic/kolam.ui/weather",
+        "sarankirthic/kolam.ui/conversion",
+        "sarankirthic/kolam.ui/document-agent",
+        "sarankirthic/kolam.ui/streaming-text",
+        "sarankirthic/kolam.ui/inline-citations",
+        "sarankirthic/kolam.ui/code-block",
+        "sarankirthic/kolam.ui/trace-waterfall",
+        "sarankirthic/kolam.ui/task-list",
+        "sarankirthic/kolam.ui/workflow-queue",
+        "sarankirthic/kolam.ui/plan-card",
+        "sarankirthic/kolam.ui/question-card",
+        "sarankirthic/kolam.ui/reasoning-steps",
+        "sarankirthic/kolam.ui/chat-history",
+        "sarankirthic/kolam.ui/message",
+        "sarankirthic/kolam.ui/chat-input",
+        "sarankirthic/kolam.ui/table",
+        "sarankirthic/kolam.ui/crm-table",
+        "sarankirthic/kolam.ui/grouped-table",
+        "sarankirthic/kolam.ui/kanban-board",
+        "sarankirthic/kolam.ui/chart",
+        "sarankirthic/kolam.ui/region-map",
+        "sarankirthic/kolam.ui/globe",
+        "sarankirthic/kolam.ui/item",
+        "sarankirthic/kolam.ui/avatar",
+        "sarankirthic/kolam.ui/badge",
+        "sarankirthic/kolam.ui/marker",
+        "sarankirthic/kolam.ui/kbd",
+        "sarankirthic/kolam.ui/attachment",
+        "sarankirthic/kolam.ui/image-gallery",
+        "sarankirthic/kolam.ui/lightbox",
+        "sarankirthic/kolam.ui/qr-code",
+        "sarankirthic/kolam.ui/qr-tree",
+        "sarankirthic/kolam.ui/track-receipt",
+        "sarankirthic/kolam.ui/immerse-card",
+        "sarankirthic/kolam.ui/hover-card",
+        "sarankirthic/kolam.ui/payment-card",
+        "sarankirthic/kolam.ui/advertisement",
+        "sarankirthic/kolam.ui/form",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/phone-input",
+        "sarankirthic/kolam.ui/input-dissolve",
+        "sarankirthic/kolam.ui/textarea",
+        "sarankirthic/kolam.ui/tag-input",
+        "sarankirthic/kolam.ui/signature-pad",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/toggle-group",
+        "sarankirthic/kolam.ui/toolbar",
+        "sarankirthic/kolam.ui/checkbox",
+        "sarankirthic/kolam.ui/radio-group",
+        "sarankirthic/kolam.ui/switch",
+        "sarankirthic/kolam.ui/slider",
+        "sarankirthic/kolam.ui/magnetic-dropzone",
+        "sarankirthic/kolam.ui/select",
+        "sarankirthic/kolam.ui/combobox",
+        "sarankirthic/kolam.ui/multi-select",
+        "sarankirthic/kolam.ui/filter-chips",
+        "sarankirthic/kolam.ui/calendar",
+        "sarankirthic/kolam.ui/seat-map",
+        "sarankirthic/kolam.ui/color-palette",
+        "sarankirthic/kolam.ui/color-picker",
+        "sarankirthic/kolam.ui/logo-picker",
+        "sarankirthic/kolam.ui/emoji-picker",
+        "sarankirthic/kolam.ui/bento-grid",
+        "sarankirthic/kolam.ui/floating-icons",
+        "sarankirthic/kolam.ui/card",
+        "sarankirthic/kolam.ui/accordion",
+        "sarankirthic/kolam.ui/collapsible",
+        "sarankirthic/kolam.ui/aspect-ratio",
+        "sarankirthic/kolam.ui/logo-carousel",
+        "sarankirthic/kolam.ui/separator",
+        "sarankirthic/kolam.ui/scroll-area",
+        "sarankirthic/kolam.ui/resizable",
+        "sarankirthic/kolam.ui/direction",
+        "sarankirthic/kolam.ui/tabs",
+        "sarankirthic/kolam.ui/breadcrumb",
+        "sarankirthic/kolam.ui/pagination",
+        "sarankirthic/kolam.ui/sidebar",
+        "sarankirthic/kolam.ui/menubar",
+        "sarankirthic/kolam.ui/dialog",
+        "sarankirthic/kolam.ui/sheet",
+        "sarankirthic/kolam.ui/drawer",
+        "sarankirthic/kolam.ui/popover",
+        "sarankirthic/kolam.ui/hover-preview",
+        "sarankirthic/kolam.ui/tooltip",
+        "sarankirthic/kolam.ui/dropdown-menu",
+        "sarankirthic/kolam.ui/context-menu",
+        "sarankirthic/kolam.ui/alert",
+        "sarankirthic/kolam.ui/progress",
+        "sarankirthic/kolam.ui/spinner",
+        "sarankirthic/kolam.ui/skeleton",
+        "sarankirthic/kolam.ui/empty"
       ]
     }
   ]
