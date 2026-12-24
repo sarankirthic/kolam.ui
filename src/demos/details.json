@@ -369,7 +369,7 @@
           {
             "name": "speed",
             "type": "number",
-            "default": "38"
+            "default": "100"
           },
           {
             "name": "className",
@@ -2145,6 +2145,50 @@
       }
     ]
   },
+  "glyph-clock": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/glyph-clock.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "The current time as alien digits, repeated across the whole background. Read it as HHMMSS.",
+    "parts": [
+      {
+        "name": "GlyphClock",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "color",
+            "type": "string"
+          },
+          {
+            "name": "background",
+            "type": "string"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "30"
+          },
+          {
+            "name": "dim",
+            "type": "number",
+            "default": "0.35"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "grouped-table": {
     "packages": [
       "clsx",
@@ -2310,6 +2354,81 @@
           {
             "name": "className",
             "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "idle-snow": {
+    "packages": [],
+    "files": [
+      "src/components/ui/kolam/idle-snow.tsx"
+    ],
+    "doc": "Put one near the root of the app, and add `data-snow` to anything that should collect snow.",
+    "parts": [
+      {
+        "name": "IdleSnow",
+        "props": [
+          {
+            "name": "mode",
+            "type": "\"auto\" | \"on\" | \"off\""
+          },
+          {
+            "name": "texture",
+            "type": "\"smooth\" | \"dots\""
+          },
+          {
+            "name": "dotGap",
+            "type": "number"
+          },
+          {
+            "name": "idleAfter",
+            "type": "number"
+          },
+          {
+            "name": "fillTime",
+            "type": "number"
+          },
+          {
+            "name": "depth",
+            "type": "number"
+          },
+          {
+            "name": "capDepth",
+            "type": "number"
+          },
+          {
+            "name": "surfaces",
+            "type": "string"
+          },
+          {
+            "name": "density",
+            "type": "number"
+          },
+          {
+            "name": "wind",
+            "type": "number"
+          },
+          {
+            "name": "brush",
+            "type": "number"
+          },
+          {
+            "name": "melt",
+            "type": "number"
+          },
+          {
+            "name": "onSnowChange",
+            "type": "(snowing: boolean) => void"
+          },
+          {
+            "name": "ref",
+            "type": "Ref<IdleSnowHandle>"
+          },
+          {
+            "name": "zIndex",
+            "type": "number",
+            "default": "40"
           }
         ]
       }
@@ -2771,6 +2890,53 @@
       }
     ]
   },
+  "liquid-gradient": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/liquid-gradient.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Colors that flow into each other like liquid and part around the pointer.",
+    "parts": [
+      {
+        "name": "LiquidGradient",
+        "props": [
+          {
+            "name": "colors",
+            "type": "string[]",
+            "default": "DEFAULT_COLORS"
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "grain",
+            "type": "number",
+            "default": "0.1"
+          },
+          {
+            "name": "interactive",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "paused",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "logo-carousel": {
     "packages": [
       "clsx",
@@ -2931,6 +3097,61 @@
             "name": "children",
             "type": "ReactNode",
             "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "matrix-rain": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/matrix-rain.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Columns of characters falling down the screen. Put it behind your content, or let it fill a box.",
+    "parts": [
+      {
+        "name": "MatrixRain",
+        "props": [
+          {
+            "name": "characters",
+            "type": "\"katakana\" | \"binary\" | \"hex\" | \"letters\" | (string & {})",
+            "default": "\"katakana\""
+          },
+          {
+            "name": "color",
+            "type": "string"
+          },
+          {
+            "name": "background",
+            "type": "string"
+          },
+          {
+            "name": "head",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "16"
+          },
+          {
+            "name": "paused",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }
@@ -3211,6 +3432,77 @@
       }
     ]
   },
+  "particle-sphere": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/particle-sphere.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A draggable sphere of particles drawn in raw WebGL2, with an optional glyph lit up inside it.",
+    "parts": [
+      {
+        "name": "ParticleSphere",
+        "props": [
+          {
+            "name": "glyph",
+            "type": "string"
+          },
+          {
+            "name": "accent",
+            "type": "string"
+          },
+          {
+            "name": "highlight",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "number"
+          },
+          {
+            "name": "radius",
+            "type": "number"
+          },
+          {
+            "name": "ripple",
+            "type": "number"
+          },
+          {
+            "name": "spin",
+            "type": "number"
+          },
+          {
+            "name": "dotSize",
+            "type": "number"
+          },
+          {
+            "name": "draggable",
+            "type": "boolean"
+          },
+          {
+            "name": "light",
+            "type": "[number, number, number]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "style",
+            "type": "CSSProperties"
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"Particle sphere\""
+          }
+        ]
+      }
+    ]
+  },
   "payment-card": {
     "packages": [],
     "files": [
@@ -3316,6 +3608,39 @@
           {
             "name": "onValueChange",
             "type": "(e164: string, complete: boolean) => void"
+          }
+        ]
+      }
+    ]
+  },
+  "pill-button": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/pill-button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "An uppercase pill that fills with color and lifts by a pixel on hover. A link when it has an `href`, otherwise a button.",
+    "parts": [
+      {
+        "name": "PillButton",
+        "native": "a",
+        "props": [
+          {
+            "name": "variant",
+            "type": "\"accent\" | \"solid\" | \"fade\"",
+            "default": "\"accent\""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\""
+          },
+          {
+            "name": "arrow",
+            "type": "boolean"
           }
         ]
       }
@@ -5208,6 +5533,16 @@
             "name": "dotLayout",
             "type": "\"grid\" | \"fibonacci\"",
             "default": "\"fibonacci\""
+          },
+          {
+            "name": "showBackside",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "backsideOpacity",
+            "type": "number",
+            "default": "0.3"
           },
           {
             "name": "showGraticule",

@@ -37,6 +37,9 @@ import { HalftoneDots } from "@/components/ui/kolam/halftone-dots";
 import { Input } from "@/components/ui/kolam/input";
 import { InputOTP } from "@/components/ui/kolam/input-otp";
 import { Kbd } from "@/components/ui/kolam/kbd";
+import { GlyphClock } from "@/components/ui/kolam/glyph-clock";
+import { LiquidGradient } from "@/components/ui/kolam/liquid-gradient";
+import { MatrixRain } from "@/components/ui/kolam/matrix-rain";
 import { Message } from "@/components/ui/kolam/message";
 import { MorphingIcon, type MorphIconName } from "@/components/ui/kolam/morphing-icons";
 import { ImmerseCard } from "@/components/ui/kolam/immerse-card";
@@ -251,6 +254,23 @@ export const previews: Record<string, Preview> = {
     ),
   },
   "halftone-dots": { width: 440, el: <HalftoneDots src={art[1]} gap={8} className="h-60 bg-transparent" /> },
+  // A drawing of it, because the real one covers the whole window.
+  "idle-snow": {
+    width: 340,
+    el: (
+      <div className="relative w-full rounded-xl border border-border bg-card p-5">
+        <svg viewBox="0 0 300 26" className="absolute inset-x-3 -top-4 text-[#e6eaee]" aria-hidden>
+          <path
+            d="M0 22C6 8 26 5 52 7S104 3 146 5s74-3 104 0 44 5 50 17c-30 5-54-1-88 2s-70-3-108 0-70-3-104-2Z"
+            fill="currentColor"
+            stroke="rgb(110 130 155 / .4)"
+          />
+        </svg>
+        <p className="pt-1 font-medium">Gone for a while?</p>
+        <p className="mt-1 text-sm text-muted-foreground">Move the pointer across the snow to brush it away.</p>
+      </div>
+    ),
+  },
   "audio-stream": { width: 460, el: <AudioStream /> },
   sound: {
     width: 300,
@@ -266,6 +286,10 @@ export const previews: Record<string, Preview> = {
       </div>
     ),
   },
+
+  "matrix-rain": { width: 440, el: <MatrixRain className="h-60 rounded-lg" /> },
+  "liquid-gradient": { width: 440, el: <LiquidGradient className="h-60 rounded-lg" /> },
+  "glyph-clock": { width: 440, el: <GlyphClock className="h-60 rounded-lg" /> },
 
   "agent-map": { width: 720 },
   "product-cards": { width: 500, el: <ProductCards products={products.slice(0, 2)} /> },
@@ -469,6 +493,7 @@ export const previews: Record<string, Preview> = {
     ),
   },
   button: { width: 460 },
+  "pill-button": { width: 620 },
   "toggle-group": { width: 360 },
   toolbar: { width: 300 },
   checkbox: { width: 260 },

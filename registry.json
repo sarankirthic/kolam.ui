@@ -237,6 +237,46 @@
       ]
     },
     {
+      "name": "particle-sphere",
+      "type": "registry:ui",
+      "title": "Particle sphere",
+      "description": "A particle globe lit from one side. Drag to spin it.",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/particle-sphere.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/particle-sphere.tsx"
+        }
+      ]
+    },
+    {
+      "name": "idle-snow",
+      "type": "registry:ui",
+      "title": "Idle snow",
+      "description": "Snow settles on the page while you are away. Brush it off.",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/idle-snow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/idle-snow.tsx"
+        }
+      ]
+    },
+    {
       "name": "audio-stream",
       "type": "registry:ui",
       "title": "Audio stream",
@@ -282,6 +322,66 @@
         }
       ],
       "docs": "Mount <InterfaceSounds /> once, near the root."
+    },
+    {
+      "name": "matrix-rain",
+      "type": "registry:ui",
+      "title": "Matrix rain",
+      "description": "Falling columns of code. Pick a character set, or pass your own.",
+      "categories": [
+        "background"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/matrix-rain.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/matrix-rain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-gradient",
+      "type": "registry:ui",
+      "title": "Liquid gradient",
+      "description": "Colors that flow like liquid. Move the pointer to push them.",
+      "categories": [
+        "background"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/liquid-gradient.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/liquid-gradient.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-clock",
+      "type": "registry:ui",
+      "title": "Glyph clock",
+      "description": "The time in alien digits, tiled across the background.",
+      "categories": [
+        "background"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/glyph-clock.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/glyph-clock.tsx"
+        }
+      ]
     },
     {
       "name": "agent-map",
@@ -1481,6 +1581,26 @@
           "path": "src/components/ui/kolam/button.tsx",
           "type": "registry:ui",
           "target": "@ui/kolam/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pill-button",
+      "type": "registry:ui",
+      "title": "Pill button",
+      "description": "Uppercase pills that fill and lift on hover. Works as a link too.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/pill-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/pill-button.tsx"
         }
       ]
     },
@@ -3050,8 +3170,13 @@
         "sarankirthic/kolam.ui/toast",
         "sarankirthic/kolam.ui/conversation",
         "sarankirthic/kolam.ui/halftone-dots",
+        "sarankirthic/kolam.ui/particle-sphere",
+        "sarankirthic/kolam.ui/idle-snow",
         "sarankirthic/kolam.ui/audio-stream",
         "sarankirthic/kolam.ui/sound",
+        "sarankirthic/kolam.ui/matrix-rain",
+        "sarankirthic/kolam.ui/liquid-gradient",
+        "sarankirthic/kolam.ui/glyph-clock",
         "sarankirthic/kolam.ui/agent-map",
         "sarankirthic/kolam.ui/product-cards",
         "sarankirthic/kolam.ui/composer",
@@ -3101,6 +3226,7 @@
         "sarankirthic/kolam.ui/tag-input",
         "sarankirthic/kolam.ui/signature-pad",
         "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/pill-button",
         "sarankirthic/kolam.ui/toggle-group",
         "sarankirthic/kolam.ui/toolbar",
         "sarankirthic/kolam.ui/checkbox",

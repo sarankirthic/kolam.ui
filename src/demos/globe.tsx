@@ -18,7 +18,7 @@ export default function GlobeDemo() {
   return (
     <div className="grid w-full justify-items-center gap-5">
       <Globe
-        height="clamp(17rem, 42dvh, 36rem)"
+        height="clamp(19rem, 46dvh, 40rem)"
         tone={theme === "dark" ? "dark" : "light"}
         markers={markers}
         arcs={ARCS}

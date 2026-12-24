@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useId, useMemo, useRef } from "react";
 import { TbDownload } from "react-icons/tb";
 import { Button } from "@/components/ui/kolam/button";
 import { play } from "@/lib/kolam/motion";
@@ -35,6 +35,53 @@ const bars = (text: string) => {
   return out;
 };
 
+/**
+ * Creases of crumpled paper: big and small folds, each a sheet of bent triangles lit from the top left.
+ * Gives one path per shade, below 0 for shadow and above 0 for light. Always the same for the same height.
+ */
+const crumple = (height: number) => {
+  let seed = 11;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const shades = new Map<number, string>();
+  const facet = (a: number[], b: number[], c: number[]) => {
+    const [ux, uy, uz] = b.map((v, k) => v - a[k]),
+      [vx, vy, vz] = c.map((v, k) => v - a[k]);
+    const x = uy * vz - uz * vy,
+      y = uz * vx - ux * vz,
+      z = ux * vy - uy * vx;
+    const light = (z * 0.79 - x * 0.35 - y * 0.5) / (Math.hypot(x, y, z) * Math.sign(z || 1)) - 0.79;
+    const shade = Math.round(Math.max(-0.5, Math.min(0.5, light * (light < 0 ? 0.55 : 1.6))) * 50);
+    if (shade)
+      shades.set(shade, `${shades.get(shade) ?? ""}M${[a, b, c].map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L")}Z`);
+  };
+  for (const [size, depth] of [
+    [74, 0.42],
+    [29, 0.2],
+  ]) {
+    const cols = Math.ceil(W / size) + 2,
+      rows = Math.ceil(height / size) + 2;
+    const at = Array.from({ length: rows + 1 }, (_, j) =>
+      Array.from({ length: cols + 1 }, (_, i) => [
+        (i - 1 + (random() - 0.5) * 0.9) * size,
+        (j - 1 + (random() - 0.5) * 0.9) * size,
+        random() * size * depth,
+      ]),
+    );
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const [a, b, c, d] = [at[j][i], at[j][i + 1], at[j + 1][i + 1], at[j + 1][i]];
+        if (random() < 0.5) {
+          facet(a, b, c);
+          facet(a, c, d);
+        } else {
+          facet(a, b, d);
+          facet(b, c, d);
+        }
+      }
+  }
+  return [...shades];
+};
+
 /** A listening list printed like a shop receipt. Pass in tracks from any music service. */
 export function TrackReceipt({
   tracks,
@@ -58,6 +105,7 @@ export function TrackReceipt({
   className?: string;
 }) {
   const svg = useRef<SVGSVGElement>(null);
+  const id = useId();
   const day = date
     .toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     .toUpperCase();
@@ -110,6 +158,8 @@ export function TrackReceipt({
     push({ mid: footer.toUpperCase() }, 18);
     return { rows, height: y + 74 };
   }, [tracks, title, period, name, day, footer, total]);
+
+  const creases = useMemo(() => crumple(height), [height]);
 
   // Prints downward from the top when the list changes.
   const list = JSON.stringify([title, period, tracks]);
@@ -166,8 +216,21 @@ export function TrackReceipt({
             <stop offset=".7" stopColor="#f7f5f0" />
             <stop offset="1" stopColor="#ebe8e1" />
           </linearGradient>
+          <clipPath id={`${id}-edge`}>
+            <path d={paper} />
+          </clipPath>
+          <filter id={`${id}-soft`}>
+            <feGaussianBlur stdDeviation="0.7" />
+          </filter>
         </defs>
         <path d={paper} fill="url(#receipt-paper)" />
+        <g clipPath={`url(#${id}-edge)`}>
+          <g filter={`url(#${id}-soft)`}>
+            {creases.map(([shade, d]) => (
+              <path key={shade} d={d} fill={shade < 0 ? "#3a352b" : "#fff"} fillOpacity={Math.abs(shade) / 50} />
+            ))}
+          </g>
+        </g>
         <g fill="#26241f">
           {rows.map((row, i) =>
             row.rule ? (

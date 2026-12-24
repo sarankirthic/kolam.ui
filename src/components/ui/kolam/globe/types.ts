@@ -114,6 +114,10 @@ export interface GlobeProps {
   dotShape?: "square" | "round";
   /** "fibonacci": an even spiral (default). "grid": tiles in latitude rows. */
   dotLayout?: "grid" | "fibonacci";
+  /** Show the far side's land faintly through the oceans. Default true. */
+  showBackside?: boolean;
+  /** Strength of the far-side land, 0–1. Default 0.3 (reads as faint once dimmed for depth). */
+  backsideOpacity?: number;
   /** Faint latitude/longitude lines. Default true. */
   showGraticule?: boolean;
   /** Degrees between graticule lines. Default 20. */

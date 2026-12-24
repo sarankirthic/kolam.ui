@@ -1,17 +1,23 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { TbCreditCard, TbFileText, TbScissors, TbSearch, TbSettings, TbUserPlus } from "react-icons/tb";
 import { AIEditor } from "@/components/ui/kolam/ai-editor";
 import { Button } from "@/components/ui/kolam/button";
 import { Carousel } from "@/components/ui/kolam/carousel";
 import { ChatInput } from "@/components/ui/kolam/chat-input";
+import { ColorPicker } from "@/components/ui/kolam/color-picker";
 import { CommandMenu, type Command } from "@/components/ui/kolam/command-menu";
 import { Conversation } from "@/components/ui/kolam/conversation";
 import { HalftoneDots } from "@/components/ui/kolam/halftone-dots";
+import { IdleSnow, type IdleSnowHandle } from "@/components/ui/kolam/idle-snow";
 import { InputOTP } from "@/components/ui/kolam/input-otp";
 import { Message } from "@/components/ui/kolam/message";
 import { MORPH_ICONS, MorphingIcon } from "@/components/ui/kolam/morphing-icons";
 import { NavigationMenu } from "@/components/ui/kolam/navigation-menu";
+import { ParticleSphere } from "@/components/ui/kolam/particle-sphere";
+import { Popover } from "@/components/ui/kolam/popover";
+import { Slider } from "@/components/ui/kolam/slider";
 import { StreamingText } from "@/components/ui/kolam/streaming-text";
+import { Switch } from "@/components/ui/kolam/switch";
 import { toast } from "@/components/ui/kolam/toast";
 import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
 import { Video } from "@/components/ui/kolam/video";
@@ -109,6 +115,83 @@ function MorphDemo() {
         ))}
       </div>
     </Row>
+  );
+}
+
+const SPHERE_GLYPHS = [
+  { value: "+", label: "+" },
+  { value: "A", label: "A" },
+  { value: "\u2665", label: "\u2665" },
+  { value: "", label: "None" },
+];
+const SPHERE_COLORS = ["#54d18a", "#ff5a1f", "#3b82f6", "#e4489a", "#f2c94c"];
+
+function ParticleSphereDemo() {
+  const [glyph, setGlyph] = useState("+");
+  const [ripple, setRipple] = useState(0.02);
+  const [accent, setAccent] = useState(SPHERE_COLORS[0]);
+  const [spin, setSpin] = useState(true);
+  const [draggable, setDraggable] = useState(true);
+  return (
+    <div className="grid w-full justify-items-center gap-5">
+      <div className="size-80">
+        <ParticleSphere glyph={glyph} ripple={ripple} accent={accent} spin={spin ? 0.3 : 0} draggable={draggable} />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <ToggleGroup label="Glyph" options={SPHERE_GLYPHS} value={[glyph]} onValueChange={(v) => setGlyph(v[0] ?? "")} />
+        <Slider value={ripple} onValueChange={setRipple} min={0} max={0.08} step={0.005} label="Ripple" />
+        <Popover
+          label="Accent color"
+          trigger={
+            <button
+              type="button"
+              aria-label="Accent color"
+              className="size-8 rounded-full border border-border"
+              style={{ background: accent }}
+            />
+          }
+        >
+          <ColorPicker value={accent} onValueChange={setAccent} presets={SPHERE_COLORS} />
+        </Popover>
+        <Switch label="Spin" checked={spin} onCheckedChange={setSpin} />
+        <Switch label="Draggable" checked={draggable} onCheckedChange={setDraggable} />
+      </div>
+    </div>
+  );
+}
+
+function IdleSnowDemo() {
+  const snow = useRef<IdleSnowHandle>(null);
+  const [texture, setTexture] = useState<"smooth" | "dots">("smooth");
+  const [always, setAlways] = useState(true);
+  return (
+    <div className="grid w-full max-w-md gap-6">
+      <IdleSnow ref={snow} mode={always ? "on" : "auto"} idleAfter={5} fillTime={20} texture={texture} />
+      <div data-snow className="rounded-xl border border-border bg-card p-5">
+        <p className="font-medium">Gone for a while?</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Snow gathers on anything marked data-snow. Move the pointer across it to brush it away.
+        </p>
+      </div>
+      <Row className="justify-center">
+        <Button data-snow variant="secondary" onClick={() => snow.current?.fill()}>
+          Fill
+        </Button>
+        <Button data-snow variant="secondary" onClick={() => snow.current?.clear()}>
+          Clear
+        </Button>
+        <ToggleGroup
+          label="Texture"
+          options={[
+            { value: "smooth", label: "Smooth" },
+            { value: "dots", label: "Dots" },
+          ]}
+          value={[texture]}
+          onValueChange={(v) => v[0] && setTexture(v[0] as typeof texture)}
+        />
+      </Row>
+      <Switch label="Always snow, or wait for 5 idle seconds" checked={always} onCheckedChange={setAlways} />
+    </div>
   );
 }
 
@@ -289,6 +372,10 @@ const demos: Record<string, ReactNode> = {
       <HalftoneDots src={art[1]} gap={7} className="h-56 bg-muted" />
     </div>
   ),
+
+  "particle-sphere": <ParticleSphereDemo />,
+
+  "idle-snow": <IdleSnowDemo />,
 
   "audio-stream": <AudioDemo />,
 

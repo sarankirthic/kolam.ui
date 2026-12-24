@@ -69,7 +69,7 @@ function imports(id) {
     const from = node.moduleSpecifier.text;
     if (from.startsWith("@/")) locals.add(from);
     else if (from.startsWith(".")) !folders[id] && styles.add(from.slice(2));
-    else if (from !== "react") packages.add(from.startsWith("@") ? from.split("/").slice(0, 2).join("/") : from.split("/")[0]);
+    else if (from !== "react" && from !== "react-dom") packages.add(from.startsWith("@") ? from.split("/").slice(0, 2).join("/") : from.split("/")[0]);
   }
   return { packages, locals, styles };
 }

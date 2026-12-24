@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/kolam/input";
 import { InputDissolve } from "@/components/ui/kolam/input-dissolve";
 import { MagneticDropzone } from "@/components/ui/kolam/magnetic-dropzone";
 import { PhoneInput } from "@/components/ui/kolam/phone-input";
+import { PillButton } from "@/components/ui/kolam/pill-button";
 import { RadioGroup } from "@/components/ui/kolam/radio-group";
 import { Select } from "@/components/ui/kolam/select";
 import { SignaturePad } from "@/components/ui/kolam/signature-pad";
@@ -106,6 +107,21 @@ const demos: Record<string, ReactNode> = {
         <Button loading>Saving</Button>
         <Button disabled>Disabled</Button>
       </Row>
+    </div>
+  ),
+
+  "pill-button": (
+    <div className="grid w-full gap-4 text-center">
+      <div className="flex flex-wrap justify-center gap-6 rounded-xl bg-linear-to-r from-[#2a9a5c] to-[#1d5a9c] px-6 py-12">
+        <PillButton variant="solid">Talk to our team</PillButton>
+        <PillButton variant="fade" arrow>
+          See what we deliver
+        </PillButton>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-6 rounded-xl bg-[#f7f9fb] px-6 py-12">
+        <PillButton arrow>Register interest</PillButton>
+        <PillButton size="sm">Schedule a demo</PillButton>
+      </div>
     </div>
   ),
 

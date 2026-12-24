@@ -43,6 +43,8 @@ export const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(props, r
     roll = 16,
     dotShape = "round",
     dotLayout = "fibonacci",
+    showBackside = true,
+    backsideOpacity = 0.3,
     parallax = true,
     parallaxTilt = 8,
     parallaxShift = 14,
@@ -137,6 +139,7 @@ export const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(props, r
 
   const box: CSSProperties = {
     position: "relative",
+    zIndex: 0, // contains the marker/callout layer's z-index:100-300 so it can't outrank portaled overlays (dialogs, menus)
     width: cssSize(width, "100%"),
     height: cssSize(height, "100%"),
     background: surface.css, // the canvas itself is always transparent
@@ -188,6 +191,8 @@ export const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(props, r
               showArcs={showArcs}
               arcWidth={arcWidth}
               arcVisibility={arcVisibility}
+              showBackside={showBackside}
+              backsideOpacity={backsideOpacity}
             />
           </Canvas>
           <div className="rg-layer" aria-hidden>

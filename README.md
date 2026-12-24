@@ -1,6 +1,6 @@
 # Kolam UI
 
-107 animated React components, one file each. React 19, TypeScript, Tailwind CSS 4.
+113 animated React components, one file each. React 19, TypeScript, Tailwind CSS 4.
 
 ## Run it
 
@@ -41,7 +41,8 @@ This drops the component's files under `@/components/ui/kolam/` and `@/lib/kolam
 
 | Folder | Contents |
 | --- | --- |
-| `src/components/ui/kolam` | The 107 components |
+| `src/components/ui/kolam` | The 113 components |
+| `src/playground` | Runs forked code in a sandboxed frame. `scripts/playground.mjs` cuts each demo into its own file |
 | `src/lib`, `src/lib/kolam` | Motion, popup positioning and small helpers |
 | `src/pages` | Home, component and not-found pages |
 | `src/layout` | Sidebar, search, theme and error handling |
@@ -52,7 +53,7 @@ To add a page of your own, create it in `src/pages` and add a `<Route>` in `src/
 
 ## Deploy
 
-Upload `dist/` to any static host. Pages have real addresses such as `/components/chart`, so set the host to serve `index.html` for paths it does not recognise. In nginx:
+Upload `dist/` to any static host. Pages have real addresses such as `/components/chart`, so set the host to serve `index.html` for paths it does not recognise. The playground preview also needs the header `Access-Control-Allow-Origin: *` on `/assets/`; without it the preview stays blank. `vercel.json` sets both for Vercel. For paths in nginx:
 
 ```nginx
 location / {

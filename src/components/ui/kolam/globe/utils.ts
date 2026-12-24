@@ -31,6 +31,10 @@ function decode(): Uint8Array {
   });
   return (mask = out);
 }
+/** The decoded land mask (720×360, row 0 = north, 1 = land). */
+export function landMaskData(): Uint8Array {
+  return decode();
+}
 export function isLand(lat: number, lon: number): boolean {
   const m = decode();
   const l = (((lon + 180) % 360) + 360) % 360;

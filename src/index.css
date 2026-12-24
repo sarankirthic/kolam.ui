@@ -594,6 +594,19 @@
 }
 
 /* Used by the app pages, not by the components */
+/* Glacial Indifference Bold, SIL Open Font License 1.1, (c) 2015 Alfredo Marco Pradil. The licence is inside the file. */
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("./fonts/glacial-indifference-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+/* Not shipped. Without this rule, regular text in this family would be drawn in bold instead of the fallback font. */
+@font-face {
+  font-family: "Glacial Indifference";
+  src: local("Glacial Indifference"), local("GlacialIndifference-Regular");
+  font-weight: 400;
+}
 .kolam-stroke {
   stroke-dasharray: 1.1 1.1;
   animation: kolam-draw 0.5s ease-out both;

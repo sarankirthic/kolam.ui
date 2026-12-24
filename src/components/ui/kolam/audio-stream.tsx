@@ -44,7 +44,7 @@ export function AudioStream({
   color = "#ff5e1f",
   gap = 5,
   dot = 1.6,
-  speed = 38,
+  speed = 100,
   className,
 }: {
   source?: "animation" | "microphone" | "file";

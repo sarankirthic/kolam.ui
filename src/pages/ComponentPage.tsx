@@ -4,15 +4,16 @@ import {
   TbArrowRight,
   TbCheck,
   TbCopy,
+  TbGitFork,
   TbLayoutSidebarRightCollapse,
   TbLayoutSidebarRightExpand,
   TbTerminal2,
 } from "react-icons/tb";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { IconButton } from "@/components/icon-button";
 import { Spinner } from "@/components/ui/kolam/spinner";
 import { Switch } from "@/components/ui/kolam/switch";
-import { entries, loadSource, pathTo } from "@/demos/catalog";
+import { entries, loadSource, pathTo, playgroundTo } from "@/demos/catalog";
 import { DemoView } from "@/demos/DemoView";
 import { useSaved, useSidebar } from "@/layout/sidebar";
 import { SoundMenu } from "@/layout/sound-setting";
@@ -71,6 +72,15 @@ export function ComponentPage() {
             className="me-auto text-[13px] [&>span]:font-normal [&>span]:text-muted-foreground"
           />
           <h1 className="sr-only">{entry.name}</h1>
+          <Link
+            to={playgroundTo(id)}
+            target="_blank"
+            aria-label={`Fork ${entry.name} and edit it in a new tab`}
+            className="me-1 flex h-7 items-center gap-1.5 rounded-sm bg-accent px-2.5 text-[13px] transition-colors duration-150 hover:bg-input [&_svg]:size-4"
+          >
+            <TbGitFork />
+            Fork
+          </Link>
           <IconButton
             sound="copy"
             label={copied ? "Copied" : "Copy component"}

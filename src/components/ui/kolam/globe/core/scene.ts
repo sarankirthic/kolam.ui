@@ -3,20 +3,26 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  DataTexture,
   DoubleSide,
   GreaterDepth,
   Group,
   LessEqualDepth,
+  LinearFilter,
   LineSegments,
   Mesh,
   NormalBlending,
   Points,
+  RedFormat,
+  RepeatWrapping,
   ShaderMaterial,
   SphereGeometry,
+  UnsignedByteType,
   Vector2,
   Vector3,
 } from "three";
-import { arcSamples, heatField, landDots, latLonToVector3 } from "../utils";
+import { arcSamples, heatField, landDots, landMaskData, latLonToVector3 } from "../utils";
+import { LAND_MASK_HEIGHT, LAND_MASK_WIDTH } from "../landMask";
 
 /** px = worldSize * viewportScale / depth */
 export const viewportScale = (heightCss: number, dpr: number, fovDeg: number) =>
@@ -112,6 +118,90 @@ export function setDotHeatColors(dots: DotsObject, c: [string, string, string]) 
   u.uHeatLow.value.set(c[0]);
   u.uHeatMid.value.set(c[1]);
   u.uHeatHigh.value.set(c[2]);
+}
+
+// ---------------------------------------------------------------- far-side dots
+
+let maskTexture: DataTexture | null = null;
+/** Land mask as a GPU texture (shared, created once). */
+export function landMaskTexture(): DataTexture {
+  if (maskTexture) return maskTexture;
+  const src = landMaskData();
+  const px = new Uint8Array(src.length);
+  for (let i = 0; i < src.length; i++) px[i] = src[i] ? 255 : 0;
+  const tex = new DataTexture(px, LAND_MASK_WIDTH, LAND_MASK_HEIGHT, RedFormat, UnsignedByteType);
+  tex.wrapS = RepeatWrapping;
+  tex.magFilter = tex.minFilter = LinearFilter; // soft coasts
+  tex.needsUpdate = true;
+  return (maskTexture = tex);
+}
+
+export type BackDotsObject = Points<BufferGeometry, ShaderMaterial>;
+
+/**
+ * The far side's land, seen faintly through the oceans. Shares the front dots' geometry.
+ * For each far-side dot, the vertex shader follows the view ray back to where it enters the
+ * globe on the near side and samples the land mask there: if there's land in front, the dot
+ * is hidden, so the far side only shows through empty sea.
+ */
+export function createBackDots(front: DotsObject, o: { color: string; opacity: number }): BackDotsObject {
+  const mat = new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    depthTest: false, // drawn over the globe body, under everything on the near side
+    uniforms: {
+      uColor: { value: new Color(o.color) },
+      uOpacity: { value: o.opacity },
+      uSize: front.material.uniforms.uSize,
+      uViewport: front.material.uniforms.uViewport,
+      uFade: { value: 1 },
+      uCam: { value: new Vector3(0, 0, 5) }, // camera position in globe space
+      uMask: { value: landMaskTexture() },
+    },
+    vertexShader: /* glsl */ `
+      uniform float uSize; uniform float uViewport; uniform vec3 uCam; uniform sampler2D uMask;
+      attribute float aRandom;
+      varying float vA;
+      const float PI = 3.141592653589793;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vec3 p = normalize(position);
+        vec3 n = normalize(normalMatrix * p);
+        float facing = dot(n, normalize(-mv.xyz)); // < 0 on the far side
+        float back = -facing;
+        // where the view ray to this dot enters the globe on the near side
+        vec3 d = normalize(p - uCam);
+        float b = dot(uCam, d);
+        float disc = max(0.0, b * b - (dot(uCam, uCam) - 1.0));
+        vec3 q = uCam + d * (-b - sqrt(disc));
+        float lat = asin(clamp(q.y, -1.0, 1.0));
+        float theta = atan(q.z, -q.x); // matches latLonToVector3
+        vec2 uv = vec2(fract(theta / (2.0 * PI)), 0.5 - lat / PI);
+        float landInFront = texture2D(uMask, uv).r;
+        // only on the far side, only through sea, fading in from the rim
+        vA = step(0.0, back) * smoothstep(0.02, 0.2, back) * (1.0 - smoothstep(0.15, 0.5, landInFront))
+           // depth cue: dimmer toward the middle of the far side
+           * mix(1.0, 0.7, back) * (0.85 + 0.15 * aRandom);
+        // smaller toward the middle of the far side
+        gl_PointSize = uSize * mix(0.9, 0.55, back) * uViewport / -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor; uniform float uOpacity; uniform float uFade;
+      varying float vA;
+      void main() {
+        if (vA < 0.003) discard;
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float a = 1.0 - smoothstep(0.3, 0.5, d);
+        gl_FragColor = vec4(uColor, a * vA * uOpacity * uFade);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const pts = new Points(front.geometry, mat);
+  pts.renderOrder = 1; // after the body, before the near-side dots
+  pts.frustumCulled = false;
+  return pts;
 }
 
 // ---------------------------------------------------------------- body + atmosphere

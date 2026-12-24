@@ -24,6 +24,13 @@ export function HomePage() {
           </Button>
           <SearchMenu variant="hero" />
         </div>
+        <a
+          href="https://raw.githubusercontent.com/sarankirthic/kolam.ui/master/kolam-ui.skill"
+          download
+          className="mt-4 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          Download the Claude Skill
+        </a>
       </section>
 
       <div className="grid gap-16">

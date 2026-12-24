@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import type { Group, PerspectiveCamera } from "three";
+import { Matrix4, type Group, type PerspectiveCamera } from "three";
 import { Vector3 } from "three";
 import {
   createArcs,
   createAtmosphere,
+  createBackDots,
   createBody,
   createDots,
   createGraticule,
@@ -59,6 +60,8 @@ export interface SceneProps {
   showArcs: boolean;
   arcWidth: number;
   arcVisibility: "front" | "through";
+  showBackside: boolean;
+  backsideOpacity: number;
 }
 
 const FOV = 30;
@@ -97,6 +100,13 @@ export function Scene(p: SceneProps) {
     u.uShadow.value = p.pal.shadow;
     u.uSquare.value = p.dotShape === "square" ? 1 : 0;
   }, [dots, p.pal.dots, p.dotSize, p.pal.shadow, p.dotShape]);
+  const backDots = useMemo(() => createBackDots(dots, { color: p.pal.dots, opacity: p.backsideOpacity }), [dots]);
+  useEffect(() => () => backDots.material.dispose(), [backDots]); // geometry belongs to `dots`
+  useEffect(() => {
+    backDots.material.uniforms.uColor.value.set(p.pal.dots);
+    backDots.material.uniforms.uOpacity.value = p.backsideOpacity;
+  }, [backDots, p.pal.dots, p.backsideOpacity]);
+  const inv = useMemo(() => new Matrix4(), []);
   const heatKey = JSON.stringify([p.heatPoints, p.heatRadius, p.heatScale]);
   useEffect(() => {
     setDotHeat(dots, p.heatPoints, p.heatRadius, p.heatScale);
@@ -203,6 +213,10 @@ export function Scene(p: SceneProps) {
 
     const g = spin.current;
     if (!g) return;
+    // camera position in globe space, for the far-side dots' "land in front?" test
+    g.updateWorldMatrix(true, false);
+    backDots.material.uniforms.uCam.value.copy(camera.position).applyMatrix4(inv.copy(g.matrixWorld).invert());
+    backDots.material.uniforms.uFade.value = f;
     for (const mk of p.markers) {
       const el = p.markerEls.current.get(mk.id);
       if (el) markerTargets.set(mk.id, { el, local: anchorOf.get(mk.id)! });
@@ -248,6 +262,7 @@ export function Scene(p: SceneProps) {
         <group ref={spin}>
           <primitive object={body} />
           {p.showGraticule && <primitive object={grid} />}
+          {p.showBackside && <primitive object={backDots} />}
           <primitive object={dots} />
           {arcs && <primitive object={arcs.group} />}
         </group>

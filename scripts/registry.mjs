@@ -90,7 +90,7 @@ function directImports(id) {
     for (const node of file.statements) {
       if (!ts.isImportDeclaration(node)) continue;
       const from = node.moduleSpecifier.text;
-      if (from === "react" || from.startsWith("./") || from.startsWith("../")) continue;
+      if (from === "react" || from === "react-dom" || from.startsWith("./") || from.startsWith("../")) continue;
       if (from.startsWith("@/components/ui/kolam/")) {
         const name = from.split("/").pop();
         if (catalog.has(name)) registryDeps.add(addr(name));

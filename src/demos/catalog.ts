@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
+  TbBackground,
   TbBell,
   TbCompass,
   TbForms,
@@ -46,12 +47,30 @@ export const groups: Group[] = [
         note: "Follows new messages unless you scroll up. Replies here are canned.",
       },
       { id: "halftone-dots", name: "Halftone dots", note: "Any image, or a slow wave, as printed dots." },
+      { id: "particle-sphere", name: "Particle sphere", note: "A particle globe lit from one side. Drag to spin it." },
+      { id: "idle-snow", name: "Idle snow", note: "Snow settles on the page while you are away. Brush it off." },
       {
         id: "audio-stream",
         name: "Audio stream",
         note: "A dotted sound wave. Follows a microphone, a file, or nothing.",
       },
       { id: "sound", name: "Sound", note: "Twenty-one sounds for a whole app, plus a desi set on Indian instruments." },
+    ],
+  },
+  {
+    id: "background",
+    name: "Background",
+    icon: TbBackground,
+    color: "text-teal-600 dark:text-teal-400",
+    load: () => import("./background"),
+    entries: [
+      {
+        id: "matrix-rain",
+        name: "Matrix rain",
+        note: "Falling columns of code. Pick a character set, or pass your own.",
+      },
+      { id: "liquid-gradient", name: "Liquid gradient", note: "Colors that flow like liquid. Move the pointer to push them." },
+      { id: "glyph-clock", name: "Glyph clock", note: "The time in alien digits, tiled across the background." },
     ],
   },
   {
@@ -153,6 +172,7 @@ export const groups: Group[] = [
       { id: "tag-input", name: "Tag input", note: "Enter or comma adds, Backspace removes." },
       { id: "signature-pad", name: "Signature pad", note: "Draw with a finger, pen or mouse. Saves SVG." },
       { id: "button", name: "Button", note: "Six styles, five sizes and a loading state." },
+      { id: "pill-button", name: "Pill button", note: "Uppercase pills that fill and lift on hover. Works as a link too." },
       { id: "toggle-group", name: "Toggle group", note: "Pick one, or several." },
       { id: "toolbar", name: "Toolbar", note: "One tab stop, then arrow keys." },
       { id: "checkbox", name: "Checkbox", note: "Checked, mixed and disabled." },
@@ -254,6 +274,7 @@ export const groups: Group[] = [
 
 export const entries = groups.flatMap((group) => group.entries.map((entry) => ({ ...entry, group })));
 export const pathTo = (id: string) => `/components/${id}`;
+export const playgroundTo = (id: string) => `/playground/${id}`;
 
 const sources = import.meta.glob<string>("../components/ui/kolam/*.tsx", { query: "?raw", import: "default" });
 /** Components made of several files live in a folder, and this is the main one. */
