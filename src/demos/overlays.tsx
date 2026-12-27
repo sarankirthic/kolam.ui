@@ -1,5 +1,9 @@
-import { type ReactNode } from "react";
-import { TbChevronDown, TbCopy, TbFolder, TbPlaylist, TbPencil, TbSearch, TbSettings, TbTrash } from "react-icons/tb";
+import { type ReactNode, useState } from "react";
+import { TbChevronDown, TbCopy, TbFolder, TbPlaylist, TbPencil, TbSearch, TbSettings, TbTrash, TbCreditCard } from "react-icons/tb";
+import { CookieConsent } from "@/components/ui/kolam/cookie-consent";
+import { ConfirmPopover } from "@/components/ui/kolam/confirm-popover";
+import { ProductTour } from "@/components/ui/kolam/product-tour";
+import { NotificationCenter, type Notice } from "@/components/ui/kolam/notification-center";
 import { Avatar } from "@/components/ui/kolam/avatar";
 import { Button } from "@/components/ui/kolam/button";
 import { Checkbox } from "@/components/ui/kolam/checkbox";
@@ -44,6 +48,89 @@ const menu: MenuItem[] = [
     onSelect: () => toast({ title: "Deleted", action: { label: "Undo", onClick: () => toast("Restored") } }),
   },
 ];
+
+function TourDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="grid w-full max-w-md gap-5">
+      <div className="flex items-center gap-2 rounded-lg bg-card p-3 shadow-raised">
+        <Input data-tour="search" aria-label="Search projects" placeholder="Search projects" />
+        <Button data-tour="new">New project</Button>
+        <Button data-tour="settings" variant="ghost" size="icon" aria-label="Settings">
+          <TbSettings />
+        </Button>
+      </div>
+      <Button variant="outline" className="justify-self-center" onClick={() => setOpen(true)}>
+        Show me around
+      </Button>
+      <ProductTour
+        open={open}
+        onClose={(finished) => {
+          setOpen(false);
+          if (finished) toast({ title: "You are ready to go" });
+        }}
+        steps={[
+          { target: "[data-tour=search]", title: "Find anything", content: "Search covers names, notes and people." },
+          { target: "[data-tour=new]", title: "Start a project", content: "Begin from nothing, or copy one you have." },
+          { target: "[data-tour=settings]", title: "Make it yours", content: "Themes and shortcuts are in here." },
+        ]}
+      />
+    </div>
+  );
+}
+
+function NotificationDemo() {
+  const [notices, setNotices] = useState<Notice[]>([
+    { id: "1", title: "Priya commented on Harbour website", body: "Should the total include tax here?", time: "5 min ago", icon: <Avatar name="Priya Raman" size={30} /> },
+    { id: "2", title: "Payment received", body: "₹18,000 from Neem Labs", time: "1 hour ago", icon: <TbCreditCard /> },
+    { id: "3", title: "Dev joined your team", time: "Yesterday", read: true, icon: <Avatar name="Dev Pillai" size={30} /> },
+  ]);
+  return (
+    <div className="flex w-full max-w-md items-center justify-between rounded-lg bg-card py-2 ps-4 pe-2 shadow-raised">
+      <span className="font-medium">Gridwork</span>
+      <NotificationCenter
+        notices={notices}
+        onOpenNotice={(n) => setNotices((all) => all.map((x) => (x.id === n.id ? { ...x, read: true } : x)))}
+        onReadAll={() => setNotices((all) => all.map((x) => ({ ...x, read: true })))}
+      />
+    </div>
+  );
+}
+
+function CookieDemo() {
+  const [round, setRound] = useState(0);
+  const [saved, setSaved] = useState<string[] | null>(null);
+  return (
+    <div className="grid w-full justify-items-center gap-5">
+      <CookieConsent
+        key={round}
+        onSave={setSaved}
+        choices={[
+          { id: "basic", label: "Required", note: "Keeps you signed in and your cart full", required: true },
+          { id: "stats", label: "Statistics", note: "Shows us which pages people use" },
+          { id: "ads", label: "Advertising", note: "Measures our ads on other sites" },
+        ]}
+      >
+        We use a few to keep the site working. The rest are up to you. <a href="/components/cookie-consent">Read the policy</a>
+      </CookieConsent>
+      {saved && (
+        <div className="grid justify-items-center gap-3 text-sm">
+          <p>Allowed: {saved.join(", ")}</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setSaved(null);
+              setRound(round + 1);
+            }}
+          >
+            Ask again
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const demos: Record<string, ReactNode> = {
   dialog: (
@@ -200,6 +287,29 @@ const demos: Record<string, ReactNode> = {
       <Fill className="h-36 border-2 border-dashed border-input bg-card text-muted-foreground">Right-click here</Fill>
     </ContextMenu>
   ),
+
+  "product-tour": <TourDemo />,
+
+  "notification-center": <NotificationDemo />,
+
+  "confirm-popover": (
+    <ConfirmPopover
+      title="Delete this file?"
+      description="Everyone you shared it with loses it too."
+      onConfirm={async () => {
+        await new Promise((done) => setTimeout(done, 900));
+        toast({ title: "File deleted" });
+      }}
+      trigger={
+        <Button variant="outline">
+          <TbTrash />
+          Delete file
+        </Button>
+      }
+    />
+  ),
+
+  "cookie-consent": <CookieDemo />,
 };
 
 export default demos;

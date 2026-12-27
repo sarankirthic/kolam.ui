@@ -324,6 +324,26 @@
       "docs": "Mount <InterfaceSounds /> once, near the root."
     },
     {
+      "name": "kolam-pattern",
+      "type": "registry:ui",
+      "title": "Kolam pattern",
+      "description": "A symmetrical kolam that draws itself, line by line, then starts another.",
+      "categories": [
+        "background"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/kolam-pattern.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/kolam-pattern.tsx"
+        }
+      ]
+    },
+    {
       "name": "matrix-rain",
       "type": "registry:ui",
       "title": "Matrix rain",
@@ -380,6 +400,187 @@
           "path": "src/components/ui/kolam/glyph-clock.tsx",
           "type": "registry:ui",
           "target": "@ui/kolam/glyph-clock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "starfield",
+      "type": "registry:ui",
+      "title": "Starfield",
+      "description": "Stars that drift past, or rush by.",
+      "categories": [
+        "background"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/starfield.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/starfield.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contour-lines",
+      "type": "registry:ui",
+      "title": "Contour lines",
+      "description": "Height lines from a map of hills that slowly change.",
+      "categories": [
+        "background"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/contour-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/contour-lines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:ui",
+      "title": "Split flap",
+      "description": "A departure board. Letters flip round to the new text.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/split-flap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/split-flap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-scramble",
+      "type": "registry:ui",
+      "title": "Text scramble",
+      "description": "Text that settles out of random letters.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/text-scramble.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/text-scramble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone-word",
+      "type": "registry:ui",
+      "title": "Halftone word",
+      "description": "A huge word in dots that part around the pointer. Press for a ripple.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/halftone-word.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/halftone-word.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:ui",
+      "title": "Typewriter",
+      "description": "Types a phrase, deletes it and types the next.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/typewriter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/typewriter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scratch-card",
+      "type": "registry:ui",
+      "title": "Scratch card",
+      "description": "Rub off the cover to see what is under it.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/scratch-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/scratch-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight card",
+      "description": "An edge that lights up around the pointer.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/spotlight-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/spotlight-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Paper thrown from any point you choose.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/confetti.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/confetti.tsx"
         }
       ]
     },
@@ -835,6 +1036,246 @@
       ]
     },
     {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "What a tool was given, what it returned and how it went.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/code-block",
+        "sarankirthic/kolam.ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/tool-call.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval card",
+      "description": "An agent asks before it acts. Allow once, always or never.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/badge",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/card",
+        "sarankirthic/kolam.ui/code-block"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/approval-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/approval-card.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff viewer",
+      "description": "What changed in a file, in one column or two.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/diff-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/diff-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "Command output as it arrives. For display only.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/terminal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/terminal.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model picker",
+      "description": "Compare speed, depth and context, then choose.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/badge",
+        "sarankirthic/kolam.ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/model-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/model-picker.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context meter",
+      "description": "How full the context is, and what is filling it.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/context-meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/context-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-mode",
+      "type": "registry:ui",
+      "title": "Voice mode",
+      "description": "Listening, thinking and speaking, with mute.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/voice-mode.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/voice-mode.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "artifact-panel",
+      "type": "registry:ui",
+      "title": "Artifact panel",
+      "description": "Something an assistant made, with its code and versions.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/code-block",
+        "sarankirthic/kolam.ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/artifact-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/artifact-panel.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "prompt-suggestions",
+      "type": "registry:ui",
+      "title": "Prompt suggestions",
+      "description": "Ways to start, so nobody faces an empty box.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/prompt-suggestions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/prompt-suggestions.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "response-compare",
+      "type": "registry:ui",
+      "title": "Response compare",
+      "description": "Two answers side by side, with the names held back until you choose.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/response-compare.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/response-compare.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
@@ -951,6 +1392,55 @@
           "type": "registry:ui",
           "target": "@ui/kolam/chart.tsx"
         }
+      ]
+    },
+    {
+      "name": "function-plot",
+      "type": "registry:ui",
+      "title": "Function plot",
+      "description": "Curves drawn up to a moving point, with a glowing dot on each.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/function-plot.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/function-plot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "equation",
+      "type": "registry:ui",
+      "title": "Equation",
+      "description": "Plain text as typeset maths. Click one to edit it.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/equation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/equation.tsx"
+        },
+        {
+          "path": "src/components/ui/kolam/equation-math.ts",
+          "type": "registry:ui",
+          "target": "@ui/kolam/equation-math.ts"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
       ]
     },
     {
@@ -1400,6 +1890,419 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order, for activity or tracking.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat card",
+      "description": "One number, its change and its recent shape.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/stat-card.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:ui",
+      "title": "Activity heatmap",
+      "description": "A year of days as small squares. Sample data.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/activity-heatmap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/activity-heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event calendar",
+      "description": "Month and week views. Overlapping events sit side by side.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/event-calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/event-calendar.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "image-comparison",
+      "type": "registry:ui",
+      "title": "Image comparison",
+      "description": "Drag the line to compare two pictures.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/image-comparison.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/image-comparison.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Comment thread",
+      "description": "Replies, reactions and resolve.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/avatar",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/popover",
+        "sarankirthic/kolam.ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/comment-thread.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/comment-thread.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "title": "Gantt chart",
+      "description": "Tasks across days, with progress and today marked.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/gantt-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/gantt-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org chart",
+      "description": "Who reports to whom. Teams fold away.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/avatar"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/org-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/org-chart.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel chart",
+      "description": "How many reach each step, and where most leave.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/funnel-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/funnel-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "One reading on a dial, with named zones.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/gauge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "Parts of a whole. Point at one to read it.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/donut-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/donut-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar chart",
+      "description": "A few things compared across the same measures.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/radar-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/radar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:ui",
+      "title": "Treemap",
+      "description": "Sizes compared as areas, largest first.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/treemap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/treemap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "uptime-bars",
+      "type": "registry:ui",
+      "title": "Uptime bars",
+      "description": "How a service has been, one bar a day.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/uptime-bars.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/uptime-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON viewer",
+      "description": "Fold it, and copy the path to any value.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/json-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/json-viewer.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:ui",
+      "title": "Spreadsheet",
+      "description": "A small sheet with formulas and full keyboard control.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/spreadsheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/spreadsheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:ui",
+      "title": "Pricing table",
+      "description": "Plans side by side, monthly or yearly.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/pricing-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/pricing-table.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio player",
+      "description": "One sound, with its shape to seek through.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/audio-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/audio-player.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Days, hours, minutes and seconds until a moment.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/countdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/countdown.tsx"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -1749,6 +2652,354 @@
       ]
     },
     {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "Type it, hold a button, or use the arrow keys.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/number-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/number-input.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "Reveal it, and see what a new one still needs.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/password-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/password-input.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Whole or half stars. Works in forms.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/rating.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/rating.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "Suggests people after @ and commands after /.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/textarea",
+        "sarankirthic/kolam.ui/kolam-floating"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/mention-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/mention-input.tsx"
+        }
+      ],
+      "dependencies": [
+        "@floating-ui/react@^0.27.0"
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Click text to change it. Escape cancels.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/inline-edit.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "passcode-pad",
+      "type": "registry:ui",
+      "title": "Passcode pad",
+      "description": "A number pad that shakes at a wrong code.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/passcode-pad.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/passcode-pad.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "A dial you turn by dragging. Hold Shift for fine changes.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/knob.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/knob.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:ui",
+      "title": "Slide button",
+      "description": "Slide across to confirm. Slides back if it fails.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/slide-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/slide-button.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold button",
+      "description": "Press and hold to confirm. Let go to cancel.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/hold-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "One main action, with others in a menu.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/split-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/split-button.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies text and says so.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/copy-button.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image cropper",
+      "description": "Move and zoom a picture in a frame, then save it.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/image-cropper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/image-cropper.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query builder",
+      "description": "Build a filter from rules, joined by and or or.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/select"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/query-builder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/query-builder.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "title": "Shortcut recorder",
+      "description": "Set a keyboard shortcut by pressing it.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/kbd",
+        "sarankirthic/kolam.ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/shortcut-recorder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/shortcut-recorder.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "variant-picker",
+      "type": "registry:ui",
+      "title": "Variant picker",
+      "description": "Size and color, with sold-out pairs struck through.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/variant-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/variant-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -1990,6 +3241,197 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A field that opens the calendar. One date or a range.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/calendar",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/date-picker.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "Type 930 or 9:30 pm, or pick from the list.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/kolam-floating"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/time-picker.tsx"
+        }
+      ],
+      "dependencies": [
+        "@floating-ui/react@^0.27.0",
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "Transfer list",
+      "description": "Move items between two lists.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/checkbox",
+        "sarankirthic/kolam.ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/transfer-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/transfer-list.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "cascader",
+      "type": "registry:ui",
+      "title": "Cascader",
+      "description": "Narrow down one column at a time.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input",
+        "sarankirthic/kolam.ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/cascader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/cascader.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "Wheel picker",
+      "description": "Columns that spin to a value, as on a phone.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/wheel-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/wheel-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "Drag to reorder, or use the arrow keys.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/sortable-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/sortable-list.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "month-picker",
+      "type": "registry:ui",
+      "title": "Month picker",
+      "description": "A month and a year, for expiry dates and reports.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/month-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/month-picker.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "availability-grid",
+      "type": "registry:ui",
+      "title": "Availability grid",
+      "description": "Drag to paint the hours you are free.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/availability-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/availability-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "bento-grid",
       "type": "registry:ui",
       "title": "Bento grid",
@@ -2219,6 +3661,89 @@
       ]
     },
     {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "description": "A pile of cards to swipe through.",
+      "categories": [
+        "layout"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/card-stack.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/card-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "folder-card",
+      "type": "registry:ui",
+      "title": "Folder card",
+      "description": "A glass folder. Press it and the sheets inside fan open.",
+      "categories": [
+        "layout"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/folder-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/folder-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-actions",
+      "type": "registry:ui",
+      "title": "Swipe actions",
+      "description": "A row that slides aside to show its actions.",
+      "categories": [
+        "layout"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/swipe-actions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/swipe-actions.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual list",
+      "description": "Fifty thousand rows, and only the visible ones drawn.",
+      "categories": [
+        "layout"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/virtual-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/virtual-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -2330,6 +3855,158 @@
           "type": "registry:ui",
           "target": "@ui/kolam/menubar.tsx"
         }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Where you are in a set of steps.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/stepper.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree view",
+      "description": "Files that nest. Arrow keys open and close folders.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/tree-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/tree-view.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of contents",
+      "description": "Marks the heading you are reading.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/table-of-contents.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/table-of-contents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "Icons that swell under the pointer.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/dock.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom nav",
+      "description": "The bar at the bottom of a phone app.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/bottom-nav.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/bottom-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "speed-dial",
+      "type": "registry:ui",
+      "title": "Speed dial",
+      "description": "A round button that opens into a few actions.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/speed-dial.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/speed-dial.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial menu",
+      "description": "Actions in a circle. Point in a direction to aim.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/radial-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/radial-menu.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
       ]
     },
     {
@@ -2520,6 +4197,105 @@
       ]
     },
     {
+      "name": "product-tour",
+      "type": "registry:ui",
+      "title": "Product tour",
+      "description": "Points at parts of a page, one at a time.",
+      "categories": [
+        "overlays"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/kolam-floating"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/product-tour.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/product-tour.tsx"
+        }
+      ],
+      "dependencies": [
+        "@floating-ui/react@^0.27.0",
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification center",
+      "description": "A bell with a count that opens an inbox.",
+      "categories": [
+        "overlays"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/popover",
+        "sarankirthic/kolam.ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/notification-center.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/notification-center.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "confirm-popover",
+      "type": "registry:ui",
+      "title": "Confirm popover",
+      "description": "Asks if you are sure, right beside the button.",
+      "categories": [
+        "overlays"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/confirm-popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/confirm-popover.tsx"
+        }
+      ],
+      "dependencies": [
+        "@floating-ui/react@^0.27.0"
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie consent",
+      "description": "Saying no is as easy as saying yes.",
+      "categories": [
+        "overlays"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/cookie-consent.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/cookie-consent.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -2619,6 +4395,264 @@
           "path": "src/components/ui/kolam/empty.tsx",
           "type": "registry:ui",
           "target": "@ui/kolam/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "One line across the page. Remembers when it was closed.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/banner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/banner.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "Progress ring",
+      "description": "Progress in a circle, with a tick at the end.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/progress-ring.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/progress-ring.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "upload-queue",
+      "type": "registry:ui",
+      "title": "Upload queue",
+      "description": "Files on their way up, with retry and cancel.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/progress-ring"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/upload-queue.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/upload-queue.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "upi-payment",
+      "type": "registry:ui",
+      "title": "UPI payment",
+      "description": "A code to scan, with a countdown. The one shown is not real.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button",
+        "sarankirthic/kolam.ui/qr-code",
+        "sarankirthic/kolam.ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/upi-payment.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/upi-payment.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "rupee-input",
+      "type": "registry:ui",
+      "title": "Rupee input",
+      "description": "Lakh and crore commas as you type, and the amount in words.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/rupee-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/rupee-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rangoli-loader",
+      "type": "registry:ui",
+      "title": "Rangoli loader",
+      "description": "A small kolam drawn in one line while you wait.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/rangoli-loader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/rangoli-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "festival-effects",
+      "type": "registry:ui",
+      "title": "Festival effects",
+      "description": "Lamps, colored powder or kites. Press to throw powder.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/festival-effects.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/festival-effects.tsx"
+        }
+      ]
+    },
+    {
+      "name": "language-picker",
+      "type": "registry:ui",
+      "title": "Language picker",
+      "description": "Indian languages, each in its own script.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/language-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/language-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gst-breakdown",
+      "type": "registry:ui",
+      "title": "GST breakdown",
+      "description": "CGST and SGST, or IGST between states. Sample rates.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/gst-breakdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/gst-breakdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emi-calculator",
+      "type": "registry:ui",
+      "title": "EMI calculator",
+      "description": "Monthly loan payments, and how much is interest.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/slider"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/emi-calculator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/emi-calculator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cricket-scorecard",
+      "type": "registry:ui",
+      "title": "Cricket scorecard",
+      "description": "The chase, the last over and who is batting.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/cricket-scorecard.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/cricket-scorecard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toran",
+      "type": "registry:ui",
+      "title": "Toran",
+      "description": "A garland of flowers and mango leaves for the top of a page.",
+      "categories": [
+        "indian"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/toran.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/toran.tsx"
         }
       ]
     },
@@ -3174,9 +5208,19 @@
         "sarankirthic/kolam.ui/idle-snow",
         "sarankirthic/kolam.ui/audio-stream",
         "sarankirthic/kolam.ui/sound",
+        "sarankirthic/kolam.ui/kolam-pattern",
         "sarankirthic/kolam.ui/matrix-rain",
         "sarankirthic/kolam.ui/liquid-gradient",
         "sarankirthic/kolam.ui/glyph-clock",
+        "sarankirthic/kolam.ui/starfield",
+        "sarankirthic/kolam.ui/contour-lines",
+        "sarankirthic/kolam.ui/split-flap",
+        "sarankirthic/kolam.ui/text-scramble",
+        "sarankirthic/kolam.ui/halftone-word",
+        "sarankirthic/kolam.ui/typewriter",
+        "sarankirthic/kolam.ui/scratch-card",
+        "sarankirthic/kolam.ui/spotlight-card",
+        "sarankirthic/kolam.ui/confetti",
         "sarankirthic/kolam.ui/agent-map",
         "sarankirthic/kolam.ui/product-cards",
         "sarankirthic/kolam.ui/composer",
@@ -3196,11 +5240,23 @@
         "sarankirthic/kolam.ui/chat-history",
         "sarankirthic/kolam.ui/message",
         "sarankirthic/kolam.ui/chat-input",
+        "sarankirthic/kolam.ui/tool-call",
+        "sarankirthic/kolam.ui/approval-card",
+        "sarankirthic/kolam.ui/diff-viewer",
+        "sarankirthic/kolam.ui/terminal",
+        "sarankirthic/kolam.ui/model-picker",
+        "sarankirthic/kolam.ui/context-meter",
+        "sarankirthic/kolam.ui/voice-mode",
+        "sarankirthic/kolam.ui/artifact-panel",
+        "sarankirthic/kolam.ui/prompt-suggestions",
+        "sarankirthic/kolam.ui/response-compare",
         "sarankirthic/kolam.ui/table",
         "sarankirthic/kolam.ui/crm-table",
         "sarankirthic/kolam.ui/grouped-table",
         "sarankirthic/kolam.ui/kanban-board",
         "sarankirthic/kolam.ui/chart",
+        "sarankirthic/kolam.ui/function-plot",
+        "sarankirthic/kolam.ui/equation",
         "sarankirthic/kolam.ui/region-map",
         "sarankirthic/kolam.ui/globe",
         "sarankirthic/kolam.ui/item",
@@ -3218,6 +5274,25 @@
         "sarankirthic/kolam.ui/hover-card",
         "sarankirthic/kolam.ui/payment-card",
         "sarankirthic/kolam.ui/advertisement",
+        "sarankirthic/kolam.ui/timeline",
+        "sarankirthic/kolam.ui/stat-card",
+        "sarankirthic/kolam.ui/activity-heatmap",
+        "sarankirthic/kolam.ui/event-calendar",
+        "sarankirthic/kolam.ui/image-comparison",
+        "sarankirthic/kolam.ui/comment-thread",
+        "sarankirthic/kolam.ui/gantt-chart",
+        "sarankirthic/kolam.ui/org-chart",
+        "sarankirthic/kolam.ui/funnel-chart",
+        "sarankirthic/kolam.ui/gauge",
+        "sarankirthic/kolam.ui/donut-chart",
+        "sarankirthic/kolam.ui/radar-chart",
+        "sarankirthic/kolam.ui/treemap",
+        "sarankirthic/kolam.ui/uptime-bars",
+        "sarankirthic/kolam.ui/json-viewer",
+        "sarankirthic/kolam.ui/spreadsheet",
+        "sarankirthic/kolam.ui/pricing-table",
+        "sarankirthic/kolam.ui/audio-player",
+        "sarankirthic/kolam.ui/countdown",
         "sarankirthic/kolam.ui/form",
         "sarankirthic/kolam.ui/input",
         "sarankirthic/kolam.ui/phone-input",
@@ -3234,6 +5309,21 @@
         "sarankirthic/kolam.ui/switch",
         "sarankirthic/kolam.ui/slider",
         "sarankirthic/kolam.ui/magnetic-dropzone",
+        "sarankirthic/kolam.ui/number-input",
+        "sarankirthic/kolam.ui/password-input",
+        "sarankirthic/kolam.ui/rating",
+        "sarankirthic/kolam.ui/mention-input",
+        "sarankirthic/kolam.ui/inline-edit",
+        "sarankirthic/kolam.ui/passcode-pad",
+        "sarankirthic/kolam.ui/knob",
+        "sarankirthic/kolam.ui/slide-button",
+        "sarankirthic/kolam.ui/hold-button",
+        "sarankirthic/kolam.ui/split-button",
+        "sarankirthic/kolam.ui/copy-button",
+        "sarankirthic/kolam.ui/image-cropper",
+        "sarankirthic/kolam.ui/query-builder",
+        "sarankirthic/kolam.ui/shortcut-recorder",
+        "sarankirthic/kolam.ui/variant-picker",
         "sarankirthic/kolam.ui/select",
         "sarankirthic/kolam.ui/combobox",
         "sarankirthic/kolam.ui/multi-select",
@@ -3244,6 +5334,14 @@
         "sarankirthic/kolam.ui/color-picker",
         "sarankirthic/kolam.ui/logo-picker",
         "sarankirthic/kolam.ui/emoji-picker",
+        "sarankirthic/kolam.ui/date-picker",
+        "sarankirthic/kolam.ui/time-picker",
+        "sarankirthic/kolam.ui/transfer-list",
+        "sarankirthic/kolam.ui/cascader",
+        "sarankirthic/kolam.ui/wheel-picker",
+        "sarankirthic/kolam.ui/sortable-list",
+        "sarankirthic/kolam.ui/month-picker",
+        "sarankirthic/kolam.ui/availability-grid",
         "sarankirthic/kolam.ui/bento-grid",
         "sarankirthic/kolam.ui/floating-icons",
         "sarankirthic/kolam.ui/card",
@@ -3255,11 +5353,22 @@
         "sarankirthic/kolam.ui/scroll-area",
         "sarankirthic/kolam.ui/resizable",
         "sarankirthic/kolam.ui/direction",
+        "sarankirthic/kolam.ui/card-stack",
+        "sarankirthic/kolam.ui/folder-card",
+        "sarankirthic/kolam.ui/swipe-actions",
+        "sarankirthic/kolam.ui/virtual-list",
         "sarankirthic/kolam.ui/tabs",
         "sarankirthic/kolam.ui/breadcrumb",
         "sarankirthic/kolam.ui/pagination",
         "sarankirthic/kolam.ui/sidebar",
         "sarankirthic/kolam.ui/menubar",
+        "sarankirthic/kolam.ui/stepper",
+        "sarankirthic/kolam.ui/tree-view",
+        "sarankirthic/kolam.ui/table-of-contents",
+        "sarankirthic/kolam.ui/dock",
+        "sarankirthic/kolam.ui/bottom-nav",
+        "sarankirthic/kolam.ui/speed-dial",
+        "sarankirthic/kolam.ui/radial-menu",
         "sarankirthic/kolam.ui/dialog",
         "sarankirthic/kolam.ui/sheet",
         "sarankirthic/kolam.ui/drawer",
@@ -3268,11 +5377,27 @@
         "sarankirthic/kolam.ui/tooltip",
         "sarankirthic/kolam.ui/dropdown-menu",
         "sarankirthic/kolam.ui/context-menu",
+        "sarankirthic/kolam.ui/product-tour",
+        "sarankirthic/kolam.ui/notification-center",
+        "sarankirthic/kolam.ui/confirm-popover",
+        "sarankirthic/kolam.ui/cookie-consent",
         "sarankirthic/kolam.ui/alert",
         "sarankirthic/kolam.ui/progress",
         "sarankirthic/kolam.ui/spinner",
         "sarankirthic/kolam.ui/skeleton",
-        "sarankirthic/kolam.ui/empty"
+        "sarankirthic/kolam.ui/empty",
+        "sarankirthic/kolam.ui/banner",
+        "sarankirthic/kolam.ui/progress-ring",
+        "sarankirthic/kolam.ui/upload-queue",
+        "sarankirthic/kolam.ui/upi-payment",
+        "sarankirthic/kolam.ui/rupee-input",
+        "sarankirthic/kolam.ui/rangoli-loader",
+        "sarankirthic/kolam.ui/festival-effects",
+        "sarankirthic/kolam.ui/language-picker",
+        "sarankirthic/kolam.ui/gst-breakdown",
+        "sarankirthic/kolam.ui/emi-calculator",
+        "sarankirthic/kolam.ui/cricket-scorecard",
+        "sarankirthic/kolam.ui/toran"
       ]
     }
   ]

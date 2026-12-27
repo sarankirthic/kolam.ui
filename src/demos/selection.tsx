@@ -1,4 +1,13 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
+import { AvailabilityGrid } from "@/components/ui/kolam/availability-grid";
+import { MonthPicker } from "@/components/ui/kolam/month-picker";
+import { SortableList } from "@/components/ui/kolam/sortable-list";
+import { WheelPicker } from "@/components/ui/kolam/wheel-picker";
+import { Cascader } from "@/components/ui/kolam/cascader";
+import { TransferList } from "@/components/ui/kolam/transfer-list";
+import { DatePicker } from "@/components/ui/kolam/date-picker";
+import { TimePicker } from "@/components/ui/kolam/time-picker";
+import { Field } from "@/components/ui/kolam/form";
 import { Calendar } from "@/components/ui/kolam/calendar";
 import { ColorPalette } from "@/components/ui/kolam/color-palette";
 import { ColorPicker } from "@/components/ui/kolam/color-picker";
@@ -20,6 +29,27 @@ const hues = [
   ["Kumkum", "#bd2f2a"],
   ["Ink", "#13252c"],
 ].map(([name, hex]) => ({ name, hex }));
+
+function WheelDemo() {
+  const [time, setTime] = useState(["7", "30", "am"]);
+  return (
+    <div className="grid w-full justify-items-center gap-4">
+      <WheelPicker
+        label="Alarm"
+        value={time}
+        onValueChange={setTime}
+        columns={[
+          { label: "Hour", options: Array.from({ length: 12 }, (_, i) => String(i + 1)) },
+          { label: "Minute", options: Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, "0")) },
+          { label: "Morning or evening", options: ["am", "pm"] },
+        ]}
+      />
+      <p className="text-sm text-muted-foreground">
+        Alarm at {time[0]}:{time[1]} {time[2]}
+      </p>
+    </div>
+  );
+}
 
 const demos: Record<string, ReactNode> = {
   select: (
@@ -89,6 +119,102 @@ const demos: Record<string, ReactNode> = {
   "logo-picker": <LogoPicker label="Workspace logo" defaultValue="Tidal" logos={LOGOS} />,
 
   "emoji-picker": <EmojiPicker onPick={(e) => toast(`Picked ${e}`)} />,
+
+  "date-picker": (
+    <div className="grid w-full gap-5 sm:grid-cols-2">
+      <Field name="due" label="Due date" required>
+        {(props) => <DatePicker {...props} clearable />}
+      </Field>
+      <Field name="stay" label="Stay" hint="Today or later" required>
+        {(props) => <DatePicker {...props} range min={new Date()} />}
+      </Field>
+    </div>
+  ),
+
+  "time-picker": (
+    <div className="grid w-full max-w-md gap-5 sm:grid-cols-2">
+      <Field name="start" label="Starts" hint="Try typing 930" required>
+        {(props) => <TimePicker {...props} defaultValue="09:30" />}
+      </Field>
+      <Field name="slot" label="Delivery" hint="Between 10:00 and 18:00" required>
+        {(props) => <TimePicker {...props} min="10:00" max="18:00" step={60} hour12={false} />}
+      </Field>
+    </div>
+  ),
+
+  "transfer-list": (
+    <TransferList
+      from="All columns"
+      to="In the report"
+      defaultValue={["client", "amount"]}
+      items={[
+        { value: "client", label: "Client" },
+        { value: "amount", label: "Amount" },
+        { value: "due", label: "Due date" },
+        { value: "status", label: "Status" },
+        { value: "owner", label: "Owner", hint: "Who looks after it" },
+        { value: "region", label: "Region" },
+        { value: "tax", label: "Tax", hint: "GST on the bill" },
+        { value: "notes", label: "Notes" },
+      ]}
+    />
+  ),
+
+  cascader: (
+    <div className="w-80">
+      <Cascader
+        label="Place"
+        placeholder="Choose a place"
+        defaultValue={["tn", "chennai"]}
+        options={[
+          {
+            value: "tn",
+            label: "Tamil Nadu",
+            children: [
+              { value: "chennai", label: "Chennai" },
+              { value: "madurai", label: "Madurai" },
+              { value: "coimbatore", label: "Coimbatore" },
+            ],
+          },
+          {
+            value: "kl",
+            label: "Kerala",
+            children: [
+              {
+                value: "ernakulam",
+                label: "Ernakulam",
+                children: [
+                  { value: "kochi", label: "Kochi" },
+                  { value: "aluva", label: "Aluva" },
+                ],
+              },
+              { value: "kozhikode", label: "Kozhikode" },
+            ],
+          },
+          { value: "online", label: "Online" },
+        ]}
+      />
+    </div>
+  ),
+
+  "wheel-picker": <WheelDemo />,
+
+  "sortable-list": (
+    <SortableList
+      className="max-w-sm"
+      label="Morning"
+      defaultItems={["Water the plants", "Draw the kolam", "Make coffee", "Read the paper", "Pack lunch"].map((label) => ({ id: label, label }))}
+    />
+  ),
+
+  "month-picker": <MonthPicker label="Card expires" defaultValue="2027-05" min="2026-01" max="2036-12" />,
+
+  "availability-grid": (
+    <AvailabilityGrid
+      className="max-w-xl"
+      defaultValue={["Mon-10", "Mon-11", "Mon-12", "Tue-10", "Tue-11", "Tue-12", "Thu-14", "Thu-15", "Thu-16", "Fri-14", "Fri-15", "Fri-16"]}
+    />
+  ),
 };
 
 export default demos;

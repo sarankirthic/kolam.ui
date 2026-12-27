@@ -1,5 +1,24 @@
 import { lazy, type ReactNode, useEffect, useState } from "react";
-import { TbBell, TbChevronRight, TbCreditCard } from "react-icons/tb";
+import { TbBell, TbChevronRight, TbCreditCard, TbCheck, TbPackage, TbTruckDelivery, TbHome, TbCurrencyRupee, TbAlertTriangle } from "react-icons/tb";
+import { Slider } from "@/components/ui/kolam/slider";
+import { Spreadsheet } from "@/components/ui/kolam/spreadsheet";
+import { PricingTable } from "@/components/ui/kolam/pricing-table";
+import { JsonViewer } from "@/components/ui/kolam/json-viewer";
+import { Countdown } from "@/components/ui/kolam/countdown";
+import { UptimeBars, type UptimeDay } from "@/components/ui/kolam/uptime-bars";
+import { Treemap } from "@/components/ui/kolam/treemap";
+import { RadarChart } from "@/components/ui/kolam/radar-chart";
+import { DonutChart } from "@/components/ui/kolam/donut-chart";
+import { Gauge } from "@/components/ui/kolam/gauge";
+import { FunnelChart } from "@/components/ui/kolam/funnel-chart";
+import { OrgChart } from "@/components/ui/kolam/org-chart";
+import { GanttChart } from "@/components/ui/kolam/gantt-chart";
+import { Timeline } from "@/components/ui/kolam/timeline";
+import { StatCard } from "@/components/ui/kolam/stat-card";
+import { ActivityHeatmap } from "@/components/ui/kolam/activity-heatmap";
+import { EventCalendar, type CalendarEvent } from "@/components/ui/kolam/event-calendar";
+import { ImageComparison } from "@/components/ui/kolam/image-comparison";
+import { CommentThread, type ThreadComment } from "@/components/ui/kolam/comment-thread";
 import { Advertisement } from "@/components/ui/kolam/advertisement";
 import { Attachment } from "@/components/ui/kolam/attachment";
 import { Avatar, AvatarGroup } from "@/components/ui/kolam/avatar";
@@ -111,6 +130,121 @@ const cardMark = (
     <path d="M2 22 14 2l8 13 5-7 11 14Z" fill="currentColor" />
   </svg>
 );
+
+/** A made-up year: busier on weekdays, with a few quiet spells. */
+const activity = () => {
+  const out: Record<string, number> = {};
+  const now = new Date();
+  for (let i = 0; i < 371; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    const wave = Math.sin(i / 19) + Math.sin(i * 12.9898) * 1.4 + (d.getDay() % 6 ? 0.9 : -0.8);
+    const id = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+    out[id] = Math.max(0, Math.round(wave * 3));
+  }
+  return out;
+};
+const counts = activity();
+
+/** Days from today and hours, so the sample week is always this one. */
+const at = (days: number, hour: number, minute = 0) => {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days, hour, minute);
+};
+const EVENTS: CalendarEvent[] = [
+  { id: "1", title: "Team planning", start: at(0, 10), end: at(0, 11, 30) },
+  { id: "2", title: "Call with Neem Labs", start: at(0, 11), end: at(0, 12), color: "var(--chart-2)" },
+  { id: "3", title: "Dentist", start: at(1, 16), end: at(1, 17), color: "var(--chart-7)" },
+  { id: "4", title: "Offsite", start: at(2, 0), end: at(4, 0), allDay: true, color: "var(--chart-3)" },
+  { id: "5", title: "Design review", start: at(-1, 14), end: at(-1, 15) },
+  { id: "6", title: "Launch", start: at(6, 9), end: at(6, 10), color: "var(--chart-8)" },
+  { id: "7", title: "Invoices due", start: at(-5, 0), end: at(-4, 0), allDay: true, color: "var(--chart-4)" },
+];
+
+function CommentDemo() {
+  const [resolved, setResolved] = useState(false);
+  const [comments, setComments] = useState<ThreadComment[]>([
+    {
+      id: "1",
+      author: "Priya Raman",
+      time: "2 hours ago",
+      text: "Should the total include tax here?",
+      reactions: [{ emoji: "👀", count: 2 }],
+    },
+    { id: "2", author: "Dev Pillai", time: "1 hour ago", text: "Yes. I will add a line that says so." },
+  ]);
+  const react = (id: string, emoji: string) =>
+    setComments((all) =>
+      all.map((c) => {
+        if (c.id !== id) return c;
+        const list = c.reactions ?? [];
+        const old = list.find((r) => r.emoji === emoji);
+        if (!old) return { ...c, reactions: [...list, { emoji, count: 1, mine: true }] };
+        const next = { emoji, mine: !old.mine, count: old.count + (old.mine ? -1 : 1) };
+        return { ...c, reactions: list.map((r) => (r === old ? next : r)).filter((r) => r.count > 0) };
+      }),
+    );
+  return (
+    <CommentThread
+      comments={comments}
+      resolved={resolved}
+      onResolvedChange={setResolved}
+      onReact={react}
+      onReply={(text) =>
+        setComments((all) => [...all, { id: String(all.length + 1), author: "You", time: "Just now", text }])
+      }
+      className="max-w-md"
+    />
+  );
+}
+
+const AudioPlayerDemo = lazy(() => import("./audio-player-demo"));
+const EquationDemo = lazy(() => import("./equation-demo"));
+const FunctionPlotDemo = lazy(() => import("./function-plot-demo"));
+
+function GaugeDemo() {
+  const [load, setLoad] = useState(62);
+  return (
+    <div className="grid w-full max-w-xs justify-items-center gap-7">
+      <Gauge
+        label="Server load"
+        value={load}
+        format={(n) => `${n}%`}
+        zones={[
+          { to: 60, tone: "success", name: "Healthy" },
+          { to: 85, tone: "warning", name: "Busy" },
+          { to: 100, tone: "destructive", name: "Overloaded" },
+        ]}
+      />
+      <Slider label="Try a reading" value={load} onValueChange={setLoad} />
+    </div>
+  );
+}
+
+const isoDay = (ago: number) => new Date(Date.now() - ago * 864e5).toISOString().slice(0, 10);
+const service = (bad: Record<number, [UptimeDay["status"], string?]>): UptimeDay[] =>
+  Array.from({ length: 60 }, (_, i) => {
+    const ago = 59 - i;
+    return { date: isoDay(ago), status: bad[ago]?.[0] ?? "up", note: bad[ago]?.[1] };
+  });
+
+function CountdownDemo() {
+  const [end, setEnd] = useState(() => Date.now() + (2 * 86400 + 7 * 3600 + 41 * 60) * 1000);
+  return (
+    <div className="grid justify-items-center gap-6">
+      <Countdown to={end} label="Doors open">
+        <p className="text-2xl font-semibold tracking-tight">Doors are open</p>
+      </Countdown>
+      <Row>
+        <Button variant="outline" size="sm" onClick={() => setEnd(Date.now() + 5000)}>
+          Five seconds left
+        </Button>
+        <Button variant="ghost" size="sm" onClick={() => setEnd(Date.now() + 3 * 86400e3)}>
+          Three days left
+        </Button>
+      </Row>
+    </div>
+  );
+}
 
 const demos: Record<string, ReactNode> = {
   table: (
@@ -416,6 +550,268 @@ const demos: Record<string, ReactNode> = {
       href="/components/table"
       image={<img src={art[4]} alt="" />}
     />
+  ),
+
+  timeline: (
+    <Timeline
+      label="Order 2041"
+      className="max-w-md"
+      items={[
+        { id: "1", title: "Order placed", time: "Mon, 9:12", icon: <TbCheck />, tone: "success" },
+        { id: "2", title: "Packed in Coimbatore", time: "Mon, 15:40", icon: <TbPackage />, tone: "success" },
+        {
+          id: "3",
+          title: "Delayed by rain",
+          time: "Tue, 7:05",
+          icon: <TbAlertTriangle />,
+          tone: "warning",
+          children: "The road through Salem was closed for three hours.",
+        },
+        { id: "4", title: "Out for delivery", time: "Today", icon: <TbTruckDelivery /> },
+        { id: "5", title: "Delivered", icon: <TbHome /> },
+      ]}
+    />
+  ),
+
+  "stat-card": (
+    <div className="grid w-full gap-4 sm:grid-cols-2">
+      <StatCard
+        label="Revenue"
+        value="₹4,20,000"
+        change={12.4}
+        since="last month"
+        icon={<TbCurrencyRupee />}
+        points={[31, 28, 34, 33, 38, 36, 42, 40, 47]}
+      />
+      <StatCard
+        label="Refunds"
+        value="38"
+        change={9}
+        goodWhen="down"
+        since="last month"
+        icon={<TbCreditCard />}
+        points={[30, 28, 31, 27, 29, 33, 31, 36, 38]}
+      />
+    </div>
+  ),
+
+  "activity-heatmap": <ActivityHeatmap counts={counts} />,
+
+  "event-calendar": <EventCalendar events={EVENTS} onEventClick={(e) => toast({ title: e.title })} />,
+
+  "image-comparison": <ImageComparison before={art[0]} after={art[4]} className="max-w-xl" />,
+
+  "comment-thread": <CommentDemo />,
+
+  "gantt-chart": (
+    <GanttChart
+      label="Website plan"
+      today="2026-03-11"
+      onTaskClick={(t) => toast({ title: t.label, description: `${t.progress ?? 0}% done` })}
+      tasks={[
+        { id: "1", label: "Interviews", start: "2026-03-02", end: "2026-03-06", progress: 100, group: "Research" },
+        { id: "2", label: "Site map", start: "2026-03-05", end: "2026-03-10", progress: 100, group: "Research" },
+        { id: "3", label: "Page designs", start: "2026-03-09", end: "2026-03-18", progress: 40, group: "Design" },
+        { id: "4", label: "Build", start: "2026-03-13", end: "2026-03-27", progress: 5, group: "Build" },
+        { id: "5", label: "Write content", start: "2026-03-16", end: "2026-03-25", progress: 0, group: "Design" },
+        { id: "6", label: "Launch", start: "2026-03-30", end: "2026-03-31", progress: 0, group: "Build" },
+      ]}
+    />
+  ),
+
+  "org-chart": (
+    <OrgChart
+      onSelect={(p) => toast({ title: p.name, description: p.role })}
+      defaultClosed={["dev"]}
+      root={{
+        id: "asha",
+        name: "Asha Menon",
+        role: "Managing director",
+        reports: [
+          {
+            id: "priya",
+            name: "Priya Raman",
+            role: "Head of design",
+            reports: [
+              { id: "mei", name: "Mei Lin", role: "Product designer" },
+              { id: "omar", name: "Omar Sheikh", role: "Researcher" },
+            ],
+          },
+          {
+            id: "dev",
+            name: "Dev Pillai",
+            role: "Head of engineering",
+            reports: [
+              { id: "karthik", name: "Karthik Iyer", role: "Web" },
+              { id: "fatima", name: "Fatima Khan", role: "Platform" },
+              { id: "joseph", name: "Joseph Mathew", role: "Mobile" },
+            ],
+          },
+        ],
+      }}
+    />
+  ),
+
+  "funnel-chart": (
+    <FunnelChart
+      className="max-w-xl"
+      title="Orders this week"
+      steps={[
+        { label: "Opened a product", value: 18400 },
+        { label: "Added to cart", value: 6250 },
+        { label: "Started checkout", value: 3980 },
+        { label: "Paid", value: 3120 },
+      ]}
+    />
+  ),
+
+  gauge: <GaugeDemo />,
+
+  "donut-chart": (
+    <DonutChart
+      className="max-w-xl"
+      title="Orders by city"
+      total="orders"
+      data={[
+        { label: "Chennai", value: 1840 },
+        { label: "Bengaluru", value: 1420 },
+        { label: "Hyderabad", value: 960 },
+        { label: "Kochi", value: 610 },
+        { label: "Pune", value: 430 },
+      ]}
+    />
+  ),
+
+  "radar-chart": (
+    <RadarChart
+      title="Phone reviews"
+      max={10}
+      axes={["Camera", "Battery", "Screen", "Speed", "Sound", "Weight"]}
+      series={[
+        { label: "Model A", values: [9, 6, 8, 9, 7, 5] },
+        { label: "Model B", values: [6, 9, 7, 6, 8, 8] },
+      ]}
+    />
+  ),
+
+  treemap: (
+    <Treemap
+      title="Storage used"
+      format={(n) => `${n} GB`}
+      onSelect={(i) => toast({ title: i.label, description: `${i.value} GB` })}
+      items={[
+        { id: "photos", label: "Photos", value: 86 },
+        { id: "video", label: "Video", value: 64 },
+        { id: "apps", label: "Apps", value: 38 },
+        { id: "music", label: "Music", value: 21 },
+        { id: "mail", label: "Mail", value: 14 },
+        { id: "docs", label: "Documents", value: 9 },
+        { id: "backups", label: "Backups", value: 27 },
+        { id: "other", label: "Other", value: 4 },
+      ]}
+    />
+  ),
+
+  "json-viewer": (
+    <JsonViewer
+      className="max-w-xl"
+      data={{
+        id: "ord_2041",
+        paid: true,
+        total: 1249.5,
+        coupon: null,
+        customer: { name: "Priya Raman", city: "Chennai", tags: ["repeat", "newsletter"] },
+        items: [
+          { sku: "MUG-01", quantity: 2, options: { color: "Indigo", "gift-wrap": false } },
+          { sku: "TEE-14", quantity: 1, options: { size: "M" } },
+        ],
+        notes: [],
+      }}
+    />
+  ),
+
+  "pricing-table": (
+    <PricingTable
+      onChoose={(id, period) => toast({ title: `Chose ${id}, paid ${period}` })}
+      plans={[
+        {
+          id: "solo",
+          name: "Solo",
+          note: "For one person",
+          monthly: 0,
+          action: "Start for free",
+          features: [{ label: "3 projects" }, { label: "1 GB of files" }, { label: "Shared editing", included: false }],
+        },
+        {
+          id: "team",
+          name: "Team",
+          note: "For up to 20 people",
+          monthly: 799,
+          yearly: 639,
+          tag: "Popular",
+          features: [{ label: "Unlimited projects" }, { label: "100 GB of files" }, { label: "Shared editing" }],
+        },
+        {
+          id: "studio",
+          name: "Studio",
+          note: "For several teams",
+          monthly: 2499,
+          yearly: 1999,
+          features: [{ label: "Everything in Team" }, { label: "1 TB of files" }, { label: "Sign-in with your company account" }],
+        },
+      ]}
+    />
+  ),
+
+  "audio-player": <AudioPlayerDemo />,
+
+  equation: <EquationDemo />,
+
+  "function-plot": <FunctionPlotDemo />,
+
+  countdown: <CountdownDemo />,
+
+  spreadsheet: (
+    <Spreadsheet
+      label="Trip budget"
+      cols={4}
+      rows={7}
+      defaultCells={{
+        A1: "Item",
+        B1: "Price",
+        C1: "Days",
+        D1: "Total",
+        A2: "Room",
+        B2: "2400",
+        C2: "3",
+        D2: "=B2*C2",
+        A3: "Food",
+        B3: "900",
+        C3: "3",
+        D3: "=B3*C3",
+        A4: "Train",
+        B4: "1150",
+        C4: "2",
+        D4: "=B4*C4",
+        A6: "Everything",
+        D6: "=SUM(D2:D4)",
+      }}
+    />
+  ),
+
+  "uptime-bars": (
+    <div className="grid w-full max-w-2xl gap-6">
+      <UptimeBars name="Website" days={service({ 23: ["degraded", "Slow pages for 40 minutes"] })} />
+      <UptimeBars
+        name="Payments"
+        days={service({
+          41: ["down", "No payments for 2 hours"],
+          40: ["degraded", "Some payments took longer"],
+          8: ["degraded", "UPI was slow at one bank"],
+        })}
+      />
+      <UptimeBars name="Email" days={service({ 59: ["unknown"], 58: ["unknown"], 57: ["unknown"], 0: ["degraded", "Email is arriving late"] })} />
+    </div>
   ),
 };
 

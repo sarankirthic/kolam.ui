@@ -37,6 +37,61 @@
       }
     ]
   },
+  "activity-heatmap": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/activity-heatmap.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A year of days as small squares. The busier the day, the stronger the color.",
+    "parts": [
+      {
+        "name": "ActivityHeatmap",
+        "props": [
+          {
+            "name": "counts",
+            "type": "Record<string, number>",
+            "required": true
+          },
+          {
+            "name": "end",
+            "type": "Date"
+          },
+          {
+            "name": "weeks",
+            "type": "number",
+            "default": "53"
+          },
+          {
+            "name": "weekStartsOn",
+            "type": "0 | 1 | 6",
+            "default": "1"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "default": "\"contribution\""
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"var(--chart-3)\""
+          },
+          {
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "advertisement": {
     "packages": [
       "clsx",
@@ -245,6 +300,126 @@
       }
     ]
   },
+  "approval-card": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/approval-card.tsx",
+      "src/components/ui/kolam/badge.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/card.tsx",
+      "src/components/ui/kolam/code-block.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Stops an agent before it acts, and asks. The answer is final once given.",
+    "parts": [
+      {
+        "name": "ApprovalCard",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "reason",
+            "type": "string"
+          },
+          {
+            "name": "detail",
+            "type": "string"
+          },
+          {
+            "name": "facts",
+            "type": "{ label: string; value: ReactNode }[]",
+            "default": "[]"
+          },
+          {
+            "name": "risk",
+            "type": "\"normal\" | \"high\"",
+            "default": "\"normal\""
+          },
+          {
+            "name": "allowAlways",
+            "type": "string"
+          },
+          {
+            "name": "answer",
+            "type": "ApprovalAnswer | null"
+          },
+          {
+            "name": "onAnswer",
+            "type": "(a: ApprovalAnswer) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "artifact-panel": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/artifact-panel.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/code-block.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Something an assistant made, beside the chat. Look at it, read its code, or step back through versions.",
+    "parts": [
+      {
+        "name": "ArtifactPanel",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "versions",
+            "type": "ArtifactVersion[]",
+            "required": true
+          },
+          {
+            "name": "busy",
+            "type": "boolean"
+          },
+          {
+            "name": "onRestore",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "onClose",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "aspect-ratio": {
     "packages": [
       "clsx",
@@ -318,6 +493,48 @@
       }
     ]
   },
+  "audio-player": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/audio-player.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Plays one sound, with its shape to seek through. Good for voice notes and podcasts.",
+    "parts": [
+      {
+        "name": "AudioPlayer",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "name": "peaks",
+            "type": "number[]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "audio-stream": {
     "packages": [
       "clsx",
@@ -370,6 +587,62 @@
             "name": "speed",
             "type": "number",
             "default": "100"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "availability-grid": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/availability-grid.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Paint the hours you are free. Drag across a block to fill or clear it.",
+    "parts": [
+      {
+        "name": "AvailabilityGrid",
+        "props": [
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "days",
+            "type": "string[]",
+            "default": "[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]"
+          },
+          {
+            "name": "from",
+            "type": "number",
+            "default": "9"
+          },
+          {
+            "name": "to",
+            "type": "number",
+            "default": "18"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Hours you are free\""
           },
           {
             "name": "className",
@@ -474,6 +747,61 @@
       }
     ]
   },
+  "banner": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/banner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One line across the top of a page, for news that everyone should see.",
+    "parts": [
+      {
+        "name": "Banner",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode"
+          },
+          {
+            "name": "action",
+            "type": "ReactNode"
+          },
+          {
+            "name": "tone",
+            "type": "\"primary\" | \"neutral\" | \"warning\"",
+            "default": "\"primary\""
+          },
+          {
+            "name": "dismissible",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "storageKey",
+            "type": "string"
+          },
+          {
+            "name": "onDismiss",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "bento-grid": {
     "packages": [
       "clsx",
@@ -572,6 +900,52 @@
           },
           {
             "name": "note",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "bottom-nav": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/bottom-nav.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "The bar at the bottom of a phone app. Keep it to five places or fewer.",
+    "parts": [
+      {
+        "name": "BottomNav",
+        "props": [
+          {
+            "name": "items",
+            "type": "{ id: string; label: string; icon: ReactNode; href?: string; badge?: number }[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Main\""
+          },
+          {
+            "name": "className",
             "type": "string"
           }
         ]
@@ -712,6 +1086,47 @@
       }
     ]
   },
+  "card-stack": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/card-stack.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A pile of cards. Swipe the top one either way, or press the arrow keys, to move on.",
+    "parts": [
+      {
+        "name": "CardStack",
+        "props": [
+          {
+            "name": "cards",
+            "type": "{ id: string; label: string; content: ReactNode }[]",
+            "required": true
+          },
+          {
+            "name": "onSwipe",
+            "type": "(id: string, way: \"left\" | \"right\") => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "card": {
     "packages": [
       "clsx",
@@ -779,6 +1194,62 @@
             "name": "perView",
             "type": "number",
             "default": "1"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "cascader": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/cascader.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Choose by narrowing down, one column at a time: country, then state, then city.",
+    "parts": [
+      {
+        "name": "Cascader",
+        "props": [
+          {
+            "name": "options",
+            "type": "CascadeOption[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(trail: string[]) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Choose\""
           },
           {
             "name": "className",
@@ -1301,6 +1772,61 @@
       }
     ]
   },
+  "comment-thread": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/comment-thread.tsx",
+      "src/components/ui/kolam/avatar.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/components/ui/kolam/textarea.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A discussion with replies and reactions that can be marked as resolved. You keep the data.",
+    "parts": [
+      {
+        "name": "CommentThread",
+        "props": [
+          {
+            "name": "comments",
+            "type": "ThreadComment[]",
+            "required": true
+          },
+          {
+            "name": "resolved",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onReply",
+            "type": "(text: string) => void"
+          },
+          {
+            "name": "onReact",
+            "type": "(id: string, emoji: string) => void"
+          },
+          {
+            "name": "onResolvedChange",
+            "type": "(resolved: boolean) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "composer": {
     "packages": [
       "@floating-ui/react",
@@ -1347,6 +1873,110 @@
       }
     ]
   },
+  "confetti": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/confetti.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Paper pieces thrown from a point. Covers its nearest positioned parent, or the window with `fullscreen`.",
+    "parts": [
+      {
+        "name": "Confetti",
+        "props": [
+          {
+            "name": "ref",
+            "type": "Ref<ConfettiHandle>"
+          },
+          {
+            "name": "colors",
+            "type": "string[]",
+            "default": "[\"#257de0\", \"#f47230\", \"#00b894\", \"#f2a600\", \"#ee7fac\", \"#6a4ce2\"]"
+          },
+          {
+            "name": "count",
+            "type": "number",
+            "default": "90"
+          },
+          {
+            "name": "fullscreen",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "confirm-popover": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/confirm-popover.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Asks \"are you sure?\" right beside the button. Use a Dialog when the loss is large.",
+    "parts": [
+      {
+        "name": "ConfirmPopover",
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactElement",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "confirm",
+            "type": "string",
+            "default": "\"Delete\""
+          },
+          {
+            "name": "cancel",
+            "type": "string",
+            "default": "\"Keep it\""
+          },
+          {
+            "name": "destructive",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void | Promise<void>",
+            "required": true
+          },
+          {
+            "name": "placement",
+            "type": "Placement",
+            "default": "\"top\""
+          }
+        ]
+      }
+    ]
+  },
   "context-menu": {
     "packages": [
       "@floating-ui/react",
@@ -1377,6 +2007,100 @@
             "name": "children",
             "type": "ReactNode",
             "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "context-meter": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/context-meter.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "How full a model's context is, and what is filling it.",
+    "parts": [
+      {
+        "name": "ContextMeter",
+        "props": [
+          {
+            "name": "parts",
+            "type": "ContextPart[]",
+            "required": true
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "warnAt",
+            "type": "number",
+            "default": "0.8"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Context\""
+          },
+          {
+            "name": "action",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "contour-lines": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/contour-lines.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Height lines from a map of hills that slowly change shape. Takes its color from the text color.",
+    "parts": [
+      {
+        "name": "ContourLines",
+        "props": [
+          {
+            "name": "levels",
+            "type": "number",
+            "default": "11"
+          },
+          {
+            "name": "scale",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "seed",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "paused",
+            "type": "boolean"
           },
           {
             "name": "className",
@@ -1476,6 +2200,190 @@
       }
     ]
   },
+  "cookie-consent": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/cookie-consent.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/switch.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Asks before using cookies. Saying no takes one press, the same as saying yes, and nothing is on beforehand.",
+    "parts": [
+      {
+        "name": "CookieConsent",
+        "props": [
+          {
+            "name": "choices",
+            "type": "CookieChoice[]",
+            "required": true
+          },
+          {
+            "name": "onSave",
+            "type": "(allowed: string[]) => void",
+            "required": true
+          },
+          {
+            "name": "storageKey",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"Cookies on this site\""
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "copy-button": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/copy-button.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Copies text and says so. Show the text beside it, or give it a label, or leave only the icon.",
+    "parts": [
+      {
+        "name": "CopyButton",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "show",
+            "type": "boolean"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Copy\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "countdown": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/countdown.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Days, hours, minutes and seconds until a moment. Shows its children once the time comes.",
+    "parts": [
+      {
+        "name": "Countdown",
+        "props": [
+          {
+            "name": "to",
+            "type": "Date | number",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "onDone",
+            "type": "() => void"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "cricket-scorecard": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/cricket-scorecard.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A limited-overs match: both totals, the chase, the last over and who is batting.",
+    "parts": [
+      {
+        "name": "CricketScorecard",
+        "props": [
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "first",
+            "type": "CricketInnings",
+            "required": true
+          },
+          {
+            "name": "second",
+            "type": "CricketInnings"
+          },
+          {
+            "name": "maxOvers",
+            "type": "number",
+            "default": "20"
+          },
+          {
+            "name": "thisOver",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "live",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "crm-table": {
     "packages": [
       "@floating-ui/react",
@@ -1527,6 +2435,98 @@
           },
           {
             "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "date-picker": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/date-picker.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/calendar.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A field that opens the calendar. With `range`, it takes a start and an end.",
+    "parts": [
+      {
+        "name": "DatePicker",
+        "props": [
+          {
+            "name": "value",
+            "type": "Date | null"
+          },
+          {
+            "name": "defaultValue",
+            "type": "Date"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(d: Date | null) => void"
+          },
+          {
+            "name": "range",
+            "type": "boolean"
+          },
+          {
+            "name": "rangeValue",
+            "type": "DateRange | null"
+          },
+          {
+            "name": "onRangeChange",
+            "type": "(r: DateRange | null) => void"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "range ? \"Pick dates\" : \"Pick a date\""
+          },
+          {
+            "name": "clearable",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "required",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "aria-invalid",
+            "type": "true"
+          },
+          {
+            "name": "aria-describedby",
             "type": "string"
           }
         ]
@@ -1702,6 +2702,54 @@
       }
     ]
   },
+  "diff-viewer": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/diff-viewer.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "What changed between two versions of a text, in one column or two.",
+    "parts": [
+      {
+        "name": "DiffViewer",
+        "props": [
+          {
+            "name": "before",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "after",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "view",
+            "type": "\"unified\" | \"split\""
+          },
+          {
+            "name": "context",
+            "type": "number",
+            "default": "3"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "direction": {
     "packages": [
       "clsx",
@@ -1730,6 +2778,54 @@
             "name": "children",
             "type": "ReactNode",
             "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "dock": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/dock.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A row of icons that swell under the pointer.",
+    "parts": [
+      {
+        "name": "Dock",
+        "props": [
+          {
+            "name": "items",
+            "type": "DockItem[]",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "44"
+          },
+          {
+            "name": "grow",
+            "type": "number",
+            "default": "1.6"
+          },
+          {
+            "name": "reach",
+            "type": "number",
+            "default": "110"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Dock\""
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }
@@ -1771,6 +2867,48 @@
           {
             "name": "onDone",
             "type": "(text: string) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "donut-chart": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/donut-chart.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Parts of a whole. Point at a part, or at its row, to read it in the middle.",
+    "parts": [
+      {
+        "name": "DonutChart",
+        "props": [
+          {
+            "name": "data",
+            "type": "{ label: string; value: number }[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "total",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "(n) => n.toLocaleString(\"en-IN\")"
           },
           {
             "name": "className",
@@ -1919,6 +3057,61 @@
       }
     ]
   },
+  "emi-calculator": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/emi-calculator.tsx",
+      "src/components/ui/kolam/slider.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Monthly payments on a loan, and how much of the total is interest.",
+    "parts": [
+      {
+        "name": "EmiCalculator",
+        "props": [
+          {
+            "name": "defaultAmount",
+            "type": "number",
+            "default": "2500000"
+          },
+          {
+            "name": "defaultRate",
+            "type": "number",
+            "default": "8.5"
+          },
+          {
+            "name": "defaultYears",
+            "type": "number",
+            "default": "20"
+          },
+          {
+            "name": "maxAmount",
+            "type": "number",
+            "default": "10000000"
+          },
+          {
+            "name": "maxYears",
+            "type": "number",
+            "default": "30"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"Loan payments\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "emoji-picker": {
     "packages": [
       "clsx",
@@ -1977,6 +3170,158 @@
           {
             "name": "action",
             "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "equation": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/equation.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/equation-math.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Plain text such as \"5e^(-30u)\" shown as typeset maths. Click to edit it, with a preview as you type.",
+    "parts": [
+      {
+        "name": "Equation",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "onValueChange",
+            "type": "(text: string) => void"
+          },
+          {
+            "name": "validate",
+            "type": "(text: string) => string | undefined"
+          },
+          {
+            "name": "lead",
+            "type": "string"
+          },
+          {
+            "name": "color",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "event-calendar": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/event-calendar.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Events by month or by week. Click one to open it, or an empty slot to add one.",
+    "parts": [
+      {
+        "name": "EventCalendar",
+        "props": [
+          {
+            "name": "events",
+            "type": "CalendarEvent[]",
+            "required": true
+          },
+          {
+            "name": "defaultDate",
+            "type": "Date"
+          },
+          {
+            "name": "defaultView",
+            "type": "\"month\" | \"week\"",
+            "default": "\"month\""
+          },
+          {
+            "name": "onEventClick",
+            "type": "(e: CalendarEvent) => void"
+          },
+          {
+            "name": "onSlotClick",
+            "type": "(start: Date) => void"
+          },
+          {
+            "name": "weekStartsOn",
+            "type": "0 | 1 | 6",
+            "default": "1"
+          },
+          {
+            "name": "hours",
+            "type": "[number, number]",
+            "default": "[8, 20]"
+          },
+          {
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "festival-effects": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/festival-effects.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Lamps, colored powder or kites over any box. Put it inside a `relative` parent. It never blocks clicks.",
+    "parts": [
+      {
+        "name": "FestivalEffects",
+        "props": [
+          {
+            "name": "festival",
+            "type": "Festival",
+            "required": true
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "paused",
+            "type": "boolean"
           },
           {
             "name": "className",
@@ -2081,6 +3426,86 @@
       }
     ]
   },
+  "folder-card": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/folder-card.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A glass folder. Point at it and the sheets peek out; press it and they fan open as links.",
+    "parts": [
+      {
+        "name": "FolderCard",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "subtitle",
+            "type": "ReactNode"
+          },
+          {
+            "name": "description",
+            "type": "ReactNode"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode"
+          },
+          {
+            "name": "badge",
+            "type": "ReactNode"
+          },
+          {
+            "name": "sheets",
+            "type": "FolderSheet[]",
+            "required": true
+          },
+          {
+            "name": "listLabel",
+            "type": "string"
+          },
+          {
+            "name": "action",
+            "type": "ReactNode"
+          },
+          {
+            "name": "colors",
+            "type": "string[]",
+            "default": "PALETTE"
+          },
+          {
+            "name": "accent",
+            "type": "string",
+            "default": "\"#7c3aed\""
+          },
+          {
+            "name": "open",
+            "type": "boolean"
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "form": {
     "packages": [
       "clsx",
@@ -2140,6 +3565,207 @@
             "name": "children",
             "type": "(props: { id: string; name: string; required?: boolean; \"aria-invalid\"?: true; \"aria-describedby\"?: string }) => ReactNode",
             "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "function-plot": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/function-plot.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Colored curves drawn up to a moving point, with a glowing dot on each. It only moves when `at` does.",
+    "parts": [
+      {
+        "name": "FunctionPlot",
+        "props": [
+          {
+            "name": "curves",
+            "type": "Curve[]",
+            "required": true
+          },
+          {
+            "name": "from",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "to",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "at",
+            "type": "number | (() => number)",
+            "required": true
+          },
+          {
+            "name": "ahead",
+            "type": "number"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "funnel-chart": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/funnel-chart.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "How many people reach each step, and where they leave.",
+    "parts": [
+      {
+        "name": "FunnelChart",
+        "props": [
+          {
+            "name": "steps",
+            "type": "{ label: string; value: number }[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "(n) => n.toLocaleString(\"en-IN\")"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "gantt-chart": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/gantt-chart.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A schedule: one row for each task, one column for each day.",
+    "parts": [
+      {
+        "name": "GanttChart",
+        "props": [
+          {
+            "name": "tasks",
+            "type": "GanttTask[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "today",
+            "type": "string"
+          },
+          {
+            "name": "dayWidth",
+            "type": "number",
+            "default": "28"
+          },
+          {
+            "name": "onTaskClick",
+            "type": "(task: GanttTask) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "gauge": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/gauge.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One reading on a dial. Give it `zones` to say which readings are fine and which are not.",
+    "parts": [
+      {
+        "name": "Gauge",
+        "props": [
+          {
+            "name": "value",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "100"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "String"
+          },
+          {
+            "name": "zones",
+            "type": "{ to: number; tone: \"success\" | \"warning\" | \"destructive\"; name: string }[]",
+            "default": "[]"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }
@@ -2244,6 +3870,48 @@
       }
     ]
   },
+  "gst-breakdown": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/gst-breakdown.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "The tax part of an Indian bill: CGST and SGST within a state, or IGST between states.",
+    "parts": [
+      {
+        "name": "GstBreakdown",
+        "props": [
+          {
+            "name": "lines",
+            "type": "GstLine[]",
+            "required": true
+          },
+          {
+            "name": "interstate",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "inclusive",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"Tax summary\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "halftone-dots": {
     "packages": [
       "clsx",
@@ -2276,6 +3944,116 @@
             "name": "label",
             "type": "string",
             "default": "\"Halftone pattern\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "halftone-word": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/halftone-word.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One word across the full width, printed in dots that part around the pointer. Press it to send a ripple.",
+    "parts": [
+      {
+        "name": "HalftoneWord",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "gap",
+            "type": "number",
+            "default": "6"
+          },
+          {
+            "name": "reach",
+            "type": "number",
+            "default": "90"
+          },
+          {
+            "name": "crop",
+            "type": "number",
+            "default": "0.2"
+          },
+          {
+            "name": "accent",
+            "type": "string",
+            "default": "\"var(--chart-1)\""
+          },
+          {
+            "name": "backToTop",
+            "type": "ReactNode",
+            "default": "\"Back to top\""
+          },
+          {
+            "name": "onBackToTop",
+            "type": "() => void",
+            "default": "() => window.scrollTo({ top: 0, behavior: motionOff() ? \"auto\" : \"smooth\" })"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "hold-button": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/hold-button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Press and hold to confirm. Letting go early cancels. Works with Space and Enter too.",
+    "parts": [
+      {
+        "name": "HoldButton",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void",
+            "required": true
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "default": "1200"
+          },
+          {
+            "name": "hint",
+            "type": "string",
+            "default": "\"Keep holding\""
+          },
+          {
+            "name": "tone",
+            "type": "\"destructive\" | \"primary\"",
+            "default": "\"destructive\""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
           },
           {
             "name": "className",
@@ -2429,6 +4207,106 @@
             "name": "zIndex",
             "type": "number",
             "default": "40"
+          }
+        ]
+      }
+    ]
+  },
+  "image-comparison": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/image-comparison.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Two pictures on top of each other. Drag the line, or use the arrow keys, to compare them.",
+    "parts": [
+      {
+        "name": "ImageComparison",
+        "props": [
+          {
+            "name": "before",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "after",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "beforeLabel",
+            "type": "string",
+            "default": "\"Before\""
+          },
+          {
+            "name": "afterLabel",
+            "type": "string",
+            "default": "\"After\""
+          },
+          {
+            "name": "defaultPosition",
+            "type": "number",
+            "default": "50"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "image-cropper": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/image-cropper.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Move and zoom a picture inside a fixed frame. Drag, scroll, or use the arrow, plus and minus keys.",
+    "parts": [
+      {
+        "name": "ImageCropper",
+        "props": [
+          {
+            "name": "ref",
+            "type": "Ref<ImageCropperHandle>"
+          },
+          {
+            "name": "src",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "alt",
+            "type": "string",
+            "default": "\"Picture to crop\""
+          },
+          {
+            "name": "aspect",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "round",
+            "type": "boolean"
+          },
+          {
+            "name": "maxZoom",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }
@@ -2613,6 +4491,57 @@
       }
     ]
   },
+  "inline-edit": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/inline-edit.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Text that turns into a field when clicked. Enter or clicking away saves, Escape cancels.",
+    "parts": [
+      {
+        "name": "InlineEdit",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(text: string) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"Add text\""
+          },
+          {
+            "name": "allowEmpty",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "input-dissolve": {
     "packages": [
       "clsx",
@@ -2786,6 +4715,45 @@
       }
     ]
   },
+  "json-viewer": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/json-viewer.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "JSON you can fold. Each row copies the path to its value.",
+    "parts": [
+      {
+        "name": "JsonViewer",
+        "props": [
+          {
+            "name": "data",
+            "type": "unknown",
+            "required": true
+          },
+          {
+            "name": "open",
+            "type": "number",
+            "default": "2"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"JSON\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "kanban-board": {
     "packages": [
       "clsx",
@@ -2841,6 +4809,185 @@
             "name": "keys",
             "type": "string[]",
             "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "knob": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/knob.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A dial to turn. Drag up or down, scroll with the arrow keys, or double-click to go back to the start.",
+    "parts": [
+      {
+        "name": "Knob",
+        "props": [
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "defaultValue",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: number) => void"
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "100"
+          },
+          {
+            "name": "step",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "String"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "72"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "kolam-pattern": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/kolam-pattern.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A symmetrical kolam that draws itself from the middle, line by line. Put it behind your content, or let it fill a box.",
+    "parts": [
+      {
+        "name": "KolamPattern",
+        "props": [
+          {
+            "name": "seed",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "40"
+          },
+          {
+            "name": "density",
+            "type": "number",
+            "default": "0.7"
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "default": "8"
+          },
+          {
+            "name": "repeat",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "fit",
+            "type": "boolean"
+          },
+          {
+            "name": "paused",
+            "type": "boolean"
+          },
+          {
+            "name": "color",
+            "type": "string"
+          },
+          {
+            "name": "background",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "language-picker": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/language-picker.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Choose an Indian language by its own name and script.",
+    "parts": [
+      {
+        "name": "LanguagePicker",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"en\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(code: string) => void"
+          },
+          {
+            "name": "codes",
+            "type": "string[]"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Language\""
           },
           {
             "name": "className",
@@ -3157,6 +5304,63 @@
       }
     ]
   },
+  "mention-input": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/mention-input.tsx",
+      "src/components/ui/kolam/textarea.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A text box that suggests people, commands or anything else after a character such as @ or /.",
+    "parts": [
+      {
+        "name": "MentionInput",
+        "props": [
+          {
+            "name": "triggers",
+            "type": "Record<string, MentionItem[]>",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(text: string) => void"
+          },
+          {
+            "name": "onPick",
+            "type": "(trigger: string, item: MentionItem) => void"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "placeholder",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "menubar": {
     "packages": [
       "@floating-ui/react",
@@ -3244,6 +5448,114 @@
           {
             "name": "onFeedback",
             "type": "(good: boolean) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "model-picker": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/model-picker.tsx",
+      "src/components/ui/kolam/badge.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Chooses which model answers, with speed, depth, context and price side by side.",
+    "parts": [
+      {
+        "name": "ModelPicker",
+        "props": [
+          {
+            "name": "models",
+            "type": "ModelChoice[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Model\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "month-picker": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/month-picker.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Choose a month and year, for card expiry dates, statements and reports.",
+    "parts": [
+      {
+        "name": "MonthPicker",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(month: string) => void"
+          },
+          {
+            "name": "min",
+            "type": "string"
+          },
+          {
+            "name": "max",
+            "type": "string"
+          },
+          {
+            "name": "locale",
+            "type": "string",
+            "default": "\"en-IN\""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Month\""
           },
           {
             "name": "className",
@@ -3383,6 +5695,179 @@
       }
     ]
   },
+  "notification-center": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/notification-center.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/popover.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A bell with a count that opens an inbox. You keep the list and mark items as read.",
+    "parts": [
+      {
+        "name": "NotificationCenter",
+        "props": [
+          {
+            "name": "notices",
+            "type": "Notice[]",
+            "required": true
+          },
+          {
+            "name": "onOpenNotice",
+            "type": "(n: Notice) => void"
+          },
+          {
+            "name": "onReadAll",
+            "type": "() => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Notifications\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "number-input": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/number-input.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A number with step buttons. Type it, hold a button, or use the arrow keys.",
+    "parts": [
+      {
+        "name": "NumberInput",
+        "props": [
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "defaultValue",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: number) => void"
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "default": "-Infinity"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "Infinity"
+          },
+          {
+            "name": "step",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "required",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "aria-invalid",
+            "type": "true"
+          },
+          {
+            "name": "aria-describedby",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "org-chart": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/org-chart.tsx",
+      "src/components/ui/kolam/avatar.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Who reports to whom. Fold a team with the number under its lead.",
+    "parts": [
+      {
+        "name": "OrgChart",
+        "props": [
+          {
+            "name": "root",
+            "type": "OrgPerson",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Organisation chart\""
+          },
+          {
+            "name": "defaultClosed",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onSelect",
+            "type": "(person: OrgPerson) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "pagination": {
     "packages": [
       "clsx",
@@ -3498,6 +5983,80 @@
             "name": "ariaLabel",
             "type": "string",
             "default": "\"Particle sphere\""
+          }
+        ]
+      }
+    ]
+  },
+  "passcode-pad": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/passcode-pad.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A number pad for a short code. Return false from `onComplete` to shake and start again.",
+    "parts": [
+      {
+        "name": "PasscodePad",
+        "props": [
+          {
+            "name": "length",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "onComplete",
+            "type": "(code: string) => boolean | void | Promise<boolean | void>",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Enter your code\""
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "default": "\"That code is wrong. Try again.\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "password-input": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/password-input.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A password field you can reveal. With `meter`, it lists what a new password still needs.",
+    "parts": [
+      {
+        "name": "PasswordInput",
+        "props": [
+          {
+            "name": "meter",
+            "type": "boolean"
+          },
+          {
+            "name": "rules",
+            "type": "PasswordRule[]",
+            "default": "defaultRules"
           }
         ]
       }
@@ -3747,6 +6306,53 @@
       }
     ]
   },
+  "pricing-table": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/pricing-table.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/toggle-group.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Plans side by side, with a switch between monthly and yearly prices.",
+    "parts": [
+      {
+        "name": "PricingTable",
+        "props": [
+          {
+            "name": "plans",
+            "type": "PricingPlan[]",
+            "required": true
+          },
+          {
+            "name": "onChoose",
+            "type": "(id: string, period: \"monthly\" | \"yearly\") => void"
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "(n) => `₹${n.toLocaleString(\"en-IN\")}`"
+          },
+          {
+            "name": "defaultYearly",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "product-cards": {
     "packages": [
       "clsx",
@@ -3790,6 +6396,108 @@
       }
     ]
   },
+  "product-tour": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/product-tour.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Points at parts of the page one at a time, and dims the rest.",
+    "parts": [
+      {
+        "name": "ProductTour",
+        "props": [
+          {
+            "name": "steps",
+            "type": "TourStep[]",
+            "required": true
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "onClose",
+            "type": "(finished: boolean) => void",
+            "required": true
+          },
+          {
+            "name": "padding",
+            "type": "number"
+          }
+        ]
+      }
+    ]
+  },
+  "progress-ring": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/progress-ring.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Progress in a circle. Shows a tick at the end.",
+    "parts": [
+      {
+        "name": "ProgressRing",
+        "props": [
+          {
+            "name": "value",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "100"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "72"
+          },
+          {
+            "name": "thickness",
+            "type": "number",
+            "default": "8"
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"var(--primary)\""
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "progress": {
     "packages": [
       "clsx",
@@ -3824,6 +6532,48 @@
             "name": "showValue",
             "type": "boolean",
             "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "prompt-suggestions": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/prompt-suggestions.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Ways to start a chat, so nobody faces an empty box. Pressing one gives you its full prompt.",
+    "parts": [
+      {
+        "name": "PromptSuggestions",
+        "props": [
+          {
+            "name": "suggestions",
+            "type": "{ title: string; prompt: string; icon?: ReactNode }[]",
+            "required": true
+          },
+          {
+            "name": "onPick",
+            "type": "(prompt: string) => void",
+            "required": true
+          },
+          {
+            "name": "show",
+            "type": "number",
+            "default": "4"
+          },
+          {
+            "name": "title",
+            "type": "ReactNode"
           },
           {
             "name": "className",
@@ -3985,6 +6735,55 @@
       }
     ]
   },
+  "query-builder": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/query-builder.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/select.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Build a filter from rules. Pair it with `matchesQuery`, or send the query to your server.",
+    "parts": [
+      {
+        "name": "QueryBuilder",
+        "props": [
+          {
+            "name": "fields",
+            "type": "QueryField[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "Query"
+          },
+          {
+            "name": "defaultValue",
+            "type": "Query",
+            "default": "{ match: \"all\", rules: [] }"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(q: Query) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "question-card": {
     "packages": [
       "clsx",
@@ -4013,6 +6812,92 @@
           {
             "name": "onSubmit",
             "type": "(a: Record<string, string[]>) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "radar-chart": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/radar-chart.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Compares a few things across the same three or more measures. All measures share one scale.",
+    "parts": [
+      {
+        "name": "RadarChart",
+        "props": [
+          {
+            "name": "axes",
+            "type": "string[]",
+            "required": true
+          },
+          {
+            "name": "series",
+            "type": "{ label: string; values: number[] }[]",
+            "required": true
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "100"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "radial-menu": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/radial-menu.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Actions in a circle around a button. Point in a direction to aim, or use the arrow keys.",
+    "parts": [
+      {
+        "name": "RadialMenu",
+        "props": [
+          {
+            "name": "items",
+            "type": "{ label: string; icon: ReactNode; onSelect: () => void }[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "radius",
+            "type": "number",
+            "default": "92"
           },
           {
             "name": "className",
@@ -4067,6 +6952,108 @@
           {
             "name": "cards",
             "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "rangoli-loader": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/rangoli-loader.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A loading sign that draws a small kolam, then lets it run off the end.",
+    "parts": [
+      {
+        "name": "RangoliLoader",
+        "props": [
+          {
+            "name": "size",
+            "type": "number",
+            "default": "72"
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "default": "3.2"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Loading\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "rating": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/rating.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Star rating built on radio buttons, so arrow keys and forms work. Set `readOnly` to show a score.",
+    "parts": [
+      {
+        "name": "Rating",
+        "props": [
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "defaultValue",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: number) => void"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "default": "5"
+          },
+          {
+            "name": "half",
+            "type": "boolean"
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Rating\""
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "26"
           },
           {
             "name": "className",
@@ -4216,6 +7203,140 @@
             "name": "label",
             "type": "string",
             "default": "\"Resize panels\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "response-compare": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/response-compare.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Two or more answers to one prompt, side by side. Pick the better one.",
+    "parts": [
+      {
+        "name": "ResponseCompare",
+        "props": [
+          {
+            "name": "answers",
+            "type": "ModelAnswer[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "blind",
+            "type": "boolean"
+          },
+          {
+            "name": "tie",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "rupee-input": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/rupee-input.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "An amount in rupees, with lakh and crore commas as you type and the amount in words below.",
+    "parts": [
+      {
+        "name": "RupeeInput",
+        "props": [
+          {
+            "name": "value",
+            "type": "number | null"
+          },
+          {
+            "name": "defaultValue",
+            "type": "number | null",
+            "default": "null"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(amount: number | null) => void"
+          },
+          {
+            "name": "inWords",
+            "type": "boolean",
+            "default": "true"
+          }
+        ]
+      }
+    ]
+  },
+  "scratch-card": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/scratch-card.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Rub off the cover to see what is under it. The rest clears once enough is gone.",
+    "parts": [
+      {
+        "name": "ScratchCard",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "default": "\"Scratch here\""
+          },
+          {
+            "name": "enough",
+            "type": "number",
+            "default": "0.45"
+          },
+          {
+            "name": "brush",
+            "type": "number",
+            "default": "38"
+          },
+          {
+            "name": "onReveal",
+            "type": "() => void"
           },
           {
             "name": "className",
@@ -4468,6 +7589,55 @@
       }
     ]
   },
+  "shortcut-recorder": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/shortcut-recorder.tsx",
+      "src/components/ui/kolam/kbd.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Set a keyboard shortcut by pressing it. Escape stops, and Backspace clears.",
+    "parts": [
+      {
+        "name": "ShortcutRecorder",
+        "props": [
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(keys: string[]) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "taken",
+            "type": "{ keys: string[]; name: string }[]",
+            "default": "[]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "sidebar": {
     "packages": [
       "clsx",
@@ -4567,6 +7737,51 @@
       }
     ]
   },
+  "slide-button": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/slide-button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Slide all the way across to confirm. For payments and other things that are hard to undo.",
+    "parts": [
+      {
+        "name": "SlideButton",
+        "props": [
+          {
+            "name": "children",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "done",
+            "type": "string",
+            "default": "\"Done\""
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void | Promise<void>",
+            "required": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "slider": {
     "packages": [
       "clsx",
@@ -4631,6 +7846,49 @@
       }
     ]
   },
+  "sortable-list": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/sortable-list.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A list to put in order. Drag by the handle, or focus it and use the up and down arrows.",
+    "parts": [
+      {
+        "name": "SortableList",
+        "props": [
+          {
+            "name": "items",
+            "type": "SortableItem[]"
+          },
+          {
+            "name": "defaultItems",
+            "type": "SortableItem[]",
+            "default": "[]"
+          },
+          {
+            "name": "onItemsChange",
+            "type": "(items: SortableItem[]) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "sound": {
     "packages": [
       "clsx",
@@ -4684,6 +7942,44 @@
       }
     ]
   },
+  "speed-dial": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/speed-dial.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A round button that opens into a few actions. Position it yourself, usually in a bottom corner.",
+    "parts": [
+      {
+        "name": "SpeedDial",
+        "props": [
+          {
+            "name": "actions",
+            "type": "{ label: string; icon: ReactNode; onSelect: () => void }[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Create\""
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "default": "<TbPlus />"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "spinner": {
     "packages": [
       "clsx",
@@ -4706,6 +8002,327 @@
             "name": "label",
             "type": "string",
             "default": "\"Loading\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "split-button": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/split-button.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/dropdown-menu.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/components/ui/kolam/direction.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A button with a menu of other ways to do the same thing. The one you pick becomes the button.",
+    "parts": [
+      {
+        "name": "SplitButton",
+        "props": [
+          {
+            "name": "actions",
+            "type": "{ id: string; label: string; icon?: ReactNode; onSelect: () => void }[]",
+            "required": true
+          },
+          {
+            "name": "defaultAction",
+            "type": "string"
+          },
+          {
+            "name": "variant",
+            "type": "\"primary\" | \"secondary\" | \"outline\"",
+            "default": "\"primary\""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "default": "\"md\""
+          },
+          {
+            "name": "loading",
+            "type": "boolean"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "menuLabel",
+            "type": "string",
+            "default": "\"More options\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "split-flap": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/split-flap.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A departure board. Change the text and each letter flips round to its new place.",
+    "parts": [
+      {
+        "name": "SplitFlap",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "length",
+            "type": "number"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "spotlight-card": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/spotlight-card.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A card whose edge and surface light up around the pointer.",
+    "parts": [
+      {
+        "name": "SpotlightCard",
+        "native": "div",
+        "props": [
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"var(--chart-1)\""
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "default": "260"
+          }
+        ]
+      }
+    ]
+  },
+  "spreadsheet": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/spreadsheet.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A small sheet with formulas. Arrow keys move, typing replaces, Enter edits and Delete clears.",
+    "parts": [
+      {
+        "name": "Spreadsheet",
+        "props": [
+          {
+            "name": "cells",
+            "type": "SheetCells"
+          },
+          {
+            "name": "defaultCells",
+            "type": "SheetCells",
+            "default": "{}"
+          },
+          {
+            "name": "onCellsChange",
+            "type": "(cells: SheetCells) => void"
+          },
+          {
+            "name": "cols",
+            "type": "number",
+            "default": "5"
+          },
+          {
+            "name": "rows",
+            "type": "number",
+            "default": "8"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "starfield": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/starfield.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Stars drifting past, or rushing by. The pointer shifts the view a little.",
+    "parts": [
+      {
+        "name": "Starfield",
+        "props": [
+          {
+            "name": "count",
+            "type": "number",
+            "default": "260"
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "1"
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"#ffffff\""
+          },
+          {
+            "name": "paused",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "stat-card": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/stat-card.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One number that matters, how it changed, and its recent shape.",
+    "parts": [
+      {
+        "name": "StatCard",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "change",
+            "type": "number"
+          },
+          {
+            "name": "goodWhen",
+            "type": "\"up\" | \"down\"",
+            "default": "\"up\""
+          },
+          {
+            "name": "since",
+            "type": "string"
+          },
+          {
+            "name": "points",
+            "type": "number[]"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "stepper": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/stepper.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Where someone is in a set of steps. Finished ones can be opened again.",
+    "parts": [
+      {
+        "name": "Stepper",
+        "props": [
+          {
+            "name": "steps",
+            "type": "Step[]",
+            "required": true
+          },
+          {
+            "name": "current",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "onStepChange",
+            "type": "(index: number) => void"
+          },
+          {
+            "name": "vertical",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Progress\""
           },
           {
             "name": "className",
@@ -4743,6 +8360,46 @@
           {
             "name": "onDone",
             "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "swipe-actions": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/swipe-actions.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A row that slides aside to show its actions. A small button does the same without swiping.",
+    "parts": [
+      {
+        "name": "SwipeActions",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "actions",
+            "type": "{ label: string; icon: ReactNode; onSelect: () => void; tone?: \"neutral\" | \"primary\" | \"destructive\" }[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
           },
           {
             "name": "className",
@@ -4791,6 +8448,48 @@
           {
             "name": "name",
             "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "table-of-contents": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/table-of-contents.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Links to the headings on a page. The one being read is marked as you scroll.",
+    "parts": [
+      {
+        "name": "TableOfContents",
+        "props": [
+          {
+            "name": "items",
+            "type": "ContentsItem[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"On this page\""
+          },
+          {
+            "name": "offset",
+            "type": "number",
+            "default": "96"
+          },
+          {
+            "name": "container",
+            "type": "RefObject<HTMLElement | null>"
           },
           {
             "name": "className",
@@ -4996,6 +8695,99 @@
       }
     ]
   },
+  "terminal": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/terminal.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Shows commands and their output as they arrive. For display only: it runs nothing.",
+    "parts": [
+      {
+        "name": "Terminal",
+        "props": [
+          {
+            "name": "lines",
+            "type": "TerminalLine[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "\"Terminal\""
+          },
+          {
+            "name": "running",
+            "type": "boolean"
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "default": "\"$\""
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "default": "280"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "text-scramble": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/text-scramble.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Text that settles out of random letters, from the start to the end. Runs again when the text changes.",
+    "parts": [
+      {
+        "name": "TextScramble",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "default": "900"
+          },
+          {
+            "name": "letters",
+            "type": "string",
+            "default": "\"abcdefghijklmnopqrstuvwxyz#%&*+=?\""
+          },
+          {
+            "name": "onHover",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "textarea": {
     "packages": [
       "@floating-ui/react",
@@ -5024,6 +8816,126 @@
             "name": "maxRows",
             "type": "number",
             "default": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "time-picker": {
+    "packages": [
+      "@floating-ui/react",
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/time-picker.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/lib/kolam/floating.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Type a time any way you like, or pick one from the list.",
+    "parts": [
+      {
+        "name": "TimePicker",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(time: string) => void"
+          },
+          {
+            "name": "min",
+            "type": "string"
+          },
+          {
+            "name": "max",
+            "type": "string"
+          },
+          {
+            "name": "step",
+            "type": "number"
+          },
+          {
+            "name": "hour12",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "placeholder",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "required",
+            "type": "boolean"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          },
+          {
+            "name": "aria-invalid",
+            "type": "true"
+          },
+          {
+            "name": "aria-describedby",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/timeline.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Events in order, joined by a line. Good for activity, order tracking and changelogs.",
+    "parts": [
+      {
+        "name": "Timeline",
+        "props": [
+          {
+            "name": "items",
+            "type": "TimelineItem[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"Timeline\""
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }
@@ -5132,6 +9044,78 @@
       }
     ]
   },
+  "tool-call": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/tool-call.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/code-block.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "One tool an agent used: what went in, what came out and how it went.",
+    "parts": [
+      {
+        "name": "ToolCall",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "type": "string"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "default": "<TbTool />"
+          },
+          {
+            "name": "status",
+            "type": "ToolStatus",
+            "required": true
+          },
+          {
+            "name": "input",
+            "type": "unknown"
+          },
+          {
+            "name": "output",
+            "type": "unknown"
+          },
+          {
+            "name": "error",
+            "type": "string"
+          },
+          {
+            "name": "ms",
+            "type": "number"
+          },
+          {
+            "name": "onRetry",
+            "type": "() => void"
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "toolbar": {
     "packages": [
       "clsx",
@@ -5208,6 +9192,43 @@
             "name": "delay",
             "type": "number",
             "default": "350"
+          }
+        ]
+      }
+    ]
+  },
+  "toran": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/toran.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A garland of flowers and mango leaves for the top of a page or card, like the ones hung over a doorway.",
+    "parts": [
+      {
+        "name": "Toran",
+        "props": [
+          {
+            "name": "flowers",
+            "type": "\"marigold\" | \"jasmine\" | \"rose\"",
+            "default": "\"marigold\""
+          },
+          {
+            "name": "spacing",
+            "type": "number",
+            "default": "44"
+          },
+          {
+            "name": "sway",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }
@@ -5304,6 +9325,401 @@
       }
     ]
   },
+  "transfer-list": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/transfer-list.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/checkbox.tsx",
+      "src/components/ui/kolam/input.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Move items between two lists. For choosing many things while still seeing what is left.",
+    "parts": [
+      {
+        "name": "TransferList",
+        "props": [
+          {
+            "name": "items",
+            "type": "{ value: string; label: string; hint?: string }[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "default": "\"Available\""
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "\"Chosen\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "tree-view": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/tree-view.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Files, or anything else that nests. Arrow keys move, open and close. Typing a name jumps to it.",
+    "parts": [
+      {
+        "name": "TreeView",
+        "props": [
+          {
+            "name": "nodes",
+            "type": "TreeNode[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "selected",
+            "type": "string"
+          },
+          {
+            "name": "defaultSelected",
+            "type": "string",
+            "default": "\"\""
+          },
+          {
+            "name": "onSelect",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "defaultOpen",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "treemap": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/treemap.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Sizes compared as areas, largest first. A stronger color also means a larger share.",
+    "parts": [
+      {
+        "name": "Treemap",
+        "props": [
+          {
+            "name": "items",
+            "type": "TreemapItem[]",
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "default": "300"
+          },
+          {
+            "name": "format",
+            "type": "(n: number) => string",
+            "default": "(n) => n.toLocaleString(\"en-IN\")"
+          },
+          {
+            "name": "onSelect",
+            "type": "(item: TreemapItem) => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "typewriter": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/typewriter.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Types a phrase, waits, deletes it and types the next one.",
+    "parts": [
+      {
+        "name": "Typewriter",
+        "props": [
+          {
+            "name": "phrases",
+            "type": "string[]",
+            "required": true
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "default": "55"
+          },
+          {
+            "name": "hold",
+            "type": "number",
+            "default": "1600"
+          },
+          {
+            "name": "loop",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "upi-payment": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/upi-payment.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/qr-code.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Asks for a UPI payment: scan the code, open an app, or copy the UPI ID.",
+    "parts": [
+      {
+        "name": "UpiPayment",
+        "props": [
+          {
+            "name": "upiId",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "payee",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "name": "reference",
+            "type": "string"
+          },
+          {
+            "name": "expiresAt",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "UpiStatus",
+            "required": true
+          },
+          {
+            "name": "apps",
+            "type": "UpiApp[]",
+            "default": "[{ name: \"Open a UPI app\" }]"
+          },
+          {
+            "name": "onExpire",
+            "type": "() => void"
+          },
+          {
+            "name": "onRetry",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "upload-queue": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/upload-queue.tsx",
+      "src/components/ui/kolam/progress-ring.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Files on their way up, in a panel that folds out of the way. You do the uploading and pass in the state.",
+    "parts": [
+      {
+        "name": "UploadQueue",
+        "props": [
+          {
+            "name": "uploads",
+            "type": "Upload[]",
+            "required": true
+          },
+          {
+            "name": "onRetry",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "onCancel",
+            "type": "(id: string) => void"
+          },
+          {
+            "name": "onClose",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "uptime-bars": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/uptime-bars.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "How a service has been, one bar a day. Bad days are shorter as well as a different color.",
+    "parts": [
+      {
+        "name": "UptimeBars",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "days",
+            "type": "UptimeDay[]",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "variant-picker": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/variant-picker.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Choose the size, color and so on of a product. Choices that are sold out together are struck through.",
+    "parts": [
+      {
+        "name": "VariantPicker",
+        "props": [
+          {
+            "name": "options",
+            "type": "VariantOption[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "Record<string, string>"
+          },
+          {
+            "name": "defaultValue",
+            "type": "Record<string, string>",
+            "default": "{}"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: Record<string, string>) => void"
+          },
+          {
+            "name": "available",
+            "type": "(choice: Record<string, string>) => boolean",
+            "default": "() => true"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "video": {
     "packages": [
       "clsx",
@@ -5352,6 +9768,118 @@
       }
     ]
   },
+  "virtual-list": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/virtual-list.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A list of any length that only draws the rows in view. Every row has the same height.",
+    "parts": [
+      {
+        "name": "VirtualList",
+        "props": [
+          {
+            "name": "ref",
+            "type": "Ref<VirtualListHandle>"
+          },
+          {
+            "name": "items",
+            "type": "T[]",
+            "required": true
+          },
+          {
+            "name": "rowHeight",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "(item: T, index: number) => ReactNode",
+            "required": true
+          },
+          {
+            "name": "itemKey",
+            "type": "(item: T, index: number) => string | number"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "extra",
+            "type": "number",
+            "default": "6"
+          },
+          {
+            "name": "onEnd",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "voice-mode": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/voice-mode.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A spoken conversation in progress: who has the turn, the last words, and controls to mute or end it.",
+    "parts": [
+      {
+        "name": "VoiceMode",
+        "props": [
+          {
+            "name": "state",
+            "type": "VoiceState",
+            "required": true
+          },
+          {
+            "name": "level",
+            "type": "number"
+          },
+          {
+            "name": "caption",
+            "type": "string"
+          },
+          {
+            "name": "muted",
+            "type": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onMutedChange",
+            "type": "(muted: boolean) => void"
+          },
+          {
+            "name": "onEnd",
+            "type": "() => void"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "weather": {
     "packages": [
       "clsx",
@@ -5372,6 +9900,52 @@
           {
             "name": "forecast",
             "type": "Forecast",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "wheel-picker": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/wheel-picker.tsx",
+      "src/lib/kolam/motion.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Columns that spin to a value, like the ones on a phone. Good for times, dates and sizes.",
+    "parts": [
+      {
+        "name": "WheelPicker",
+        "props": [
+          {
+            "name": "columns",
+            "type": "{ label: string; options: string[] }[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "label",
+            "type": "string",
             "required": true
           },
           {

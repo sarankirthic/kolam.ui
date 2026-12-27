@@ -1,5 +1,8 @@
 import { type ReactNode, useEffect, useState } from "react";
-import { TbInbox, TbRefresh } from "react-icons/tb";
+import { TbInbox, TbRefresh, TbConfetti, TbAlertTriangle } from "react-icons/tb";
+import { UploadQueue, type Upload } from "@/components/ui/kolam/upload-queue";
+import { ProgressRing } from "@/components/ui/kolam/progress-ring";
+import { Banner } from "@/components/ui/kolam/banner";
 import { Alert } from "@/components/ui/kolam/alert";
 import { Avatar } from "@/components/ui/kolam/avatar";
 import { Button } from "@/components/ui/kolam/button";
@@ -64,6 +67,90 @@ function ProgressDemo() {
   );
 }
 
+function BannerDemo() {
+  const [round, setRound] = useState(0);
+  return (
+    <div className="grid w-full gap-5">
+      <div key={round} className="grid gap-3 overflow-hidden rounded-lg">
+        <Banner icon={<TbConfetti />} action={<a href="/components/kolam-pattern">Take a look</a>}>
+          Kolam patterns are here
+        </Banner>
+        <Banner tone="warning" icon={<TbAlertTriangle />}>
+          Payments will be down on Sunday from 2:00 to 3:00
+        </Banner>
+      </div>
+      <Button variant="outline" size="sm" className="justify-self-center" onClick={() => setRound(round + 1)}>
+        <TbRefresh />
+        Bring them back
+      </Button>
+    </div>
+  );
+}
+
+function RingDemo() {
+  const [v, setV] = useState(35);
+  return (
+    <div className="grid justify-items-center gap-7">
+      <Row className="justify-center gap-8">
+        <ProgressRing label="Profile" value={v} size={104} />
+        <ProgressRing label="Steps today" value={v} size={72} color="var(--chart-3)" />
+        <ProgressRing label="Lessons" value={Math.round(v / 10)} max={10} size={56} thickness={10} color="var(--chart-1)">
+          {Math.round(v / 10)}
+        </ProgressRing>
+      </Row>
+      <Row>
+        <Button size="sm" variant="outline" onClick={() => setV(Math.max(0, v - 15))}>
+          Less
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setV(Math.min(100, v + 15))}>
+          More
+        </Button>
+      </Row>
+    </div>
+  );
+}
+
+const FILES: Upload[] = [
+  { id: "1", name: "floor-plan.pdf", size: 2_400_000, status: "uploading", progress: 30 },
+  { id: "2", name: "front-door.jpg", size: 5_800_000, status: "uploading", progress: 5 },
+  { id: "3", name: "site-walkthrough.mov", size: 912_000_000, status: "failed", error: "Larger than the 500 MB limit" },
+  { id: "4", name: "materials.xlsx", size: 48_000, status: "waiting" },
+];
+function UploadDemo() {
+  const [files, setFiles] = useState(FILES);
+  const left = files.some((f) => f.status === "uploading" || f.status === "waiting");
+  useEffect(() => {
+    if (!left) return;
+    const t = setInterval(
+      () =>
+        setFiles((list) => {
+          const busy = list.filter((f) => f.status === "uploading").length;
+          return list.map((f) => {
+            if (f.status === "waiting" && busy < 2) return { ...f, status: "uploading", progress: 0 };
+            if (f.status !== "uploading") return f;
+            const progress = (f.progress ?? 0) + 9;
+            return progress >= 100 ? { ...f, status: "done" } : { ...f, progress };
+          });
+        }),
+      450,
+    );
+    return () => clearInterval(t);
+  }, [left]);
+  return (
+    <div className="grid w-full justify-items-center gap-5">
+      <UploadQueue
+        uploads={files}
+        onRetry={(id) => setFiles(files.map((f) => (f.id === id ? { ...f, status: "waiting", error: undefined } : f)))}
+        onCancel={(id) => setFiles(files.filter((f) => f.id !== id))}
+      />
+      <Button variant="ghost" size="sm" onClick={() => setFiles(FILES)}>
+        <TbRefresh />
+        Start again
+      </Button>
+    </div>
+  );
+}
+
 const demos: Record<string, ReactNode> = {
   alert: (
     <div className="grid w-full max-w-xl gap-3">
@@ -106,6 +193,12 @@ const demos: Record<string, ReactNode> = {
       action={<Button size="sm">Copy address</Button>}
     />
   ),
+
+  banner: <BannerDemo />,
+
+  "progress-ring": <RingDemo />,
+
+  "upload-queue": <UploadDemo />,
 };
 
 export default demos;

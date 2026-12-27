@@ -1,17 +1,34 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { KolamBoard, KolamStrip } from "@/components/kolam";
+import { KolamBoard } from "@/components/kolam";
 import { PreviewCard } from "@/components/preview-card";
 import { Button } from "@/components/ui/kolam/button";
+import { KolamPattern } from "@/components/ui/kolam/kolam-pattern";
 import { entries, groups, pathTo } from "@/demos/catalog";
 import { cn } from "@/lib/utils";
 import { SearchMenu } from "@/layout/SearchMenu";
 
+/** Set once the hero kolam has been shown, so it draws once per page load and not on every return to this page. */
+let kolamShown = false;
+
 export function HomePage() {
   const navigate = useNavigate();
+  const [shown] = useState(kolamShown);
+  useEffect(() => {
+    kolamShown = true;
+  }, []);
   return (
     <main className="mx-auto max-w-[70rem] px-4 pb-20 sm:px-8">
       <section className="grid justify-items-center pt-14 pb-20 text-center sm:pt-24 sm:pb-28">
-        <KolamStrip className="mb-9 w-72 text-primary sm:w-96" />
+        <KolamPattern
+          fit
+          seed={1}
+          size={28}
+          duration={5}
+          repeat={false}
+          paused={shown}
+          className="mb-9 h-22 w-72 bg-transparent text-primary sm:w-96 dark:bg-transparent dark:text-primary"
+        />
         <h1 className="max-w-3xl text-4xl leading-[1.060] font-semibold tracking-[-.025em] text-balance sm:text-6xl">
           {entries.length} animated React components you own
         </h1>

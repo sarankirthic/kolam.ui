@@ -1,16 +1,21 @@
-import { type ReactNode } from "react";
-import {
-  TbBold,
-  TbColumns3,
-  TbItalic,
-  TbLink,
-  TbList,
-  TbPlus,
-  TbArrowForwardUp,
-  TbSearch,
-  TbUnderline,
-  TbArrowBackUp,
-} from "react-icons/tb";
+import { type ReactNode, useState, useRef, useEffect } from "react";
+import { TbBold, TbColumns3, TbItalic, TbLink, TbList, TbPlus, TbArrowForwardUp, TbSearch, TbUnderline, TbArrowBackUp, TbDeviceFloppy, TbDownload, TbSend, TbClock, TbFileText, TbTrash } from "react-icons/tb";
+import { VariantPicker } from "@/components/ui/kolam/variant-picker";
+import { ShortcutRecorder } from "@/components/ui/kolam/shortcut-recorder";
+import { QueryBuilder, matchesQuery, type Query, type QueryField } from "@/components/ui/kolam/query-builder";
+import { ImageCropper, type ImageCropperHandle } from "@/components/ui/kolam/image-cropper";
+import { CopyButton } from "@/components/ui/kolam/copy-button";
+import { SplitButton } from "@/components/ui/kolam/split-button";
+import { HoldButton } from "@/components/ui/kolam/hold-button";
+import { SlideButton } from "@/components/ui/kolam/slide-button";
+import { Knob } from "@/components/ui/kolam/knob";
+import { PasscodePad } from "@/components/ui/kolam/passcode-pad";
+import { NumberInput } from "@/components/ui/kolam/number-input";
+import { PasswordInput } from "@/components/ui/kolam/password-input";
+import { Rating } from "@/components/ui/kolam/rating";
+import { MentionInput } from "@/components/ui/kolam/mention-input";
+import { InlineEdit } from "@/components/ui/kolam/inline-edit";
+import { Avatar } from "@/components/ui/kolam/avatar";
 import { Button } from "@/components/ui/kolam/button";
 import { Checkbox } from "@/components/ui/kolam/checkbox";
 import { Field, Form } from "@/components/ui/kolam/form";
@@ -29,7 +34,154 @@ import { Textarea } from "@/components/ui/kolam/textarea";
 import { toast } from "@/components/ui/kolam/toast";
 import { ToggleGroup } from "@/components/ui/kolam/toggle-group";
 import { Toolbar, ToolbarSeparator } from "@/components/ui/kolam/toolbar";
-import { Row, cities, rupees } from "./shared";
+import { Row, cities, rupees, art } from "./shared";
+
+const PEOPLE = ["Priya Raman", "Dev Pillai", "Asha Menon", "Karthik Iyer"].map((name) => ({
+  value: name.split(" ")[0].toLowerCase(),
+  label: name,
+  icon: <Avatar name={name} size={22} />,
+}));
+const COMMANDS = [
+  { value: "remind", label: "Remind me", hint: "Later today" },
+  { value: "assign", label: "Assign this", hint: "To a person" },
+  { value: "close", label: "Close this" },
+];
+
+function RatingDemo() {
+  const [stars, setStars] = useState(3.5);
+  return (
+    <div className="grid justify-items-center gap-6">
+      <Rating half label="Your rating" size={34} value={stars} onValueChange={setStars} />
+      <Row className="text-sm text-muted-foreground">
+        <Rating readOnly label="Average rating" value={4.3} size={16} />
+        4.3 from 128 reviews
+      </Row>
+    </div>
+  );
+}
+
+const later = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+
+function PasscodeDemo() {
+  const [round, setRound] = useState(0);
+  return (
+    <div className="grid justify-items-center gap-5">
+      <PasscodePad
+        key={round}
+        onComplete={async (code) => {
+          await later(500);
+          return code === "1234";
+        }}
+      />
+      <Button variant="ghost" size="sm" onClick={() => setRound(round + 1)}>
+        Start again
+      </Button>
+      <p className="text-[13px] text-muted-foreground">Try 1234, or anything else to see an error.</p>
+    </div>
+  );
+}
+
+function SlideDemo() {
+  const [round, setRound] = useState(0);
+  const tries = useRef(0);
+  return (
+    <div className="grid w-full max-w-sm justify-items-center gap-5">
+      <SlideButton key={round} done="Paid ₹1,249" onConfirm={() => later(1200)}>
+        Slide to pay ₹1,249
+      </SlideButton>
+      <SlideButton
+        key={`b${round}`}
+        done="Sent"
+        onConfirm={async () => {
+          await later(800);
+          if (tries.current++ % 2 === 0) {
+            toast({ title: "No connection. Slide again.", tone: "error" });
+            throw new Error("offline");
+          }
+        }}
+      >
+        Slide to send, fails once
+      </SlideButton>
+      <Button variant="ghost" size="sm" onClick={() => setRound(round + 1)}>
+        Start again
+      </Button>
+    </div>
+  );
+}
+
+function CropDemo() {
+  const cropper = useRef<ImageCropperHandle>(null);
+  const [result, setResult] = useState("");
+  useEffect(() => () => URL.revokeObjectURL(result), [result]);
+  return (
+    <div className="flex w-full flex-wrap items-center justify-center gap-10">
+      <ImageCropper ref={cropper} round src={art[4]} alt="Profile photo" className="max-w-64" />
+      <div className="grid w-40 justify-items-center gap-4">
+        {result ? (
+          <img src={result} alt="Your crop" className="size-28 animate-pop rounded-full" />
+        ) : (
+          <span className="size-28 rounded-full border-2 border-dashed border-input" />
+        )}
+        <Button
+          size="sm"
+          onClick={async () => {
+            const file = await cropper.current?.crop(256);
+            if (file) setResult(URL.createObjectURL(file));
+          }}
+        >
+          Use this crop
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+const ORDERS = [
+  { id: "2041", client: "Marina Freight", amount: 84000, status: "paid", due: "2026-02-10" },
+  { id: "2042", client: "Neem Labs", amount: 12650, status: "due", due: "2026-03-18" },
+  { id: "2043", client: "Tidal", amount: 39900, status: "late", due: "2026-01-30" },
+  { id: "2044", client: "Gridwork", amount: 210000, status: "paid", due: "2026-03-02" },
+  { id: "2045", client: "Halfmoon", amount: 57250, status: "due", due: "2026-04-05" },
+];
+const ORDER_FIELDS: QueryField[] = [
+  { id: "client", label: "Client", type: "text" },
+  { id: "amount", label: "Amount", type: "number" },
+  { id: "due", label: "Due date", type: "date" },
+  {
+    id: "status",
+    label: "Status",
+    type: "choice",
+    options: [
+      { value: "paid", label: "Paid" },
+      { value: "due", label: "Due" },
+      { value: "late", label: "Late" },
+    ],
+  },
+];
+function QueryDemo() {
+  const [query, setQuery] = useState<Query>({
+    match: "all",
+    rules: [
+      { id: "a", field: "amount", op: "more", value: "20000" },
+      { id: "b", field: "status", op: "is-not", value: "paid" },
+    ],
+  });
+  const found = ORDERS.filter((o) => matchesQuery(o, query, ORDER_FIELDS));
+  return (
+    <div className="grid w-full gap-4 text-sm">
+      <QueryBuilder fields={ORDER_FIELDS} value={query} onValueChange={setQuery} />
+      <ul className="grid gap-1 px-4">
+        {found.map((o) => (
+          <li key={o.id} className="flex animate-fade justify-between gap-4 py-1">
+            <span>{o.client}</span>
+            <span className="text-muted-foreground tabular-nums">{rupees(o.amount)}</span>
+          </li>
+        ))}
+        {!found.length && <li className="py-1 text-muted-foreground">No orders match</li>}
+      </ul>
+    </div>
+  );
+}
 
 const demos: Record<string, ReactNode> = {
   form: (
@@ -216,6 +368,126 @@ const demos: Record<string, ReactNode> = {
   ),
 
   "magnetic-dropzone": <MagneticDropzone hint="Images and PDFs" accept="image/*,.pdf" className="max-w-md" />,
+
+  "number-input": (
+    <Row className="gap-6">
+      <NumberInput label="Guests" defaultValue={2} min={1} max={12} />
+      <NumberInput label="Weight in kilograms" defaultValue={1.5} min={0} step={0.1} />
+      <NumberInput label="Not available" disabled />
+    </Row>
+  ),
+
+  "password-input": (
+    <div className="w-full max-w-sm">
+      <PasswordInput meter aria-label="New password" placeholder="New password" />
+    </div>
+  ),
+
+  rating: <RatingDemo />,
+
+  "mention-input": (
+    <MentionInput
+      label="Comment"
+      placeholder="Type @ for people or / for commands"
+      triggers={{ "@": PEOPLE, "/": COMMANDS }}
+      className="max-w-md"
+    />
+  ),
+
+  "inline-edit": (
+    <div className="grid w-full max-w-md gap-1 pe-6">
+      <InlineEdit label="project name" defaultValue="Harbour website" className="text-2xl font-semibold tracking-tight" />
+      <InlineEdit label="description" placeholder="Add a description" allowEmpty className="text-sm" />
+    </div>
+  ),
+
+  "passcode-pad": <PasscodeDemo />,
+
+  knob: (
+    <Row className="justify-center gap-10">
+      <Knob label="Volume" defaultValue={64} format={(n) => `${n}%`} />
+      <Knob label="Pan" min={-50} max={50} defaultValue={0} format={(n) => (n ? `${Math.abs(n)}${n < 0 ? "L" : "R"}` : "Middle")} />
+      <Knob label="Warmth" min={2000} max={6500} step={100} defaultValue={3200} format={(n) => `${n}K`} size={96} />
+    </Row>
+  ),
+
+  "slide-button": <SlideDemo />,
+
+  "hold-button": (
+    <Row className="justify-center">
+      <HoldButton onConfirm={() => toast({ title: "Project deleted" })}>
+        <TbTrash />
+        Delete project
+      </HoldButton>
+      <HoldButton tone="primary" duration={800} hint="Almost there" onConfirm={() => toast({ title: "Order placed", tone: "success" })}>
+        Place order
+      </HoldButton>
+    </Row>
+  ),
+
+  "split-button": (
+    <Row className="justify-center">
+      <SplitButton
+        actions={[
+          { id: "send", label: "Send now", icon: <TbSend />, onSelect: () => toast("Sent") },
+          { id: "later", label: "Send tomorrow at 9", icon: <TbClock />, onSelect: () => toast("Set for tomorrow at 9") },
+          { id: "draft", label: "Save as a draft", icon: <TbFileText />, onSelect: () => toast("Saved as a draft") },
+        ]}
+      />
+      <SplitButton
+        variant="outline"
+        actions={[
+          { id: "pdf", label: "Download PDF", icon: <TbDownload />, onSelect: () => toast("Downloading the PDF") },
+          { id: "csv", label: "Download CSV", icon: <TbDeviceFloppy />, onSelect: () => toast("Downloading the CSV") },
+        ]}
+      />
+    </Row>
+  ),
+
+  "copy-button": (
+    <div className="grid w-full max-w-sm justify-items-center gap-5">
+      <CopyButton show text="https://example.com/invite/k7f2q" label="Copy the invite link" />
+      <Row>
+        <CopyButton text="npm install">Copy command</CopyButton>
+        <CopyButton text="ORDER2041" label="Copy the order number" />
+      </Row>
+    </div>
+  ),
+
+  "image-cropper": <CropDemo />,
+
+  "query-builder": <QueryDemo />,
+
+  "shortcut-recorder": (
+    <div className="grid w-full max-w-xs gap-2">
+      <ShortcutRecorder
+        label="Open search"
+        defaultValue={["Ctrl", "Shift", "F"]}
+        taken={[{ keys: ["Ctrl", "Shift", "S"], name: "Save a copy" }]}
+      />
+      <ShortcutRecorder label="New note" />
+    </div>
+  ),
+
+  "variant-picker": (
+    <VariantPicker
+      className="max-w-sm"
+      defaultValue={{ color: "indigo", size: "M" }}
+      available={(c) => !(c.color === "clay" && c.size === "L") && !(c.color === "leaf" && c.size === "S")}
+      options={[
+        {
+          id: "color",
+          label: "Color",
+          values: [
+            { value: "indigo", label: "Indigo", color: "#3b4a8c" },
+            { value: "clay", label: "Clay", color: "#b8593a" },
+            { value: "leaf", label: "Leaf", color: "#4d7a4a" },
+          ],
+        },
+        { id: "size", label: "Size", values: ["S", "M", "L", "XL"].map((s) => ({ value: s, label: s })) },
+      ]}
+    />
+  ),
 };
 
 export default demos;
