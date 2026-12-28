@@ -1953,6 +1953,46 @@
       ]
     },
     {
+      "name": "cycle-ring",
+      "type": "registry:ui",
+      "title": "Cycle ring",
+      "description": "A run of days as dots, with a kolam line looped around them. Sample data.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/cycle-ring.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/cycle-ring.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cycle-bars",
+      "type": "registry:ui",
+      "title": "Cycle bars",
+      "description": "Repeating stretches of days, compared by length. Sample data.",
+      "categories": [
+        "content"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/cycle-bars.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/cycle-bars.tsx"
+        }
+      ]
+    },
+    {
       "name": "event-calendar",
       "type": "registry:ui",
       "title": "Event calendar",
@@ -3122,6 +3162,53 @@
           "path": "src/components/ui/kolam/calendar.tsx",
           "type": "registry:ui",
           "target": "@ui/kolam/calendar.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "cycle-calendar",
+      "type": "registry:ui",
+      "title": "Cycle calendar",
+      "description": "A month of large days that can each carry a mark. Sample data.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base",
+        "sarankirthic/kolam.ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/cycle-calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/cycle-calendar.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-icons@^5.5.0"
+      ]
+    },
+    {
+      "name": "tile-group",
+      "type": "registry:ui",
+      "title": "Tile group",
+      "description": "Large tiles for quick choices on a phone.",
+      "categories": [
+        "selection"
+      ],
+      "registryDependencies": [
+        "utils",
+        "sarankirthic/kolam.ui/kolam-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kolam/tile-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kolam/tile-group.tsx"
         }
       ],
       "dependencies": [
@@ -5277,6 +5364,8 @@
         "sarankirthic/kolam.ui/timeline",
         "sarankirthic/kolam.ui/stat-card",
         "sarankirthic/kolam.ui/activity-heatmap",
+        "sarankirthic/kolam.ui/cycle-ring",
+        "sarankirthic/kolam.ui/cycle-bars",
         "sarankirthic/kolam.ui/event-calendar",
         "sarankirthic/kolam.ui/image-comparison",
         "sarankirthic/kolam.ui/comment-thread",
@@ -5329,6 +5418,8 @@
         "sarankirthic/kolam.ui/multi-select",
         "sarankirthic/kolam.ui/filter-chips",
         "sarankirthic/kolam.ui/calendar",
+        "sarankirthic/kolam.ui/cycle-calendar",
+        "sarankirthic/kolam.ui/tile-group",
         "sarankirthic/kolam.ui/seat-map",
         "sarankirthic/kolam.ui/color-palette",
         "sarankirthic/kolam.ui/color-picker",

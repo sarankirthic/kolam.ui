@@ -2441,6 +2441,145 @@
       }
     ]
   },
+  "cycle-bars": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/cycle-bars.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Repeating stretches of days as rows, so their lengths can be compared.",
+    "parts": [
+      {
+        "name": "CycleBars",
+        "props": [
+          {
+            "name": "rows",
+            "type": "CycleBarRow[]",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "filledLabel",
+            "type": "string",
+            "default": "\"marked\""
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"var(--destructive)\""
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "cycle-calendar": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/cycle-calendar.tsx",
+      "src/components/ui/kolam/button.tsx",
+      "src/components/ui/kolam/spinner.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A month of large days that can each carry a mark. Dates are written as 2026-05-31.",
+    "parts": [
+      {
+        "name": "CycleCalendar",
+        "props": [
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(date: string) => void"
+          },
+          {
+            "name": "marks",
+            "type": "Record<string, CalendarMark>",
+            "default": "{}"
+          },
+          {
+            "name": "max",
+            "type": "string"
+          },
+          {
+            "name": "weekStartsOn",
+            "type": "0 | 1 | 6",
+            "default": "1"
+          },
+          {
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "cycle-ring": {
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/cycle-ring.tsx",
+      "src/lib/utils.ts"
+    ],
+    "doc": "A repeating run of days as a ring of dots, with a kolam line looped around them up to the current day.",
+    "parts": [
+      {
+        "name": "CycleRing",
+        "props": [
+          {
+            "name": "days",
+            "type": "CycleRingDay[]",
+            "required": true
+          },
+          {
+            "name": "current",
+            "type": "number",
+            "default": "0"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "children",
+            "type": "ReactNode"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
   "date-picker": {
     "packages": [
       "@floating-ui/react",
@@ -8816,6 +8955,57 @@
             "name": "maxRows",
             "type": "number",
             "default": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "tile-group": {
+    "packages": [
+      "clsx",
+      "react-icons",
+      "tailwind-merge"
+    ],
+    "files": [
+      "src/components/ui/kolam/tile-group.tsx",
+      "src/lib/kolam/utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "doc": "Large tiles for quick choices on a phone. Press a chosen tile again to clear it.",
+    "parts": [
+      {
+        "name": "TileGroup",
+        "props": [
+          {
+            "name": "options",
+            "type": "TileOption[]",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "string[]"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "default": "[]"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(v: string[]) => void"
+          },
+          {
+            "name": "multiple",
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "className",
+            "type": "string"
           }
         ]
       }

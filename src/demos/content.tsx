@@ -1,5 +1,7 @@
 import { lazy, type ReactNode, useEffect, useState } from "react";
 import { TbBell, TbChevronRight, TbCreditCard, TbCheck, TbPackage, TbTruckDelivery, TbHome, TbCurrencyRupee, TbAlertTriangle } from "react-icons/tb";
+import { CycleBars } from "@/components/ui/kolam/cycle-bars";
+import { CycleRing, type CycleRingDay } from "@/components/ui/kolam/cycle-ring";
 import { Slider } from "@/components/ui/kolam/slider";
 import { Spreadsheet } from "@/components/ui/kolam/spreadsheet";
 import { PricingTable } from "@/components/ui/kolam/pricing-table";
@@ -246,7 +248,35 @@ function CountdownDemo() {
   );
 }
 
+const cycleDays = Array.from({ length: 29 }, (_, i): CycleRingDay => {
+  if (i < 5) return { mark: "solid" };
+  if (i >= 9 && i <= 15) return { mark: "diamond", color: "var(--chart-3)" };
+  return i >= 27 ? { mark: "outline" } : {};
+});
+
 const demos: Record<string, ReactNode> = {
+  "cycle-ring": (
+    <CycleRing days={cycleDays} current={12} label="Day 12 of about 29. Days 1 to 5 are marked.">
+      <p className="text-sm text-muted-foreground">Day</p>
+      <p className="text-5xl font-semibold tabular-nums">12</p>
+      <p className="mt-1 text-sm text-muted-foreground">of about 29</p>
+    </CycleRing>
+  ),
+
+  "cycle-bars": (
+    <CycleBars
+      className="max-w-md"
+      label="Recent cycles"
+      filledLabel="period days"
+      rows={[
+        { id: "4", label: "Since 2 May", length: 12, filled: 5, open: true },
+        { id: "3", label: "3 Apr to 1 May", length: 29, filled: 5 },
+        { id: "2", label: "4 Mar to 2 Apr", length: 30, filled: 4 },
+        { id: "1", label: "5 Feb to 3 Mar", length: 27, filled: 6 },
+      ]}
+    />
+  ),
+
   table: (
     <SelectState init={["INV-1043"]}>
       {(v, set) => (

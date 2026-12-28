@@ -1,6 +1,6 @@
 # Kolam UI
 
-204 animated React components, one file each. React 19, TypeScript, Tailwind CSS 4.
+208 animated React components, one file each. React 19, TypeScript, Tailwind CSS 4.
 
 ## Run it
 
@@ -41,7 +41,7 @@ This drops the component's files under `@/components/ui/kolam/` and `@/lib/kolam
 
 | Folder | Contents |
 | --- | --- |
-| `src/components/ui/kolam` | The 204 components |
+| `src/components/ui/kolam` | The 208 components |
 | `src/playground` | Runs forked code in a sandboxed frame. `scripts/playground.mjs` cuts each demo into its own file |
 | `src/lib`, `src/lib/kolam` | Motion, popup positioning and small helpers |
 | `src/pages` | Home, component and not-found pages |

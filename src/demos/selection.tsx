@@ -1,5 +1,8 @@
 import { type ReactNode, useState } from "react";
+import { TbBarbell, TbBattery1, TbBolt, TbMoon, TbMoodSmile, TbWalk } from "react-icons/tb";
 import { AvailabilityGrid } from "@/components/ui/kolam/availability-grid";
+import { type CalendarMark, CycleCalendar } from "@/components/ui/kolam/cycle-calendar";
+import { TileGroup } from "@/components/ui/kolam/tile-group";
 import { MonthPicker } from "@/components/ui/kolam/month-picker";
 import { SortableList } from "@/components/ui/kolam/sortable-list";
 import { WheelPicker } from "@/components/ui/kolam/wheel-picker";
@@ -51,7 +54,34 @@ function WheelDemo() {
   );
 }
 
+const cycleMarks: Record<string, CalendarMark> = {};
+for (let day = 1; day <= 31; day++) {
+  const date = `2026-05-${String(day).padStart(2, "0")}`;
+  if (day >= 2 && day <= 6) cycleMarks[date] = { kind: "solid", label: "marked", dot: day === 3 };
+  if (day >= 12 && day <= 17) cycleMarks[date] = { kind: "diamond", color: "var(--chart-3)", label: "second kind" };
+  if (day >= 29) cycleMarks[date] = { kind: "outline", label: "estimate" };
+}
+
 const demos: Record<string, ReactNode> = {
+  "cycle-calendar": <CycleCalendar defaultValue="2026-05-14" max="2026-05-20" marks={cycleMarks} />,
+
+  "tile-group": (
+    <TileGroup
+      className="max-w-sm"
+      label="How was today?"
+      multiple
+      defaultValue={["calm", "walk"]}
+      options={[
+        { value: "calm", label: "Calm", icon: <TbMoodSmile /> },
+        { value: "energy", label: "Energetic", icon: <TbBolt /> },
+        { value: "tired", label: "Tired", icon: <TbBattery1 /> },
+        { value: "slept", label: "Slept well", icon: <TbMoon /> },
+        { value: "walk", label: "Walk", icon: <TbWalk /> },
+        { value: "gym", label: "Gym", icon: <TbBarbell /> },
+      ]}
+    />
+  ),
+
   select: (
     <div className="w-64">
       <Select label="City" options={cities} defaultValue="chennai" />
